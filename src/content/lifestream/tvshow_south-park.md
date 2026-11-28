@@ -23,4 +23,4 @@ This is my guilty pleasure show... and my wife's as well. We've seen all 26 seas
 - [South Park: The Return of COVID](movie_south-park-return-of-covid)
 - [South Park: The End of Obesity](movie_south-park-end-of-obesity)
 - [South Park: Not Suitable for Children](movie_south-park-not-suitable-for-children)
-- [South Park: Panderverse](movie_south-park-panderverse)
+- [South Park: Joining the Panderverse](movie_south-park-panderverse)
