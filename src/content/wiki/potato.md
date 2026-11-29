@@ -2,7 +2,7 @@
 title: 'Potato'
 description: 'Details on Potato, my Libre Sweet Potato SBC running Pi-Hole.'
 pubDate: 2023-11-16
-updatedDate: 2025-12-22
+updatedDate: 2026-11-27 18:00:00
 tag: documentation
 related: ['migrate-adguardhome-glinet-flint2-libre-sweet-potato', 'setting-up-sweet-potato-debian-pihole', 'setup-home-assistant-sweet-potato-debian']
 ---
@@ -17,4 +17,4 @@ related: ['migrate-adguardhome-glinet-flint2-libre-sweet-potato', 'setting-up-sw
 - 32 GB USB Drive (boot drive)
 - 100 Mbps Ethernet
 
-Bought for a measly $30, the early access price for the Sweet Potato. (Now costs $35.) Used to run my main instance of **Pi-Hole**. (Until I got a GL.iNet Flint 2 router and started running _AdGuard Home_ on it. I still run Pi-Hole on my [Raspberry Pi](/wiki/pi/), though.) Not currently being used.
+Bought for a measly $30, the early access price for the Sweet Potato. It used to run my main instance of _Pi-Hole_, then later _AdGuard Home_. It was a bit slow when updating and navigating the query log, so I now use a [Raspberry Pi 5](/wiki/pi/) instead. As a result, this Sweet Potato is currently unused.

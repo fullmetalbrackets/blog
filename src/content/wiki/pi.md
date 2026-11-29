@@ -2,6 +2,7 @@
 title: 'Pi'
 description: 'Details on my Raspberry Pi.'
 pubDate: 2025-12-23
+updatedDate: 2026-11-27 12:00:00
 tag: documentation
 related: ['set-up-pihole-on-linux', 'pihole-anywhere-tailscale']
 ---
@@ -18,4 +19,4 @@ related: ['set-up-pihole-on-linux', 'pihole-anywhere-tailscale']
 - 1 Gbps Ethernet
 - 4 GB RAM
 
-Finally got one of these when it finally dropped to a reasonable price. It runs [Pi-Hole to serve as DNS for my Tailnet](/blog/pihole-anywhere-tailscale/), and also functions as a second backup server with an attached external HDD.
+Got one of these in the before-fore times when prices were around $70. It runs AdGuard Home for both my home network and tailnet, and also functions as a second backup server with an attached external HDD.

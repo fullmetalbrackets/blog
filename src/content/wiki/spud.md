@@ -17,4 +17,4 @@ tag: documentation
 - 64 GB USB Drive (game storage)
 - 100 Mbps Ethernet
 
-Bought for $35 from Amazon. Runs **EmuELEC**, acts as a retro game console. (NES, SNES, GBA, PSX, N64.)
+Bought for $35 from Amazon. Runs **EmuELEC**, acts as a retro game console. (NES, SNES, GBA, PSX, N64.) Mostly unused right now and lives in a drawer.
