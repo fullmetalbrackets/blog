@@ -1045,6 +1045,25 @@ import SearchOverlay from './SearchOverlay.astro';
       <div class="mobile-nav-col">
         <h3>Main</h3>
         <HeaderLink
+          href="/"
+          rel="prefetch-intent"
+          aria-label="Go to homepage"
+          data-umami-event="mnav-home"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            class="nav-icon"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            >
+            <title>Home</title>
+            <path d="M10,20V14H14V20H19V12H22L12,3L2,12H5V20H10Z" />
+          </svg>
+          <span>Home</span>
+        </HeaderLink>
+        <HeaderLink
           href="/blog"
           rel="prefetch-intent"
           data-umami-event="mnav-blog"
@@ -1643,49 +1662,57 @@ import SearchOverlay from './SearchOverlay.astro';
     );
 
     // Auto-hide header on scroll
-    let lastScrollY = window.scrollY;
+    let lastScrollY: number | null = null; // read lazily, not at load
     let hideTimer: ReturnType<typeof setTimeout> | null = null;
+    let ticking = false;
     const headerEl = document.querySelector('header') as HTMLElement | null;
+    const mobileQuery = window.matchMedia('(max-width: 768px)'); // no layout needed
 
     window.addEventListener(
       'scroll',
       () => {
-        const currentScrollY = window.scrollY;
-        const scrollingDown = currentScrollY > lastScrollY;
-        lastScrollY = currentScrollY;
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          ticking = false;
+          const currentScrollY = window.scrollY; // read first
+          const scrollingDown =
+            currentScrollY > (lastScrollY ?? currentScrollY);
+          lastScrollY = currentScrollY;
 
-        if (scrollingDown && currentScrollY > 80) {
-          // Scrolling down past top — start/reset the hide timer
-          if (hideTimer) clearTimeout(hideTimer);
-          hideTimer = setTimeout(() => {
-            headerEl?.classList.add('header-hidden');
-            document
-              .getElementById('scroll-progress')
-              ?.style.setProperty('top', '0');
-            if (window.innerWidth <= 768) {
+          if (scrollingDown && currentScrollY > 80) {
+            // Scrolling down past top — start/reset the hide timer
+            if (hideTimer) clearTimeout(hideTimer);
+            hideTimer = setTimeout(() => {
+              headerEl?.classList.add('header-hidden');
               document
                 .getElementById('scroll-progress')
-                ?.style.setProperty('height', '4px');
+                ?.style.setProperty('top', '0');
+              if (mobileQuery.matches) {
+                document
+                  .getElementById('scroll-progress')
+                  ?.style.setProperty('height', '4px');
+              }
+            }, 2000); // 2 seconds after stopping scroll downward
+          } else if (!scrollingDown) {
+            // Scrolling up — cancel any pending hide and show immediately
+            if (hideTimer) {
+              clearTimeout(hideTimer);
+              hideTimer = null;
             }
-          }, 2000); // 2 seconds after stopping scroll downward
-        } else if (!scrollingDown) {
-          // Scrolling up — cancel any pending hide and show immediately
-          if (hideTimer) {
-            clearTimeout(hideTimer);
-            hideTimer = null;
-          }
-          headerEl?.classList.remove('header-hidden');
-          document
-            .getElementById('scroll-progress')
-            ?.style.setProperty('top', '1.75em');
-          if (window.innerWidth <= 768) {
+            headerEl?.classList.remove('header-hidden');
             document
               .getElementById('scroll-progress')
-              ?.style.setProperty('height', '2px');
+              ?.style.setProperty('top', '1.75em');
+            if (mobileQuery.matches) {
+              document
+                .getElementById('scroll-progress')
+                ?.style.setProperty('height', '2px');
+            }
           }
-        }
+        });
       },
-      { signal }
+      { signal, passive: true }
     );
 
     // Hamburger / mobile nav
@@ -1695,7 +1722,6 @@ import SearchOverlay from './SearchOverlay.astro';
         menuOpen = !menuOpen;
         animateTo(IDS, menuOpen ? BRACKETS : REST, 380);
         mobileNav.classList.toggle('open', menuOpen);
-        if (menuOpen) updateScrollHint();
         hamburger.setAttribute('aria-expanded', menuOpen.toString());
         hamburger.setAttribute(
           'aria-label',
@@ -1736,15 +1762,20 @@ import SearchOverlay from './SearchOverlay.astro';
         { signal }
       );
 
-      function updateScrollHint() {
-        const grid = mobileNav?.querySelector(
-          '.mobile-nav-grid'
-        ) as HTMLElement | null;
-        if (!grid) return;
-        grid.classList.toggle(
-          'is-scrollable',
-          grid.scrollHeight > grid.clientHeight
-        );
+      // Toggle the scroll hint via ResizeObserver (fires after layout, so
+      // reading scrollHeight/clientHeight here doesn't force a reflow)
+      const navGrid = mobileNav.querySelector(
+        '.mobile-nav-grid'
+      ) as HTMLElement | null;
+      if (navGrid) {
+        const ro = new ResizeObserver(() => {
+          navGrid.classList.toggle(
+            'is-scrollable',
+            navGrid.scrollHeight > navGrid.clientHeight
+          );
+        });
+        ro.observe(navGrid);
+        signal.addEventListener('abort', () => ro.disconnect());
       }
     }
 
