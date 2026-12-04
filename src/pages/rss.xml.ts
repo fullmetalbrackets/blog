@@ -19,6 +19,5 @@ export async function GET(context: APIContext) {
       link: `/blog/${post.id}/`,
       customData: `<media:content url="${siteUrl}og/${post.id}.png" medium="image" type="image/png" width="1200" height="630" />`,
     })),
-    stylesheet: '/rss.xsl',
   });
 }
