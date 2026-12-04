@@ -33,8 +33,20 @@ const {
 <link
   rel="alternate"
   type="application/rss+xml"
-  title={SITE_TITLE}
+  title={`${SITE_TITLE} | RSS Feed`}
   href={new URL('rss.xml', Astro.site)}
+/>
+<link
+  rel="alternate"
+  type="application/atom+xml"
+  title={`${SITE_TITLE} | Atom Feed`}
+  href={new URL('atom.xml', Astro.site)}
+/>
+<link
+  rel="alternate"
+  type="application/feed+json"
+  title={`${SITE_TITLE} | JSON Feed`}
+  href={new URL('feed.json', Astro.site)}
 />
 <meta name="apple-mobile-web-app-title" content="Fullmetal" />
 <meta name="generator" content={Astro.generator} />
