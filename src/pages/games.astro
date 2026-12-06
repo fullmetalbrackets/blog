@@ -84,6 +84,9 @@ const { title, description } = pages.find((p) => p.href === '/games')!;
     >
     <hr />
     <p class="desc">{description}</p>
+    <p class="toggle-all-wrap">
+      <a href="#" id="toggle-all">Toggle All</a>
+    </p>
     <div class="content">
       {
         gamesByPlatform &&
@@ -146,7 +149,7 @@ const { title, description } = pages.find((p) => p.href === '/games')!;
     }
 
     .desc {
-      margin: 1em auto 1.5em auto;
+      margin: 1em auto 0 auto;
       font-size: 1em;
     }
 
@@ -254,6 +257,11 @@ const { title, description } = pages.find((p) => p.href === '/games')!;
       animation: bounceClose 0.25s ease-in forwards;
     }
 
+    .toggle-all-wrap {
+      margin: 1em auto;
+      font-size: 0.875em;
+    }
+
     @media screen and (max-width: 667px) {
       .desc {
         font-size: 18px;
@@ -265,5 +273,17 @@ const { title, description } = pages.find((p) => p.href === '/games')!;
         font-size: 18px;
       }
     }
-  </style></BaseLayout
->
+  </style>
+  
+  <script>
+    const toggleAll = document.getElementById('toggle-all');
+
+    toggleAll?.addEventListener('click', (e) => {
+      e.preventDefault();
+      const all = document.querySelectorAll<HTMLDetailsElement>('.content details');
+      const allOpen = Array.from(all).every((d) => d.open);
+      all.forEach((d) => (d.open = !allOpen));
+    });
+  </script>
+
+</BaseLayout>
