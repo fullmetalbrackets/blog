@@ -11,6 +11,20 @@ import gamingpc from '@img/wiki/gamingpc.webp';
 import optiplex from '@img/wiki/optiplex3050sff.jpg';
 import xps8920 from '@img/wiki/xps8920.jpg';
 import { pages } from '@data/pages';
+import TableOfContents from '@components/TableOfContents.astro';
+import type { MarkdownHeading } from '@astrojs/markdown-remark';
+
+const headings: MarkdownHeading[] = [
+  { depth: 2, slug: 'gaming-pc', text: 'ABD Flux Aqua Gaming PC' },
+  { depth: 2, slug: 'apollo', text: 'Dell Optiplex 3050 SFF' },
+  { depth: 2, slug: 'artemis', text: 'Dell XPS 8920 (Artemis)' },
+  { depth: 2, slug: 'athena', text: 'Dell XPS 8920 (Athena)' },
+  { depth: 2, slug: 'software', text: 'Software' },
+  { depth: 2, slug: 'network-gear', text: 'Network Gear' },
+  { depth: 2, slug: 'smart-home', text: 'Smart Home' },
+  { depth: 2, slug: 'displays', text: 'Displays' },
+  { depth: 2, slug: 'consoles', text: 'Video Game Consoles' },
+];
 
 const { title, description } = pages.find((p) => p.href === '/uses')!;
 const lastUpdated = new Date('2026-12-05T12:00');
@@ -55,11 +69,14 @@ const lastUpdated = new Date('2026-12-05T12:00');
     <span class="date">
       Updated <FormattedDate date={lastUpdated} monthFormat="long" />
     </span>
+    <div style="display: contents; --toc-top: 5em;">
+      <TableOfContents headings={headings} />
+    </div>
     <div class="content">
       <!-- Gaming PC -->
       <div class="device">
         <div class="device-header">
-          <h2>
+          <h2 id="gaming-pc">
             <a
               href="https://www.newegg.com/abs-flux-aqua-gaming-desktop-geforce-rtx-4070-super-intel-core-i5-14400f-32gb-ddr5-1tb-pcie-ssd-fa14400f4070s/p/N82E16883360471?Item=N82E16883360471"
               target="_blank"
@@ -95,7 +112,7 @@ const lastUpdated = new Date('2026-12-05T12:00');
       <!-- Dell Optiplex -->
       <div class="device">
         <div class="device-header">
-          <h2>Dell Optiplex 3050 SFF</h2>
+          <h2 id="apollo">Dell Optiplex 3050 SFF</h2>
           <h4 class="inv">Former home server now used as daily driver</h4>
         </div>
         <div class="device-body">
@@ -120,7 +137,7 @@ const lastUpdated = new Date('2026-12-05T12:00');
       <!-- Artemis -->
       <div class="device">
         <div class="device-header">
-          <h2>Dell XPS 8920</h2>
+          <h2 id="artemis">Dell XPS 8920</h2>
           <h4 class="inv">
             Wife's former PC turned Linux low-end gaming rig (in testing)
           </h4>
@@ -149,7 +166,7 @@ const lastUpdated = new Date('2026-12-05T12:00');
       <!-- Athena -->
       <div class="device">
         <div class="device-header">
-          <h2>Dell XPS 8920</h2>
+          <h2 id="athena">Dell XPS 8920</h2>
           <h4 class="inv">My former PC turned home server</h4>
         </div>
         <div class="device-body">
@@ -175,7 +192,7 @@ const lastUpdated = new Date('2026-12-05T12:00');
 
       <!-- Software -->
       <div class="device">
-        <h2>Software</h2>
+        <h2 id="software">Software</h2>
         <ul>
           <li>
             On Linux, <a
@@ -225,7 +242,7 @@ const lastUpdated = new Date('2026-12-05T12:00');
 
       <!-- Network Gear -->
       <div class="device">
-        <h2>Network Gear</h2>
+        <h2 id="network-gear">Network Gear</h2>
         <ul>
           <li>
             <a
@@ -253,7 +270,7 @@ const lastUpdated = new Date('2026-12-05T12:00');
 
       <!-- Smart Home -->
       <div class="device">
-        <h2>Smart Home</h2>
+        <h2 id="smart-home">Smart Home</h2>
         <ul>
           <li>
             <a
@@ -353,7 +370,7 @@ const lastUpdated = new Date('2026-12-05T12:00');
 
       <!-- Displays -->
       <div class="device">
-        <h2>Displays</h2>
+        <h2 id="displays">Displays</h2>
         <ul>
           <li>
             <a href="https://electronics.sony.com/tv-video/televisions/all-tvs/p/k77xr80" target="_blank" rel="noopener noreferrer">Sony Bravia 8 77" OLED Google TV</a>
@@ -378,7 +395,7 @@ const lastUpdated = new Date('2026-12-05T12:00');
 
       <!-- Video Game Consoles -->
       <div class="device">
-        <h2>Video Game Consoles</h2>
+        <h2 id="consoles">Video Game Consoles</h2>
         <ul>
           <li>Nintendo DS</li>
           <li>Nintendo 3DS</li>
@@ -472,6 +489,13 @@ const lastUpdated = new Date('2026-12-05T12:00');
   .bottom-line {
     margin-top: 2em;
   }
+
+  @media screen and (max-width: 2059px) {
+    .date {
+      margin-bottom: 1em;
+    }
+  }
+
   @media screen and (max-width: 667px) {
     .date {
       font-size: 18px;
@@ -487,7 +511,7 @@ const lastUpdated = new Date('2026-12-05T12:00');
     h2 {
       font-size: 1em;
     }
-    h4 {
+    h4, li {
       font-size: 18px;
     }
   }
