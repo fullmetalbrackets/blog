@@ -3,6 +3,7 @@ layout: ../layouts/Page.astro
 title: Self-hosted
 description: Information about the apps and services that I self-host.
 schemaType: CollectionPage
+toc: true
 ---
 
 export const prerender = true;
@@ -16,7 +17,7 @@ import '@styles/page.css';
 
 <div class='date'>
   <span class='updated'>Updated</span>
-  <FormattedDate date={new Date('2026-05-01T12:00:00')} />
+  <FormattedDate date={new Date('2026-11-29T12:00:00')} />
 </div>
 
 > See [this blog post](/blog/how-i-setup-home-server) for more details.
@@ -63,11 +64,11 @@ import '@styles/page.css';
 
 - Dell XPS 8920 (main server - [details](/wiki/athena))
 - Dell Optiplex 3020 Micro (backup server - [details](/wiki/korben))
-- Raspberry Pi (Pi-Hole DNS for my Tailnet - [details](/wiki/pi))
-- Libre Sweet Potato (AdGuard Home DNS for my home - [details](/wiki/potato))
+- Raspberry Pi (AdGuard Home DNS - [details](/wiki/pi))
 
 ## Updates
 
-- **May 1, 2026:** Added _Linkwarden_ and _SnapOtter_
-- **March 15, 2026:** Added _BentoPDF_, removed _Stirling PDF_
-- **February 27, 2026:** Added _Calibre_
+- **November 29, 2026:** Moved AdGuard Home to [Pi](/wiki/pi), move [Potato](/wiki/potato) to inactive.
+- **May 1, 2026:** Added _Linkwarden_ and _SnapOtter_.
+- **March 15, 2026:** Added _BentoPDF_, removed _Stirling PDF_.
+- **February 27, 2026:** Added _Calibre_.
