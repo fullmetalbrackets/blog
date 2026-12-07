@@ -6,17 +6,17 @@
   "how-i-setup-home-server",
   "reverse-proxy-using-nginx-adguardhome-cloudflare",
   "google-tv-tailscale-plex",
-  "comprehensive-guide-tailscale-securely-access-home-network",
   "solid-explorer-samba-share",
-  "pihole-anywhere-tailscale",
+  "comprehensive-guide-tailscale-securely-access-home-network",
   "upgrade-debian-12-bookworm-debian-13-trixie",
+  "pihole-anywhere-tailscale",
   "xplore-android-smb-share",
   "self-host-website-cloudflare-tunnel",
   "expose-plex-tailscale-vps",
-  "turn-off-display-linux-terminal",
-  "streamers-are-becoming-like-cable-and-video-games-prices-are-ridiculous-so-i-went-back-to-pirating-like-the-old-days",
   "two-drives-mergerfs",
+  "turn-off-display-linux-terminal",
   "fix-for-nintendo-switch-oled-not-finding-5ghz-wifi-networks",
   "reverse-proxy-using-nginx-pihole-cloudflare",
-  "migrate-adguardhome-glinet-flint2-libre-sweet-potato"
+  "migrate-adguardhome-glinet-flint2-libre-sweet-potato",
+  "keeping-a-linux-laptop-on-with-the-lid-closed"
 ]
