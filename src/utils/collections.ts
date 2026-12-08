@@ -1,4 +1,11 @@
 import { getCollection, render } from 'astro:content';
+import { pages as sitePages, pageUpdates } from '@data/pages';
+
+// Get dates from .MDX pages
+const mdxPageFrontmatter = import.meta.glob<{
+  title?: string;
+  updatedDate?: string | Date;
+}>('/src/pages/**/*.mdx', { eager: true, import: 'frontmatter' });
 
 // Get all blog posts sorted by date descending
 export async function getSortedPosts() {
@@ -132,7 +139,8 @@ export type FirehoseEntry = {
     | 'now'
     | 'note'
     | 'blogroll'
-    | 'postroll';
+    | 'postroll'
+    | 'page';
   title: string;
   date: Date;
   slug?: string;
@@ -235,6 +243,36 @@ export async function getFirehose(): Promise<FirehoseEntry[]> {
       date: e.data.pubDate,
       url: e.data.url,
     })),
+    ...Object.entries(pageUpdates).map(([href, date]) => {
+      const updated = new Date(`${date}T12:00:00`);
+      return {
+        type: 'page' as const,
+        title: sitePages.find((p) => p.href === href)?.title ?? href,
+        date: updated,
+        updated,
+        slug: href,
+      };
+    }),
+        ...Object.entries(mdxPageFrontmatter)
+      .filter(([, fm]) => fm?.updatedDate)
+      .map(([path, fm]) => {
+        const href =
+          path
+            .replace('/src/pages', '')
+            .replace(/\.mdx$/, '')
+            .replace(/\/index$/, '') || '/';
+        const raw = fm.updatedDate!;
+        const day =
+          raw instanceof Date ? raw.toISOString().slice(0, 10) : String(raw);
+        const updated = new Date(`${day}T12:00:00`);
+        return {
+          type: 'page' as const,
+          title: fm.title ?? href,
+          date: updated,
+          updated,
+          slug: href,
+        };
+      }),
   ];
 
   return entries.sort((a, b) => b.date.valueOf() - a.date.valueOf());

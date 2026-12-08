@@ -4,6 +4,7 @@ title: Self-hosted
 description: Information about the apps and services that I self-host.
 schemaType: CollectionPage
 toc: true
+updatedDate: '2026-11-29'
 ---
 
 export const prerender = true;
@@ -17,7 +18,7 @@ import '@styles/page.css';
 
 <div class='date'>
   <span class='updated'>Updated</span>
-  <FormattedDate date={new Date('2026-11-29T12:00:00')} />
+  <FormattedDate date={new Date(`${frontmatter.updatedDate}T12:00:00`)} />
 </div>
 
 > See [this blog post](/blog/how-i-setup-home-server) for more details.
