@@ -9,7 +9,7 @@ export interface Page {
 
 export const pageUpdates: Record<string, string> = {
   '/colophon': '2026-08-30',
-  '/games': '2026-11-19',
+  '/games': '2026-12-09',
   '/privacy': '2026-06-02',
   '/verify': '2026-11-17',
 };

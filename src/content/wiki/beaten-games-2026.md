@@ -2,7 +2,7 @@
 title: 'Video games I finished in 2026'
 description: 'A list of videogames I played and finished in 2026.'
 pubDate: 2026-06-23 12:00:00
-updatedDate: 2026-11-18 18:00:00
+updatedDate: 2026-12-09 18:00:00
 tag: information
 ---
 
@@ -90,6 +90,7 @@ tag: information
 - Colony Wars: Vengeance
 - Resident Evil Zero HD Remaster
 - The Last Guardian
+- Thief: The Dark Project Remastered
 
 ## Related
 
