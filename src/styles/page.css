@@ -1,7 +1,7 @@
 div.date {
   display: flex;
   place-items: center;
-  margin: 2em 0 1em 0;
+  margin: 0;
   padding: 0;
   font-family: var(--sub-font);
   font-weight: 700;
@@ -15,6 +15,10 @@ span.updated {
   font-size: 0.875em;
   margin: 0 0.5em 0 0;
   padding: 0;
+}
+
+div.date + h2 {
+  margin-top: 0.5em;
 }
 
 h2#updates ~ ul li strong {
