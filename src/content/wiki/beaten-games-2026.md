@@ -1,8 +1,8 @@
 ---
-title: 'Video games I finished in 2026'
-description: 'A list of videogames I played and finished in 2026.'
+title: 'Video games I played in 2026'
+description: 'A list of videogames I played, to completion or otherwise, in 2026.'
 pubDate: 2026-06-23 12:00:00
-updatedDate: 2026-12-09 18:00:00
+updatedDate: 2026-12-11 18:00:00
 tag: information
 ---
 
@@ -55,14 +55,16 @@ tag: information
 
 <em>Total:</em> <span class="sub-font w9 secondary">15</span>
 
+<span class="other i sub-font">(Probably won't get back to these till 2027 because of GTA VI...)</span>
+
 - Ace Combat 5: Unsung War
 - Batman: Arkham City
+- Bloodborne *(hardest Souls-like I've played so far? I'll keep trying eventually)*
 - Castlevania: Belmont's Curse *(not grabbing me like Igavanias...)*
 - Dark Souls Remastered *(been playing on and off since 2025 and it'll stretch into 2027)*
 - Dark Souls III *(mostly done, kinda stuck in Ringed City DLC for now, it's hard)*
 - Final Fantasy XIV *(paused subscription, will be back for Evercold expansion)*
-- InFamous 2
-- Need for Speed Heat *(not sure when I'll continue, it's kind of too easy and boring)*
+- InFamous 2 *(started it after beating the first, but quickly got burnt out)*
 - Need for Speed Most Wanted
 - Marvel's Spider-Man 2
 - Mina the Hollower *(surprisingly difficult...)*
@@ -73,22 +75,22 @@ tag: information
 
 ## Started, but abandoned
 
-<em>Total:</em> <span class="sub-font w9 secondary">5</span>
+<em>Total:</em> <span class="sub-font w9 secondary">6</span>
 
 - [Adventure of Elliot: The Millenium Tales](/lifestream/game_the-adventures-of-elliot-the-millennium-tales) - *Fun, but got repetitive... I'll come back to it*
 - [Grand Theft Auto III: The Definitive Edition](/lifestream/game_grand-theft-auto-iii-the-definitive-edition) - *Feels old, or I'm too old to find it fun anymore*
-- [Radiant Silvergun](/lifestream/game_radiant-silvergun) - *It's fun, but too hard for me to keep coming back to.*
+- [Need for Speed Heat](/lifestream/game_need-for-speed-heat) - *Looks and plays great, but too easy and therefore boring*
+- [Radiant Silvergun](/lifestream/game_radiant-silvergun) - *It's fun, but too hard for me to keep coming back to*
 - [Space Megaforce](/lifestream/game_space-megaforce) - *Same deal, fun but too hard!*
 - [UN Squadron](/lifestream/game_un-squadron) - *Seeing a pattern with shoot'em'ups...*
 
-## Plan to play
+## Plan to play in 2027
 
-<em>Total:</em> <span class="sub-font w9 secondary">6</span>
+<em>Total:</em> <span class="sub-font w9 secondary">5</span>
 
 - Ace Combat 6: Fires of Liberation
-- Bloodborne
 - Colony Wars: Vengeance
-- Resident Evil Zero HD Remaster
+- Hollow Knight: Silksong *(Act III + Sea of Sorrow DLC)*
 - The Last Guardian
 - Thief: The Dark Project Remastered
 
