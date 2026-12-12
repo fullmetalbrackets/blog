@@ -142,6 +142,11 @@ const recentUpdates = (await getFirehose())
       margin-top: 0;
     }
   }
+  @media screen and (max-width: 992px) {
+    h2 {
+      margin-top: -0.4em;
+    }
+  }
   @media screen and (max-width: 667px) {
     .container {
       padding: 0.6em 1em 0.25em 1em;
@@ -157,7 +162,7 @@ const recentUpdates = (await getFirehose())
       margin: 0.15em auto -0.25em auto;
     }
     .more {
-      margin: -0.25em 0 0 0;
+      margin: -0.25em -0.5em 0 0;
       padding: 0;
     }
     .info {
