@@ -5,7 +5,7 @@ description:
   How fullmetalbrackets.com is made, with what tools, supporting what technologies, etc.
 schemaType: AboutPage
 toc: true
-updatedDate: '2026-08-30'
+updatedDate: '2026-12-12'
 ---
 
 export const prerender = true;
@@ -33,14 +33,7 @@ import '@styles/page.css';
 >
 > [Merriam-Webster Dictionary](https://www.merriam-webster.com/dictionary/colophon)
 
-Or in a modern context...
-
-> [quote] A <span class="i b u em">colophon</span> is a page or section
-> (typically in a footer) of a site that <span class="em">describes how the site
-> is made, with what tools, supporting what technologies</span>, and often
-> published on personal sites at a top level `/colophon` page.
->
-> [IndieWeb.org](https://indieweb.org/colophon)
+Or in a modern context, as per [IndieWeb.org](https://indieweb.org/colophon), a colophon is a page or section of a website that describes *how the site is made, with what tools, supporting what technologies* and is often published on personal sites at a top level `/colophon` page.
 
 ## Site and Webhost
 
@@ -134,9 +127,6 @@ posts are
   your Mastodon and Bluesky accounts for
   [backfeeds](https://indieweb.org/backfeed) and
   [POSSE](https://indieweb.org/POSSE).
-- [EchoFeed](https://echofeed.app) is used to automatically cross-post blog
-  posts to Mastodon. (I don't use Bluesky much, but I manually cross-post to
-  that when I feel like it.)
 
 ## Third-Party Services
 
@@ -144,9 +134,9 @@ posts are
   static websites, used for the Search component in the header. Doesn't even
   require adding it to your dependencies, all the magic happens at build time.
 - [Giscus](https://giscus.app): Free commenting system that uses GitHub
-  Discussions as the backend, used for comments in blog posts.
+  Discussions as the backend, used for comments in blog posts, lifestream entries, and some pages.
 - [Umami](http://umami.is): GDPR-compliant and privacy friendly Google Analytics
-  alternative, self-hosted on a VPS.
+  alternative, self-hosted on a rented VPS from [Racknerd](https://racknerd.com).
   [Website stats are public and can be viewed here.](https://u.adiaz.fyi/share/TtTytHU8rJy0oEzN)
 
 ## Domains
