@@ -8,17 +8,17 @@ div.date {
   font-size: 1.1em;
 }
 
+nav.toc-container ~ .content > div.date {
+  margin-top: 1.5em;
+}
+
 span.updated {
   display: inherit;
   place-items: center;
-  color: var(--emphasis);
+  color: var(--other);
   font-size: 0.875em;
   margin: 0 0.5em 0 0;
   padding: 0;
-}
-
-div.date + h2 {
-  margin-top: 0.5em;
 }
 
 h2#updates ~ ul li strong {
