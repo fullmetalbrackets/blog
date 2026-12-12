@@ -7,4 +7,4 @@ image: ./_images/surviving-mars.jpg
 rating: liked
 ---
 
-Very cool city builder, or exoplanet colony builder? conver
+Very cool city builder, or exoplanet colony builder? You're building a Mars colony and managing settlers, it's good stuff, and I don't even have any of the DLCs.
