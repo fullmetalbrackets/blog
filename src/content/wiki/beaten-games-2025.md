@@ -1,6 +1,6 @@
 ---
-title: 'Video games I finished in 2025'
-description: 'A list of videogames I played from start to finish in 2025.'
+title: 'Video games I played in 2025'
+description: 'A list of videogames I played, to completion or otherwise, in 2025.'
 pubDate: 2025-12-30
 updatedDate: 2026-10-24 18:00:00
 tag: information
@@ -41,3 +41,10 @@ Total: <span class="sub-font b em">8</span>
 - [Sonic Adventure DX](/lifestream/game_sonic-adventure-dx)
 - [The Elder Scrolls IV: Oblivion Remastered](/lifestream/game_elder-scrolls-iv-oblivion-remastered)
 - [Wasteland 3](/lifestream/game_wasteland-3)
+
+## Related
+
+- [Video games I played in 2026](beaten-games-2026)
+- [Video games I played in 2024](beaten-games-2024)
+- [Video games I played in 2023](beaten-games-2023)
+- [Video games I played in 2022](beaten-games-2022)

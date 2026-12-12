@@ -1,8 +1,8 @@
 ---
-title: Video games I finished in 2022
+title: Video games I played in 2022
 pubDate: 2025-02-26 12:00:00
 updatedDate: 2026-10-24 14:00:00
-description: A list of videogames I played from start to finish in 2022.
+description: A list of videogames I played, to completion or otherwise, in 2022.
 tag: information
 ---
 
@@ -30,3 +30,10 @@ Total: <span class="sub-font b em">10</span>
 - [Return to Castle Wolfenstein](/lifestream/game_return-to-castle-wolfenstein)
 - [Surviving Mars](/lifestream/game_surviving-mars)
 - [Tower of Guns](/lifestream/game_tower-of-guns)
+
+## Related
+
+- [Video games I played in 2026](beaten-games-2026)
+- [Video games I played in 2025](beaten-games-2025)
+- [Video games I played in 2024](beaten-games-2024)
+- [Video games I played in 2023](beaten-games-2023)

@@ -1,6 +1,6 @@
 ---
-title: 'Video games I finished in 2024'
-description: 'A list of videogames I played from start to finish in 2024.'
+title: 'Video games I played in 2024'
+description: 'A list of videogames I played, to completion or otherwise, in 2024.'
 pubDate: 2025-03-15
 updatedDate: 2026-10-24 16:00:00
 tag: information
@@ -48,3 +48,10 @@ Total: <span class="sub-font b em">12</span>
 - [The Finals](/lifestream/game_the-finals)
 - [The First Descendant](/lifestream/game_the-first-descendant) *(thanks, I hate it)*
 - [Vomitoreum](/lifestream/game_vomitorium)
+
+## Related
+
+- [Video games I played in 2026](beaten-games-2026)
+- [Video games I played in 2025](beaten-games-2025)
+- [Video games I played in 2023](beaten-games-2023)
+- [Video games I played in 2022](beaten-games-2022)
