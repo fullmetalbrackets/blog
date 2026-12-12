@@ -11,7 +11,7 @@
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
-    "build": "cf build && npx -y pagefind --site .cloudflare/output/v1/workers/default/assets",
+    "build": "astro build && npx -y pagefind --site .cloudflare/output/v1/workers/default/assets",
     "preview": "astro preview",
     "astro": "astro",
     "check": "astro check",
