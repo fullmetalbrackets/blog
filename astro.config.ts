@@ -10,6 +10,7 @@ import rehypeCodeblockCopy from './src/utils/rehype-codeblock-copy.ts';
 import rehypeSlug from 'rehype-slug';
 import rehypeAutolinkHeadings from 'rehype-autolink-headings';
 import cloudflare from '@astrojs/cloudflare';
+import { napiImageService } from '@astrojs/image-napi';
 
 export default defineConfig({
   site: 'https://fullmetalbrackets.com',
@@ -241,27 +242,15 @@ export default defineConfig({
   },
   image: {
     service: {
-      entrypoint: 'astro/assets/services/sharp',
-      config: {
-        webp: {
-          nearLossless: true
-        },
-        avif: {
-          quality: 90
-        },
-        jpeg: {
-          quality: 90
-        },
-        png: {
-          quality: 90
-        },
-      },
+      build: napiImageService({
+        jpeg: { quality: 100 },
+        webp: { lossless: true },
+        avif: { quality: 100, speed: 10 },
+      }),
+      runtime: { entrypoint: '@astrojs/cloudflare/image-service-workerd' },
     },
     remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'ariel.lol',
-      },
+      { protocol: 'https', hostname: 'ariel.lol' },
     ],
   },
 });
