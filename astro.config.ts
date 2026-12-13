@@ -158,7 +158,7 @@ export default defineConfig({
       status: 301,
       destination: '/blog/oci-free-tier-breakdown',
     },
-    '/streamers-are-becoming-like-cable-and-video-games-prices-are-ridiculous-so-i-went-back-to-pirating-like-the-old-days': {
+    '/blog/streamers-are-becoming-like-cable-and-video-games-prices-are-ridiculous-so-i-went-back-to-pirating-like-the-old-days': {
       status: 301,
       destination: '/blog/how-to-safely-and-cheaply-pirate-movies-tv-shows-books-and-video-games',
     },
