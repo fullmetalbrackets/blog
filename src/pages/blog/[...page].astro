@@ -12,6 +12,7 @@ import CollectionPageSchema from '@components/CollectionPageSchema.astro';
 import ItemListSchema from '@components/ItemListSchema.astro';
 import { SITE_URL } from '@consts';
 import { pages as sitePages, type Page } from '@data/pages';
+import { hashKey } from '@utils/cacheKey';
 
 type AstroPage<T> = {
   data: T[];
@@ -27,7 +28,7 @@ type AstroPage<T> = {
 type PaginateFunction = <T>(
   items: T[],
   options: { pageSize: number }
-) => AstroPage<T>[];
+) => { params: { page: string | undefined }; props: { page: AstroPage<T> } }[];
 
 type Props = {
   page: AstroPage<Post>;
@@ -39,7 +40,15 @@ export async function getStaticPaths({
   paginate: PaginateFunction;
 }) {
   const posts = await getPostsWithReadingTime();
-  return paginate(posts, { pageSize: 10 });
+  return paginate(posts, { pageSize: 10 }).map((p) => ({
+    ...p,
+    cacheKey: hashKey(
+      p.props.page.data.map((post: Post) => [post.id, post.digest]),
+      p.props.page.currentPage,
+      p.props.page.lastPage,
+      p.props.page.total
+    ),
+  }));
 }
 
 const { page } = Astro.props;

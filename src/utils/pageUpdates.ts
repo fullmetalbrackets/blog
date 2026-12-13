@@ -1,0 +1,3 @@
+export const pageUpdates: Record<string, string> = {
+  '/games': '2026-12-09',
+};

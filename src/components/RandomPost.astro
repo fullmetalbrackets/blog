@@ -16,13 +16,6 @@ const posts = (await getPostsWithReadingTime())
 const initialIndex = Math.floor(Math.random() * posts.length);
 
 const post = posts[initialIndex];
-
-const postData = posts.map((p) => ({
-  id: p.id,
-  title: p.data.title,
-  description: p.data.description,
-  tags: p.data.tags,
-}));
 ---
 
 <style scoped>
@@ -204,20 +197,26 @@ const postData = posts.map((p) => ({
   </div>
 </div>
 
-<script define:vars={{ postData, initialIndex }}>
-  let currentIndex = initialIndex;
+<script define:vars={{ excludeIds, initialId: post.id }}>
+  let currentId = initialId;
+  let posts = null;
   const btn = document.getElementById('random-btn');
-
-  btn.addEventListener('click', () => {
-    let newIndex;
+  btn.addEventListener('click', async () => {
+    if (!posts) {
+      try {
+        const res = await fetch('/random-posts.json');
+        posts = (await res.json()).filter((p) => !excludeIds.includes(p.id));
+      } catch {
+        return;
+      }
+    }
+    if (posts.length < 2) return;
+    let post;
     do {
-      newIndex = Math.floor(Math.random() * postData.length);
-    } while (newIndex === currentIndex);
-    currentIndex = newIndex;
-
-    const post = postData[newIndex];
+      post = posts[Math.floor(Math.random() * posts.length)];
+    } while (post.id === currentId);
+    currentId = post.id;
     const link = document.getElementById('random-link');
-
     link.href = `/blog/${post.id}`;
     link.dataset.umamiEvent = `random-post-${post.id}`;
     document.getElementById('random-title').textContent = post.title;
@@ -225,7 +224,6 @@ const postData = posts.map((p) => ({
     document.getElementById('random-tags').innerHTML = post.tags
       .map((tag) => `<span class="btn">${tag}</span>`)
       .join('');
-
     btn.classList.add('clicked');
     btn.addEventListener(
       'animationend',

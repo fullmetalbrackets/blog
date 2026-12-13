@@ -11,6 +11,7 @@ import CollectionPageSchema from '@components/CollectionPageSchema.astro';
 import ItemListSchema from '@components/ItemListSchema.astro';
 import { SITE_URL, SITE_TITLE } from '@consts';
 import type { Post } from '@utils/collections';
+import { createHash } from 'node:crypto';
 
 type Props = {
   tag: string;
@@ -28,15 +29,20 @@ export async function getStaticPaths() {
     ),
   ];
 
-  return tags.map((tag: string) => ({
-    params: { tag },
-    props: {
-      tag,
-      posts: allPosts.filter((post: Post) =>
-        post.data.tags.map((t: string) => t.toLowerCase()).includes(tag)
-      ),
-    } satisfies Props,
-  }));
+  return tags.map((tag: string) => {
+    const posts = allPosts.filter((post: Post) =>
+      post.data.tags.map((t: string) => t.toLowerCase()).includes(tag)
+    );
+
+    return {
+      params: { tag },
+      props: { tag, posts } satisfies Props,
+      cacheKey: createHash('sha1')
+        .update(posts.map((p: Post) => `${p.id}:${p.digest}`).join('|'))
+        .digest('hex')
+        .slice(0, 12),
+    };
+  });
 }
 
 const { tag, posts } = Astro.props;
