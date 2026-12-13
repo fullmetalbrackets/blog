@@ -12,6 +12,7 @@ import RecentLinks from '@components/RecentLinks.astro';
 import RecentLifestream from '@components/RecentLifestream.astro';
 import RecentUpdates from '@components/RecentUpdates.astro';
 import RandomBlog from '@components/RandomBlog.astro';
+import RandomPost from '@components/RandomPost.astro';
 import Categories from '@components/Categories.astro';
 import LastPlayed from '@components/LastPlayed.astro';
 import Buttons from '@components/88x31.astro';
@@ -111,15 +112,16 @@ import { SITE_TITLE, SITE_DESCRIPTION } from '@consts';
       <PostsColumns>
         <div class="col-posts" id="latest"><RecentPosts /></div>
         <div class="col-links"><RecentLinks /></div>
-        <div class="col-played"><LastPlayed /></div>
       </PostsColumns>
     </div>
     <div id="lifestream"><RecentLifestream/></div>
     <div class="column-item2">
         <div class="categories"><Categories/></div>
-        <div class="updates"><RecentUpdates limit={3} /></div>
+        <div class="col-played"><LastPlayed /></div>
         <div class="blogroll"><RandomBlog/></div>
+        <div class="randompost"><RandomPost variant="frontpage"/></div>
     </div>
+    <div class="updates"><RecentUpdates limit={6} /></div>
     <div id="buttons"><Buttons /></div>
   </section>
 </BaseLayout>

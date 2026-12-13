@@ -5,7 +5,7 @@ import type { FirehoseEntry } from '@utils/firehose';
 import More from '@icons/arrow-right.svg';
 
 const DEFAULT_EXCLUDED_TYPES: string[] = ['blog', 'lifestream', 'note', 'link'];
-const DEFAULT_LIMIT = 5;
+const DEFAULT_LIMIT = 6;
 
 type Props = {
   exclude?: string[];
@@ -30,6 +30,7 @@ const recentUpdates = (await getFirehose())
     padding: 0;
   }
   h2 {
+    margin-top: -1.25em;
     margin-bottom: 0.3em;
     font-family: var(--sub-font);
     font-weight: 900;
@@ -50,16 +51,14 @@ const recentUpdates = (await getFirehose())
     font-weight: 700;
     color: var(--other);
   }
-  .tag {
-    display: flex;
-    place-items: center;
-    margin: 0.25em 0;
-  }
   .container {
     background-color: var(--blockquote);
     border-radius: 0.5em;
     margin: 0.5em auto 0 auto;
     padding: 1em 1.5em 1.5em 1.5em;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0 1.5em;
   }
   .list {
     display: flex;
@@ -68,6 +67,10 @@ const recentUpdates = (await getFirehose())
     padding-bottom: 0.5em;
     line-height: 1.3;
     border-bottom: 4px dotted transparent;
+  }
+  .container > .list {
+    margin-inline: 0;
+    min-width: 0;
   }
   .updates-title {
     display: inline-flex;
@@ -93,6 +96,7 @@ const recentUpdates = (await getFirehose())
     justify-content: end;
     margin: 0 -1em -1.5em 0;
     padding: 0 0 0.25em 0;
+    grid-column: 1 / -1;
   }
   .more svg {
     display: inline-flex;
@@ -132,7 +136,7 @@ const recentUpdates = (await getFirehose())
     }
   }
 
-  @media screen and (max-width: 1245px) {
+  /* @media screen and (max-width: 1245px) {
     .more {
       margin: -0.25em -1.25em -0.5em 0;
     }
@@ -141,18 +145,20 @@ const recentUpdates = (await getFirehose())
     h2 {
       margin-top: 0;
     }
-  }
+  } */
   @media screen and (max-width: 992px) {
     h2 {
-      margin-top: -0.4em;
+      margin-top: 0.5em;
     }
   }
   @media screen and (max-width: 667px) {
     .container {
       padding: 0.6em 1em 0.25em 1em;
+      grid-template-columns: 1fr;
+      gap: 0;
     }
     h2 {
-      margin-top: -0.5em;
+      margin-top: 0.75em;
     }
     .updates-title {
       font-size: 0.875em;
@@ -168,13 +174,6 @@ const recentUpdates = (await getFirehose())
     .info {
       display: inline-flex;
       margin: 0.5em 0 0.25em 0;
-    }
-    .tag {
-      display: block;
-      margin: 0.1em 0 -0.2em 0;
-    }
-    .tag > .btn {
-      margin-bottom: 0.2em;
     }
     .list {
       transition: none;
@@ -208,13 +207,6 @@ const recentUpdates = (await getFirehose())
             >
               <span class="type-label">{entry.type}</span>
               <p class="p-name updates-title">{entry.title ?? entry.type}</p>
-              {entry.tags && entry.tags.length > 0 && (
-                <span class="tag">
-                  {entry.tags.map((tag: string) => (
-                    <span class="btn">{tag}</span>
-                  ))}
-                </span>
-              )}
               <p class="info">
                 {entry.updated && <span class="updated-label">Updated</span>}
                 <FormattedDate
@@ -230,7 +222,7 @@ const recentUpdates = (await getFirehose())
     }
     <span class="more">
       <a href="/all" rel="prefetch-intent archives"
-        >All Recent Updates <More height={24} width={24} /></a
+        >All Updates <More height={24} width={24} /></a
       >
     </span>
   </div>
