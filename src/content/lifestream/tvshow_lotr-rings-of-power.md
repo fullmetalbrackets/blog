@@ -12,3 +12,4 @@ Strong first episode, but the rest is just okay. I'm not nerdy enough about LOTR
 ## Related
 
 - [Season 2](/lifestream/tvshow_lotr-rings-of-power-2)
+- [Season 3](/lifestream/tvshow_lotr-rings-of-power-3)
