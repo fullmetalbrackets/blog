@@ -10,6 +10,7 @@ import rehypeCodeblockCopy from './src/utils/rehype-codeblock-copy.ts';
 import rehypeSlug from 'rehype-slug';
 import rehypeAutolinkHeadings from 'rehype-autolink-headings';
 import cloudflare from '@astrojs/cloudflare';
+import { napiImageService } from '@astrojs/image-napi';
 
 export default defineConfig({
   site: 'https://fullmetalbrackets.com',
@@ -240,6 +241,18 @@ export default defineConfig({
     }
   },
   image: {
+    service: napiImageService({
+      jpeg: {
+        quality: 100
+      },
+      webp: {
+        lossless: true
+      },
+      avif: {
+        quality: 100,
+        speed: 10,
+      },
+    }),
     remotePatterns: [
       {
         protocol: 'https',
