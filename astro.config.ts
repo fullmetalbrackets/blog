@@ -233,7 +233,7 @@ export default defineConfig({
   }),
   vite: {
     ssr: {
-      external: ['sharp', '@napi-rs/image'],
+      external: ['sharp'],
     },
     build: {
       cssMinify: 'esbuild',
@@ -241,23 +241,16 @@ export default defineConfig({
     }
   },
   image: {
-    service: napiImageService({
-      jpeg: {
-        quality: 100
-      },
-      webp: {
-        lossless: true
-      },
-      avif: {
-        quality: 100,
-        speed: 10,
-      },
-    }),
+    service: {
+      build: napiImageService({
+        jpeg: { quality: 100 },
+        webp: { lossless: true },
+        avif: { quality: 100, speed: 10 },
+      }),
+      runtime: { entrypoint: '@astrojs/cloudflare/image-service-workerd' },
+    },
     remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'ariel.lol',
-      },
+      { protocol: 'https', hostname: 'ariel.lol' },
     ],
   },
 });
