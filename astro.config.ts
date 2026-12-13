@@ -33,17 +33,38 @@ export default defineConfig({
           [
             rehypeAutolinkHeadings,
             {
-              behavior: 'prepend',
-              test: 'h2',
-              properties: {
-                class: 'h2 heading-link',
-                ariaLabel: 'Link to this section',
-              },
+              behavior: 'append',
+              test: ['h2', 'h3'],
+              properties: (node: { tagName: any; }) => ({
+                class: `${node.tagName} heading-link`,
+                ariaLabel: 'Copy link to this section',
+                title: 'Copy link to this section',
+              }),
               content: {
                 type: 'element',
                 tagName: 'span',
                 properties: { className: ['link-icon'] },
-              },
+                children: [
+                  {
+                    type: 'element',
+                    tagName: 'svg',
+                    properties: {
+                      width: 16,
+                      height: 16,
+                      viewBox: '0 0 24 24',
+                      fill: 'none',
+                      stroke: 'currentColor',
+                      strokeWidth: 2,
+                      strokeLinecap: 'round',
+                      strokeLinejoin: 'round',
+                      ariaHidden: 'true',
+                    },
+                    children: [
+                      { type: 'element', tagName: 'path', properties: { d: 'M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71' }, children: [] },
+                      { type: 'element', tagName: 'path', properties: { d: 'M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71' }, children: [] },
+                    ],
+                  },
+                ],              },
             },
           ],
           [
@@ -136,6 +157,10 @@ export default defineConfig({
     '/oracle-cloud-free-tier': {
       status: 301,
       destination: '/blog/oci-free-tier-breakdown',
+    },
+    '/streamers-are-becoming-like-cable-and-video-games-prices-are-ridiculous-so-i-went-back-to-pirating-like-the-old-days': {
+      status: 301,
+      destination: '/blog/how-to-safely-and-cheaply-pirate-movies-tv-shows-books-and-video-games',
     },
   },
   fonts: [

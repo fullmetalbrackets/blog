@@ -270,17 +270,12 @@ h2.page-heading {
 article .link-icon {
   display: inline-flex;
   place-items: center;
-  color: var(--secondary);
-  margin: 0 0.25em 0 0;
-  font-family: var(--code-font);
+  color: var(--gray);
+  margin: 0 0 0 0.25em;
 }
 
 article .link-icon:hover {
   color: var(--hover);
-}
-
-.link-icon::before {
-  content: '#';
 }
 
 article h3 {
