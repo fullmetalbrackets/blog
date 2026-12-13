@@ -1,8 +1,8 @@
 ---
-title: 'Streamers are becoming like cable and video games prices are ridiculous, so I went back to pirating like the old days'
+title: 'How to safely and cheaply pirate movies, TV shows, books and video games, from aquiring to consuming the media'
 description: "It's easier and safer than ever to sail the sevens seas for ill-gotten content of all kinds, as long as you know what you're doing. It's not always clear what's safe or reliable, so here's my tried and true years-long self-hosted setup for how to pirate media like it's 1999."
 pubDate: 2026-10-27 12:00:00
-updatedDate: 2026-11-16 12:00:00
+updatedDate: 2026-12-13 12:00:00
 tags: ['self-hosting', 'piracy', 'qbittorrent', 'plex', 'guide']
 related: ['setting-up-plex-in-docker', 'plex-remote-access-tailscale', 'expose-plex-tailscale-vps', 'comprehensive-guide-tailscale-securely-access-home-network', 'how-to-setup-the-search-function-in-qbittorrent-and-add-search-plugins']
 howto: true
