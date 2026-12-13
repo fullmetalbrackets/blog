@@ -78,11 +78,11 @@ const blog = blogData[initialIndex];
 
 <style scoped>
   section {
-    margin: 0 auto 1em auto;
+    margin: -3em 1em 1em auto;
     padding: 0;
   }
   h2 {
-    margin-top: -7.5em;
+    margin-top: 0;
     margin-bottom: 0.3em;
     font-family: var(--sub-font);
     font-weight: 900;
@@ -90,16 +90,14 @@ const blog = blogData[initialIndex];
   ul {
     background-color: var(--blockquote);
     border-radius: 0.5em;
-    margin: 0 auto;
-    padding: 1.7em 1.5em 2.5em 1.5em;
+    margin: 0 auto 0 1em;
+    padding: 0 0 1em 0;
     list-style-type: none;
   }
   li {
-    background-color: var(--code-bg);
     position: relative;
     margin: 0 auto 1em auto;
-    padding: 0.75em 1em;
-    border: 2px solid var(--accent);
+    padding: 0.75em 1em 0.75em 1.5em;
     border-radius: 0.5em;
     line-height: 1.1;
   }
@@ -138,7 +136,7 @@ const blog = blogData[initialIndex];
   .random-btn {
     position: absolute;
     top: -1em;
-    right: 0;
+    right: -0.75em;
     z-index: 1;
     display: inline-flex;
     place-items: center;
@@ -152,6 +150,7 @@ const blog = blogData[initialIndex];
     font-size: 0.8em;
     cursor: pointer;
     padding: 0.35em 0.6em;
+    line-height: 1.5;
   }
   .random-btn svg {
     filter: var(--svg3);
@@ -218,27 +217,20 @@ const blog = blogData[initialIndex];
   }
   @media screen and (max-width: 1292px) {
     h2 {
-      margin-top: -6.15em;
-    }
-  }
-  @media screen and (max-width: 1244px) {
-    h2 {
-      margin-top: -6.5em;
-    }
-  }
-  @media screen and (max-width: 1044px) {
-    h2 {
-      margin-top: -5.25em;
+      margin-top: 2em;
     }
   }
   @media screen and (max-width: 992px) {
-    h2 {
-      margin-top: 0;
+    ul {
+      margin-left: 0;
     }
   }
   @media screen and (max-width: 667px) {
+    h2 {
+      margin-top: 2.5em;
+    }
     ul {
-      padding: 1em 1em 2em 1em;
+      padding-right: 0.35em;
     }
     li {
       padding: 1em 1em 0.85em 1em;
@@ -246,8 +238,8 @@ const blog = blogData[initialIndex];
     li p {
       margin-top: 0;
     }
-    .more {
-      margin-top: -2em;
+    .random-btn {
+      right: -1em;
     }
   }
 </style>

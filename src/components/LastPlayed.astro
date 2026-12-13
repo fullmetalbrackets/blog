@@ -17,7 +17,7 @@ const playedDate = new Date(playedAt);
 
 <style scoped>
   section {
-    margin: 1.25em auto 0.25em auto;
+    margin: 0 auto;
     padding: 0;
   }
   section:hover .art {
@@ -25,8 +25,7 @@ const playedDate = new Date(playedAt);
     transition: 0.15s ease-in-out;
   }
   h2 {
-    margin-top: -0.2em;
-    margin-bottom: 0.3em;
+    margin: 0 auto;
     font-family: var(--sub-font);
     font-weight: 900;
   }
@@ -101,6 +100,9 @@ const playedDate = new Date(playedAt);
     }
   }
   @media screen and (max-width: 667px) {
+    h2 {
+      margin-top: -1.5em;
+    }
     section {
       margin: 1em auto 0 auto;
     }
