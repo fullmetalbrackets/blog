@@ -2,9 +2,9 @@
 title: 'How I set up a home server for self-hosting and as a NAS with secure remote access via Tailscale'
 description: 'I turned my old Dell PC into an all-in-one home server and network attached storage to self-host all my data, my photos, and my media library, running Home Assistant, Plex and other services, all securely accessible from outside my home with Tailscale.'
 pubDate: 2025-01-31
-updatedDate: 2026-07-28 12:00:00
+updatedDate: 2026-12-13 18:00:00
 tags: ['self-hosting', 'debian', 'tailscale']
-related: ['expose-plex-tailscale-vps', 'pihole-anywhere-tailscale', 'oci-free-tier-breakdown', 'comprehensive-guide-tailscale-securely-access-home-network', 'setup-prometheus-cadvisor-grafana']
+related: ['expose-plex-tailscale-vps', 'pihole-anywhere-tailscale', 'oci-free-tier-breakdown', 'comprehensive-guide-tailscale-securely-access-home-network', 'setup-prometheus-cadvisor-grafana', 'how-to-safely-and-cheaply-pirate-movies-tv-shows-books-and-video-games']
 howto: true
 tocDepth: 3
 ---
@@ -556,6 +556,8 @@ qbittorrent:
    labels:
       deunhealth.restart.on.unhealthy: "true"
 ```
+
+> [See this blog post for details on my self-hosted pirating set up using *qBittorrent* with *Gluetun*.](/blog/how-to-safely-and-cheaply-pirate-movies-tv-shows-books-and-video-games)
 
 ### Scrutiny
 
