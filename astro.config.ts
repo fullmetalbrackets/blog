@@ -233,7 +233,7 @@ export default defineConfig({
   }),
   vite: {
     ssr: {
-      external: ['sharp'],
+      external: ['sharp', '@napi-rs/image'],
     },
     build: {
       cssMinify: 'esbuild',
