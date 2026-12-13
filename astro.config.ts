@@ -240,6 +240,23 @@ export default defineConfig({
     }
   },
   image: {
+    service: {
+      entrypoint: 'astro/assets/services/sharp',
+      config: {
+        webp: {
+          nearLossless: true
+        },
+        avif: {
+          quality: 90
+        },
+        jpeg: {
+          quality: 90
+        },
+        png: {
+          quality: 90
+        },
+      },
+    },
     remotePatterns: [
       {
         protocol: 'https',
