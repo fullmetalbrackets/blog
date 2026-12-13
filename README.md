@@ -15,7 +15,7 @@ A blog about self-hosting, web development, Linux, and more.
 ## Latest blog posts
 
 <!-- BLOG-POST-LIST:START -->
-- [Streamers are becoming like cable and video games prices are ridiculous, so I went back to pirating like the old days](https://fullmetalbrackets.com/blog/streamers-are-becoming-like-cable-and-video-games-prices-are-ridiculous-so-i-went-back-to-pirating-like-the-old-days/)
+- [How to safely and cheaply pirate movies, TV shows, books and video games, from aquiring to consuming the media](https://fullmetalbrackets.com/blog/how-to-safely-and-cheaply-pirate-movies-tv-shows-books-and-video-games/)
 - [How to change shape of an existing Oracle Cloud Infrastructure VM instance](https://fullmetalbrackets.com/blog/how-to-change-shape-of-an-existing-oracle-cloud-infrastructure-vm-instance/)
 - [How to find out when a Linux filesystem was created](https://fullmetalbrackets.com/blog/how-to-find-out-when-a-linux-filesystem-was-created/)
 - [Create a custom entity in Home Assistant to detect your public IP address and any changes to it](https://fullmetalbrackets.com/blog/create-custom-home-assistant-entity-to-detect-changes-public-ip/)
