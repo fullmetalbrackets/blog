@@ -232,9 +232,6 @@ export default defineConfig({
     prerenderEnvironment: 'node',
   }),
   vite: {
-    ssr: {
-      external: ['sharp'],
-    },
     build: {
       cssMinify: 'esbuild',
       minify: false,

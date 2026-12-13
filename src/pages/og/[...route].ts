@@ -209,7 +209,6 @@ const templates: Record<Template, TemplateConfig> = {
 };
 
 export const { getStaticPaths, GET } = await OGImageRoute({
-  param: 'route',
   pages,
   getImageOptions: (_path, page: OGPageData) => ({
     title: page.title,
