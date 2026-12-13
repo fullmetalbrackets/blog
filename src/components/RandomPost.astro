@@ -4,8 +4,10 @@ import Random from '@icons/random.svg';
 
 interface Props {
   excludeIds?: string[];
+  variant?: string;
 }
-const { excludeIds = [] } = Astro.props;
+const { excludeIds = [], variant } = Astro.props;
+const Heading = variant === 'frontpage' ? 'h2' : 'h3';
 
 const EXCLUDE_TAGS = ['nuxt', 'netlify', 'markdown'];
 
@@ -21,6 +23,7 @@ const post = posts[initialIndex];
 <style scoped>
   .random {
     display: inline;
+    margin: 0 auto;
   }
   .random h3 {
     display: flex;
@@ -31,6 +34,11 @@ const post = posts[initialIndex];
     border-left: transparent;
     border-right: transparent;
     border-bottom: thick dotted var(--border);
+  }
+  .random.frontpage h2 {
+    display: flex;
+    place-items: center;
+    margin-bottom: -0.35em;
   }
   .random svg {
     filter: var(--toc);
@@ -81,7 +89,7 @@ const post = posts[initialIndex];
   .random-btn {
     position: absolute;
     top: -1em;
-    right: 0;
+    right: 0.5em;
     z-index: 1;
     display: inline-flex;
     place-items: center;
@@ -95,6 +103,7 @@ const post = posts[initialIndex];
     font-size: 0.8em;
     cursor: pointer;
     padding: 0.35em 0.6em;
+    line-height: 1.5;
   }
   .random-btn svg {
     filter: var(--svg3);
@@ -142,7 +151,23 @@ const post = posts[initialIndex];
       border: 2px solid var(--emphasis);
     }
   }
+  @media screen and (max-width: 1292px) {
+    .random.frontpage h2 {
+      margin-top: -0.6em;
+    }
+  }
+  @media screen and (max-width: 992px) {
+    .random.frontpage li {
+      margin-left: 0;
+    }
+  }
   @media screen and (max-width: 667px) {
+    .random.frontpage h2 {
+      margin-bottom: -0.4em;
+    }
+    .random ul {
+      margin-right: 1em;
+    }
     .random li {
       font-size: 1em;
       line-height: 1.2;
@@ -158,8 +183,8 @@ const post = posts[initialIndex];
   }
 </style>
 
-<div class="random" data-pagefind-ignore>
-  <h3><Random width={36} height={36} /> Random Post</h3>
+<div class:list={['random', variant]} data-pagefind-ignore>
+  <Heading>{variant !== 'frontpage' && <Random width={36} height={36} />} Random Post</Heading>
   <div class="post-container">
     <ul>
       <a
@@ -175,7 +200,9 @@ const post = posts[initialIndex];
               {post.data.tags.map((tag) => <span class="btn">{tag}</span>)}
             </span>
           </div>
-          <p id="random-desc">{post.data.description}</p>
+          {variant !== 'frontpage' && (
+            <p id="random-desc">{post.data.description}</p>
+          )}
         </li>
       </a>
     </ul>
@@ -220,7 +247,8 @@ const post = posts[initialIndex];
     link.href = `/blog/${post.id}`;
     link.dataset.umamiEvent = `random-post-${post.id}`;
     document.getElementById('random-title').textContent = post.title;
-    document.getElementById('random-desc').textContent = post.description;
+    const desc = document.getElementById('random-desc');
+    if (desc) desc.textContent = post.description;
     document.getElementById('random-tags').innerHTML = post.tags
       .map((tag) => `<span class="btn">${tag}</span>`)
       .join('');
