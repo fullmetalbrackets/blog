@@ -4,7 +4,7 @@ description: 'I wrote before about sharing my Plex library via Cloudflare Tunnel
 pubDate: 2024-09-03
 updatedDate: 2026-06-13 12:00:00
 tags: ['plex', 'tailscale', 'oracle cloud', 'guide']
-related: ['comprehensive-guide-tailscale-securely-access-home-network', 'expose-plex-with-cloudflare', 'how-to-change-shape-of-an-existing-oracle-cloud-infrastructure-vm-instance']
+related: ['comprehensive-guide-tailscale-securely-access-home-network', 'expose-plex-with-cloudflare', 'how-to-change-shape-of-an-existing-oracle-cloud-infrastructure-vm-instance', 'how-to-safely-and-cheaply-pirate-movies-tv-shows-books-and-video-games']
 ---
 
 > [warning] Important information about Plex Pass

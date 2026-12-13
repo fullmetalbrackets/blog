@@ -4,7 +4,7 @@ description: "Exposing Plex to share your library with other users normally invo
 pubDate: 2024-07-15
 updatedDate: 2025-08-15
 tags: ['plex', 'cloudflare', 'guide']
-related: ['expose-plex-tailscale-vps', 'self-host-website-cloudflare-tunnel']
+related: ['expose-plex-tailscale-vps', 'self-host-website-cloudflare-tunnel', 'how-to-safely-and-cheaply-pirate-movies-tv-shows-books-and-video-games']
 ---
 
 ## What and Why

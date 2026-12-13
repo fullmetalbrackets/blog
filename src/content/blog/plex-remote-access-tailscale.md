@@ -4,7 +4,7 @@ description: 'Beginning April 29th, 2025 the pricing for Plex Pass increased at 
 pubDate: 2025-05-17
 updatedDate: 2026-05-05
 tags: ['tailscale', 'plex', 'guide']
-related: ['comprehensive-guide-tailscale-securely-access-home-network', 'expose-plex-tailscale-vps']
+related: ['comprehensive-guide-tailscale-securely-access-home-network', 'expose-plex-tailscale-vps', 'how-to-safely-and-cheaply-pirate-movies-tv-shows-books-and-video-games']
 ---
 
 > [warning] Important!
