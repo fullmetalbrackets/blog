@@ -3,16 +3,28 @@ export const prerender = true;
 
 import { getCollection, render } from 'astro:content';
 import { SITE_URL } from '@consts';
+import { createHash } from 'node:crypto';
 import BaseLayout from '@layouts/BaseLayout.astro';
 import BreadcrumbSchema from '@components/BreadcrumbSchema.astro';
 import FormattedDate from '@components/FormattedDate.astro';
 import BackToTop from '@components/BackToTop.astro';
 import { pages } from '@data/pages';
+
 export async function getStaticPaths() {
   const entries = await getCollection('now');
+  const listHash = createHash('sha1')
+    .update(
+      entries
+        .map((e) => `${e.id}:${e.data.pubDate.getTime()}`)
+        .sort()
+        .join('|')
+    )
+    .digest('hex')
+    .slice(0, 12);
   return entries.map((entry) => ({
     params: { slug: entry.id },
     props: { entry },
+    cacheKey: `${entry.digest}:${listHash}`,
   }));
 }
 

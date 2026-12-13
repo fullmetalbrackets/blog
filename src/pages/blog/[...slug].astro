@@ -5,11 +5,20 @@ import { render } from 'astro:content';
 import BlogPost from '@layouts/BlogPost.astro';
 import { getSortedPosts } from '@utils/collections';
 import type { BlogSlugProps } from '../../types';
+import { hashKey } from '@utils/cacheKey';
+
 export async function getStaticPaths() {
   const posts = await getSortedPosts();
+  const byId = new Map(posts.map((p) => [p.id, p] as const));
   return posts.map((post) => ({
     params: { slug: post.id },
     props: { post },
+    cacheKey: hashKey(
+      post.digest,
+      (post.data.related ?? []).map((id) =>
+        id ? [id, byId.get(id)?.digest] : null
+      )
+    ),
   }));
 }
 

@@ -250,4 +250,5 @@ export default defineConfig({
       { protocol: 'https', hostname: 'ariel.lol' },
     ],
   },
+  experimental: { incrementalBuild: true }
 });

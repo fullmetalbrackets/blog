@@ -1,8 +1,11 @@
 export const prerender = true;
 
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { getCollection } from 'astro:content';
 import { OGImageRoute } from 'astro-og-canvas';
+import type { GetStaticPathsOptions } from 'astro';
 import { pages as sitePages, type Page } from '@data/pages';
 
 type Template =
@@ -171,6 +174,14 @@ const FONTS = [
 
 const LOGO = { path: resolve(process.cwd(), 'src/img/assets/long-logo.png') };
 
+// Fonts and the logo are read from disk at render time, so Astro's module
+// graph hash doesn't see them. Fold their contents into every cacheKey so
+// changing one invalidates all OG images.
+const ASSET_HASH = createHash('sha1')
+  .update(Buffer.concat([...FONTS, LOGO.path].map((f) => readFileSync(f))))
+  .digest('hex')
+  .slice(0, 12);
+
 const FONT_STYLES = {
   title: {
     families: ['Nunito'],
@@ -208,7 +219,7 @@ const templates: Record<Template, TemplateConfig> = {
   category: DEFAULT_STYLE,
 };
 
-export const { getStaticPaths, GET } = await OGImageRoute({
+const og = await OGImageRoute({
   pages,
   getImageOptions: (_path, page: OGPageData) => ({
     title: page.title,
@@ -219,3 +230,18 @@ export const { getStaticPaths, GET } = await OGImageRoute({
     ...templates[page._template],
   }),
 });
+
+export const GET = og.GET;
+
+export async function getStaticPaths(options: GetStaticPathsOptions) {
+  const paths = await og.getStaticPaths(options);
+
+  return paths.map((path) => {
+    const page = pages[String(path.params.route).replace(/\.png$/, '')];
+
+    // If the lookup ever misses, fall back to no cacheKey (always re-render).
+    return page
+      ? { ...path, cacheKey: `${ASSET_HASH}:${JSON.stringify(page)}` }
+      : path;
+  });
+}

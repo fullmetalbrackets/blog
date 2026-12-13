@@ -25,7 +25,8 @@ import XB from '@img/games/xbox.svg';
 import Steam from '@img/games/steam.svg';
 import Epic from '@img/games/epic.svg';
 import FormattedDate from '@components/FormattedDate.astro';
-import { pages, pageUpdates } from '@data/pages';
+import { pages } from '@data/pages';
+import { pageUpdates } from '@utils/pageUpdates';
 
 const updatedDate = pageUpdates['/games']
   ? new Date(`${pageUpdates['/games']}T12:00:00`)

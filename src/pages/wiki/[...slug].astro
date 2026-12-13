@@ -2,17 +2,29 @@
 export const prerender = true;
 
 import { type CollectionEntry, getCollection, render } from 'astro:content';
+import { getSortedPosts } from '@utils/collections';
 import Wiki from '@layouts/Wiki.astro';
 import BreadcrumbSchema from '@components/BreadcrumbSchema.astro';
 import { SITE_URL } from '@consts';
+import { hashKey } from '@utils/cacheKey';
 
 export async function getStaticPaths() {
   const posts = await getCollection('wiki');
+  const blogById = new Map(
+    (await getSortedPosts()).map((p) => [p.id, p] as const)
+  );
   return posts.map((post) => ({
     params: { slug: post.id },
     props: post,
+    cacheKey: hashKey(
+      post.digest,
+      (post.data.related ?? []).map((id) =>
+        id ? [id, blogById.get(id)?.digest] : null
+      )
+    ),
   }));
 }
+
 type Props = CollectionEntry<'wiki'>;
 
 const post = Astro.props;

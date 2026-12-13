@@ -31,6 +31,12 @@ export async function getStaticPaths() {
       prev: sorted[i + 1] ?? null, // older
       next: sorted[i - 1] ?? null, // newer
     },
+    cacheKey: [
+      entry.digest,
+      sorted[i + 1]?.digest, // prev
+      sorted[i - 1]?.digest, // next
+      entry.data.image?.src,
+    ].join(':'),
   }));
 }
 

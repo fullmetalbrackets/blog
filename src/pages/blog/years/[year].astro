@@ -12,6 +12,7 @@ import ItemListSchema from '@components/ItemListSchema.astro';
 import { getPostsByYearMap } from '@utils/collections';
 import type { Post, YearMap } from '@utils/collections';
 import { SITE_URL } from '@consts';
+import { hashKey } from '@utils/cacheKey';
 
 type Props = {
   posts: Post[];
@@ -20,9 +21,17 @@ type Props = {
 
 export async function getStaticPaths() {
   const postsByYear = await getPostsByYearMap();
+  const yearCounts = Object.entries(postsByYear).map(([y, ps]) => [
+    y,
+    ps.length,
+  ]);
   return Object.entries(postsByYear).map(([year, posts]) => ({
     params: { year },
     props: { posts, postsByYear } satisfies Props,
+    cacheKey: hashKey(
+      posts.map((p: Post) => [p.id, p.digest]),
+      yearCounts
+    ),
   }));
 }
 
