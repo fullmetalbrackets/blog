@@ -1,4 +1,4 @@
-import { defineConfig } from "cf/config";
+import { bindings, defineConfig } from "cf/config";
 
 export default defineConfig({
 	worker: {
@@ -8,6 +8,9 @@ export default defineConfig({
 			"nodejs_compat",
 		],
 		entrypoint: "@astrojs/cloudflare/entrypoints/server",
+		env: {
+			SESSION: bindings.kv({ id: "365db60de2ab4d55a5e0e3264ec64500" }),
+		},
 		observability: {
 			logs: {
 				enabled: true,
