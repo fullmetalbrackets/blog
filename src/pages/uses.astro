@@ -67,7 +67,7 @@ const lastUpdated = new Date('2026-12-05T12:00');
       worth sharing!
     </p>
     <span class="date">
-      Updated <FormattedDate date={lastUpdated} monthFormat="long" />
+      <span class="updated">Updated</span> <FormattedDate date={lastUpdated} monthFormat="long" />
     </span>
     <div style="display: contents; --toc-top: 5em;">
       <TableOfContents headings={headings} />
@@ -459,6 +459,9 @@ const lastUpdated = new Date('2026-12-05T12:00');
     font-weight: 700;
     color: var(--emphasis);
   }
+  .updated {
+    font-size: 0.875em;
+  }
   .device {
     margin: 2em 0;
     padding: 1em 1.5em;
@@ -510,6 +513,9 @@ const lastUpdated = new Date('2026-12-05T12:00');
     .device-image {
       width: 100%;
       max-width: 100%;
+    }
+    .updated {
+      font-size: 16px;
     }
     h2 {
       font-size: 1em;
