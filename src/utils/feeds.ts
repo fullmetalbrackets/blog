@@ -47,7 +47,10 @@ const cleanRenderedHtml = (html: string) =>
     .replace(/<button\b[\s\S]*?<\/button>/g, '');
 
 const stripTags = (html: string) =>
-  html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+  html
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
 
 const truncate = (text: string, max: number) =>
   text.length > max ? `${text.slice(0, max - 1).trimEnd()}…` : text;
@@ -57,6 +60,14 @@ const newestFirst = (a: FeedItem, b: FeedItem) =>
 
 const withPrefix = (items: FeedItem[], label: string): FeedItem[] =>
   items.map((item) => ({ ...item, title: `${label}: ${item.title}` }));
+
+const decodeEntities = (value: string) =>
+  value
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&');
 
 // collection adapters
 
@@ -203,8 +214,9 @@ export async function getNoteItems(): Promise<FeedItem[]> {
     const url = e.data.url as string;
     const raw = (e.data.content as string | undefined) ?? '';
     const image = (e.data.image as any)?.url as string | undefined;
-    const alt =
-  raw.match(/<img[^>]*?\salt="(.*?)"(?=\s*\/?>|\s+[\w-]+=)/)?.[1] ?? '';
+    const alt = decodeEntities(
+      raw.match(/<img[^>]*?\salt="(.*?)"(?=\s*\/?>|\s+[\w-]+=)/)?.[1] ?? ''
+    );
     // Unlike the /all page, a feed item isn't wrapped in a link, so keep links.
     // Images are dropped here and the main image is added once below.
     const body = raw.replace(/<img[^>]*>/g, '').trim();
@@ -269,21 +281,22 @@ export async function getFirehoseItems(limit = 100): Promise<FeedItem[]> {
   return groups.flat().sort(newestFirst).slice(0, limit);
 }
 
-
-// registry — any feed here will have all three formats generated 
+// registry — any feed here will have all three formats generated
 
 export const feeds: Record<string, FeedConfig> = {
   lifestream: {
     name: 'lifestream',
     title: 'Lifestream',
-    description: "All the media I've played, read, and watched. And what I thought of it.",
+    description:
+      "All the media I've played, read, and watched. And what I thought of it.",
     homeUrl: `${SITE_URL}/lifestream`,
     getItems: () => getLifestreamItems(50),
   },
   links: {
     name: 'links',
     title: 'Links',
-    description: 'Links to websites, apps, services and tools that I use and recommend.',
+    description:
+      'Links to websites, apps, services and tools that I use and recommend.',
     homeUrl: `${SITE_URL}/links`,
     getItems: async () => (await getLinkItems()).sort(newestFirst).slice(0, 50),
   },
