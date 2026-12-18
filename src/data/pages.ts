@@ -12,7 +12,7 @@ export const pages: Page[] = [
     href: '/all',
     title: 'All',
     description:
-      'A firehose of all regularly updated site content, regardless of type, sorted by most recent.',
+      'A firehose of all updated content across the site, regardless of type.',
     event: 'explore-all',
   },
   {
@@ -74,6 +74,13 @@ export const pages: Page[] = [
     description: 'Explore all of the pages on fullmetalbrackets.com',
     event: 'explore-explore',
     explore: false,
+  },
+  {
+    href: '/feeds',
+    title: 'Feeds',
+    description:
+      'Subscribe to blog posts, links, notes and lifestream entries on the site with your newsreader.',
+    event: 'explore-feeds'
   },
   {
     href: '/games',

@@ -5,7 +5,7 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 import CollectionPageSchema from '@components/CollectionPageSchema.astro';
 import BreadcrumbSchema from '@components/BreadcrumbSchema.astro';
 import BackToTop from '@components/BackToTop.astro';
-import { SITE_URL } from '@consts';
+import { SITE_URL, SITE_TITLE } from '@consts';
 import { getSortedNotes } from '@utils/collections';
 import { YouTube } from 'astro-embed';
 import { pages } from '@data/pages';
@@ -33,6 +33,9 @@ const entries = await getSortedNotes();
     description={description}
     url={`${SITE_URL}/notes`}
   />
+  <link slot="head" rel="alternate" type="application/rss+xml" title={`${SITE_TITLE} | Notes RSS Feed`} href="https://ariel.lol/rss.xml" />
+  <link slot="head" rel="alternate" type="application/atom+xml" title={`${SITE_TITLE} | Notes Atom Feed`} href="https://ariel.lol/atom.xml" />
+  <link slot="head" rel="alternate" type="application/feed+json" title={`${SITE_TITLE} | Notes JSON Feed`} href="https://ariel.lol/feed.json" />
   <section class="h-feed">
     <h1 class="p-name">{title}</h1>
     <a class="u-url" href={`https://fullmetalbrackets.com/notes`} hidden

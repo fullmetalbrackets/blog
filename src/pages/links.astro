@@ -10,7 +10,7 @@ import CollectionPageSchema from '@components/CollectionPageSchema.astro';
 import ItemListSchema from '@components/ItemListSchema.astro';
 import WebMentions from '@components/WebMentions.astro';
 import Comments from '@components/Comments.astro';
-import { SITE_URL } from '@consts';
+import { SITE_URL, SITE_TITLE } from '@consts';
 import { pages } from '@data/pages';
 
 const links = await getSortedLinks();
@@ -122,6 +122,9 @@ const linkItems = links.map((link) => ({
     id={`${SITE_URL}/links/#list`}
     items={linkItems}
   />
+  <link slot="head" rel="alternate" type="application/rss+xml" title={`${SITE_TITLE} | Links RSS Feed`} href="/feeds/links/rss.xml" />
+  <link slot="head" rel="alternate" type="application/atom+xml" title={`${SITE_TITLE} | Links Atom Feed`} href="/feeds/links/atom.xml" />
+  <link slot="head" rel="alternate" type="application/feed+json" title={`${SITE_TITLE} | Links JSON Feed`} href="/feeds/links/feed.json" />
   <section class="h-feed" data-pagefind-body>
     <h1 class="p-name">Links</h1>
     <a class="u-url" href={`${SITE_URL}/links`} hidden>Permalink</a>
