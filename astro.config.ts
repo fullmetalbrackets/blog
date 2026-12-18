@@ -163,6 +163,8 @@ export default defineConfig({
       status: 301,
       destination: '/blog/how-to-safely-and-cheaply-pirate-movies-tv-shows-books-and-video-games',
     },
+    '/subscribe': { status: 301, destination: '/feeds' },
+    '/rss': { status: 301, destination: '/feeds' },
   },
   fonts: [
     {

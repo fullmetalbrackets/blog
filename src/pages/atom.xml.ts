@@ -1,8 +1,6 @@
-import { SITE_TITLE, SITE_DESCRIPTION } from '@consts';
+import { SITE_TITLE, SITE_DESCRIPTION, AUTHOR } from '@consts';
 import { getSortedPosts } from '@utils/collections';
 import type { APIContext } from 'astro';
-
-const AUTHOR_NAME = 'Ariel Diaz';
 
 const escapeXml = (value: string) =>
   value
@@ -46,7 +44,7 @@ export async function GET(context: APIContext) {
   <id>${siteUrl}</id>
   <updated>${feedUpdated}</updated>
   <author>
-    <name>${escapeXml(AUTHOR_NAME)}</name>
+    <name>${escapeXml(AUTHOR)}</name>
     <uri>${siteUrl}</uri>
   </author>
 ${entries}

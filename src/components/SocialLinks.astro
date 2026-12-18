@@ -5,7 +5,6 @@ import Bluesky from '@icons/bsky.svg';
 import GitHub from '@icons/gh.svg';
 import BuyMeCoffee from '@icons/bmc.svg';
 import RSS from '@icons/rss.svg';
-import JSON from '@icons/jsonfeed.svg';
 import { GITHUB, BLUESKY, MASTODON, DONATE } from '@consts';
 ---
 
@@ -104,19 +103,10 @@ import { GITHUB, BLUESKY, MASTODON, DONATE } from '@consts';
     <BuyMeCoffee aria-hidden="true" aria-label="Buy me a coffee" />
   </a>
   <a
-    rel="alternate"
-    href="/rss.xml"
-    aria-label="RSS feed"
-    data-umami-event="front-page-rss"
+    href="/feeds"
+    aria-label="Feeds"
+    data-umami-event="front-page-feeds"
   >
-    <RSS class="rss" aria-hidden="true" aria-label="RSS Feed" />
-  </a>
-  <a
-    rel="alternate"
-    href="/feed.json"
-    aria-label="JSON feed"
-    data-umami-event="front-page-json"
-  >
-    <JSON height={24} width={24} aria-hidden="true" aria-label="JSON Feed" />
+    <RSS class="rss" aria-hidden="true" aria-label="Feeds" />
   </a>
 </div>

@@ -8,7 +8,13 @@ related: ['self-host-website-cloudflare-tunnel']
 
 ## Merging sites
 
-In case you happen to be someone that's visited my blog more than once, you may or may not have realized that I actually ran two versions of it -- one at `arieldiaz.codes` and the other at `fullmetalbrackets.com` -- which had different site designs, but identical content. For a while now I had been considering just merging the two and only maintaining a single site, and I finally took the plunge and did that. I chose `fullmetalbrackets.com` because I just like the name (it's my username on GitHub and other tech-related things) and, frankly, it gets more hits than `arieldiaz.codes` does. I suppose it makes sense that a `.com` domain would always get more traffic, and rank higher in Google search results, than a `.codes` domain. What finally made me commit to merging the sites into one is changing hosts from **Netlify** to **Cloudflare**. But why did I do that?
+In case you happen to be someone that's visited my blog more than once, you may or may not have realized that I actually ran two versions of it -- one at `arieldiaz.codes` and the other at `fullmetalbrackets.com` -- which had different site designs, but identical content. For a while now I had been considering just merging the two and only maintaining a single site, and I finally took the plunge and did that. I chose `fullmetalbrackets.com` because I just like the name (it's my username on GitHub and other tech-related things) and, frankly, it gets more hits than `arieldiaz.codes` does.
+
+> [warning] Update!
+>
+> I no longer own `arieldiaz.codes`! You can verify which domains I do own and redirect to this site [here](/verify).
+
+I suppose it makes sense that a `.com` domain would always get more traffic, and rank higher in Google search results, than a `.codes` domain. What finally made me commit to merging the sites into one is changing hosts from **Netlify** to **Cloudflare**. But why did I do that?
 
 ## Netlify's PR disaster
 
