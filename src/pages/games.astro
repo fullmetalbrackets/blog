@@ -26,7 +26,7 @@ import Steam from '@img/games/steam.svg';
 import Epic from '@img/games/epic.svg';
 import GOG from '@img/games/gog.svg';
 import Ubi from '@img/games/ubi.svg';
-import Origin from '@img/games/origin.svg';
+import EA from '@img/games/ea.svg';
 import Prime from '@img/games/prime-gaming.svg';
 import FormattedDate from '@components/FormattedDate.astro';
 import { pages } from '@data/pages';
@@ -63,7 +63,7 @@ const platformIcons: Record<string, { component: any; class?: string }> = {
   Epic: { component: Epic, class: 'epic-icon' },
   'GOG Galaxy': { component: GOG, class: 'gog-icon' },
   'Ubisoft Connect': { component: Ubi, class: 'ubi-icon' },
-  'EA Origin': { component: Origin, class: 'origin-icon'},
+  'EA Games': { component: EA, class: 'ea-icon'},
   'Amazon Games': { component: Prime, class: 'prime-icon' }
 };
 
@@ -287,7 +287,7 @@ const { title, description } = pages.find((p) => p.href === '/games')!;
       height: auto;
     }
 
-    .epic-icon, .gog-icon, .origin-icon {
+    .epic-icon, .gog-icon, .ea-icon {
       width: auto;
       height: 32px;
     }
