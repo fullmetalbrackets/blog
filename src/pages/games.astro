@@ -64,7 +64,7 @@ const platformIcons: Record<string, { component: any; class?: string }> = {
   'GOG Galaxy': { component: GOG, class: 'gog-icon' },
   'Ubisoft Connect': { component: Ubi, class: 'ubi-icon' },
   'EA Origin': { component: Origin, class: 'origin-icon'},
-  'Prime Gaming': { component: Prime, class: 'prime-icon' }
+  'Amazon Games': { component: Prime, class: 'prime-icon' }
 };
 
 const allGames = gamesByPlatform
@@ -99,10 +99,10 @@ const { title, description } = pages.find((p) => p.href === '/games')!;
     <hr />
     <p class="desc">
       {description}
-      <span class="toggle-all-wrap">
-        <a href="#" id="toggle-all">[Toggle All]</a>
-      </span>
     </p>
+    <span class="toggle-all-wrap">
+      <a href="#" id="toggle-all">[Toggle All]</a>
+    </span>
 
     {
       updatedDate && (
@@ -287,14 +287,18 @@ const { title, description } = pages.find((p) => p.href === '/games')!;
       height: auto;
     }
 
-    .ubi-icon, .prime-icon {
-      width: 32px;
-      height: auto;
-    }
-
     .epic-icon, .gog-icon, .origin-icon {
       width: auto;
       height: 32px;
+    }
+
+    .prime-icon {
+      width: 48px;
+      height: auto;
+    }
+
+    .prime-icon ~ .count {
+      margin-top: -1em;
     }
 
     details .details-content {
@@ -319,6 +323,9 @@ const { title, description } = pages.find((p) => p.href === '/games')!;
     @media screen and (max-width: 667px) {
       .desc, .toggle-all-wrap {
         font-size: 18px;
+      }
+      span.updated {
+        font-size: 16px;
       }
       summary {
         display: flex;
