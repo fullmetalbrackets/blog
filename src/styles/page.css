@@ -15,7 +15,7 @@ nav.toc-container ~ .content > div.date {
 span.updated {
   display: inherit;
   place-items: center;
-  color: var(--other);
+  color: var(--emphasis);
   font-size: 0.875em;
   margin: 0 0.5em 0 0;
   padding: 0;
@@ -60,7 +60,7 @@ h2#updates ~ ul li strong {
 
 @media screen and (max-width: 667px) {
   span.updated {
-    font-size: 18px;
+    font-size: 16px;
   }
   .latest {
     padding: 1.5px 8px 0 8px;
