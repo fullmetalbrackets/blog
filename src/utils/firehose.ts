@@ -1,7 +1,7 @@
 import { getCollection } from 'astro:content';
 import type { ImageMetadata } from 'astro';
 import { pages as sitePages } from '@data/pages';
-import { pageUpdates } from '@utils/pageUpdates';
+import { pageUpdates } from '@data/pageUpdates';
 import { cleanNoteContent } from '@utils/collections';
 
 // Get dates from .MDX pages
