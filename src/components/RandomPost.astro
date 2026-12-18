@@ -57,6 +57,9 @@ const post = posts[initialIndex];
     margin: 1em;
     border-radius: 0.5em;
   }
+  .random.frontpage li {
+    margin: 1em 1em -0.5em 1em;
+  }
   .random li span {
     font-size: 1em;
     font-weight: 700;
@@ -153,10 +156,16 @@ const post = posts[initialIndex];
   }
   @media screen and (max-width: 1292px) {
     .random.frontpage h2 {
-      margin-top: -0.6em;
+      margin-top: 0;
+    }
+    .random.frontpage li {
+      margin-bottom: 2em 1em 1em 1em;
     }
   }
   @media screen and (max-width: 992px) {
+    .random.random.frontpage h2 {
+      margin-top: -0.5em;
+    }
     .random.frontpage li {
       margin-left: 0;
     }
@@ -167,7 +176,7 @@ const post = posts[initialIndex];
       margin-bottom: -0.4em;
     }
     .random ul {
-      margin-right: 1em;
+      margin-right: 0;
     }
     .random li {
       font-size: 1em;
