@@ -1,0 +1,303 @@
+---
+export const prerender = true;
+
+import { pages } from '@data/pages';
+import BackToTop from '@components/BackToTop.astro';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import BreadcrumbSchema from '@components/BreadcrumbSchema.astro';
+import { SITE_URL, SITE_TITLE } from '@consts';
+
+const { title, description } = pages.find((p) => p.href === '/feeds')!;
+
+const trio = (rss: string, atom: string, json: string) => [
+  { format: 'RSS', path: rss, url: `${SITE_URL}${rss}` },
+  { format: 'Atom', path: atom, url: `${SITE_URL}${atom}` },
+  { format: 'JSON', path: json, url: `${SITE_URL}${json}` },
+];
+
+const feedTypes: Record<string, string> = {
+  RSS: 'application/rss+xml',
+  Atom: 'application/atom+xml',
+  JSON: 'application/feed+json',
+};
+
+const groups = [
+  {
+    name: 'Blog',
+    desc: 'Long-form posts like tutorials, how-to guides and more.',
+    feeds: trio('/rss.xml', '/atom.xml', '/feed.json'),
+  },
+  {
+    name: 'Lifestream',
+    desc: "All the media I've played, read, and watched. And what I thought of it.",
+    feeds: trio(
+      '/feeds/lifestream/rss.xml',
+      '/feeds/lifestream/atom.xml',
+      '/feeds/lifestream/feed.json'
+    ),
+  },
+  {
+    name: 'Links',
+    desc: 'Links to websites, apps, services and tools that I use and recommend.',
+    feeds: trio(
+      '/feeds/links/rss.xml',
+      '/feeds/links/atom.xml',
+      '/feeds/links/feed.json'
+    ),
+  },
+  {
+    name: 'Notes',
+    desc: 'Short microblog posts. This feed is external, hosted on <a href="https://ariel.lol" target="_blank" rel="noopener noreferrer">ariel.lol</a> and not on this site.',
+    feeds: [
+      { format: 'RSS', url: 'https://ariel.lol/rss.xml' },
+      { format: 'Atom', url: 'https://ariel.lol/atom.xml' },
+      { format: 'JSON', url: 'https://ariel.lol/feed.json' },
+    ],
+  },
+  {
+    name: 'Firehose',
+    desc: 'All updates across the site, regardless of type. (Includes content without dedicated feeds.)',
+    feeds: trio(
+      '/feeds/all/rss.xml',
+      '/feeds/all/atom.xml',
+      '/feeds/all/feed.json'
+    ),
+  },
+];
+---
+
+<style>
+  h1 {
+    font-family: var(--sub-font);
+    font-weight: 900;
+  }
+  h2 {
+    margin-bottom: 0.25em;
+  }
+  p {
+    margin-bottom: 1em;
+  }
+  .page-desc > i {
+    font-size: 0.8333333em;
+    font-style: italic;
+  }
+  .group-desc {
+    font-size: 0.875em;
+    font-style: italic;
+    margin-top: 0;
+    margin-bottom: 0.75em;
+  }
+  ul {
+    list-style-type: none;
+    padding: unset;
+    margin-bottom: 2em;
+  }
+  ul li {
+    display: flex;
+    flex-direction: column;
+    margin: 0 auto 1em auto;
+    max-width: 1000px;
+  }
+  .feed-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+  }
+  .feed-title svg {
+    width: 1.1em;
+    height: 1.1em;
+    flex-shrink: 0;
+  }
+  .title-link {
+    color: var(--emphasis);
+    font-weight: bold;
+    line-height: 1.2;
+  }
+  .title-link:hover {
+    color: var(--hover);
+  }
+  .feed-copy {
+    font-family: var(--sub-font);
+    background-color: var(--info);
+    color: #000;
+    border: 0;
+    border-radius: 0.25em;
+    padding: 4px 8px;
+    font-weight: 800;
+    font-size: 0.65em;
+    display: inline-block;
+    cursor: pointer;
+    transition: all 0.1s ease-out;
+    margin-left: 0.5em;
+  }
+  @media (hover: hover) {
+    .feed-copy:hover {
+      box-shadow: -4px -4px 0 #000;
+      transform: translate(4px, 4px);
+    }
+  }
+
+  @media screen and (max-width: 667px) {
+    section {
+      line-height: 1.2;
+    }
+    .group-desc {
+      font-size: 18px;
+    }
+    .feed-copy {
+      font-size: 14px;
+    }
+  }
+</style>
+<BaseLayout
+  title={title}
+  description={description}
+  ogImage={`${SITE_URL}/og/feeds.png`}
+>
+  <BreadcrumbSchema
+    slot="head"
+    crumbs={[
+      { name: 'Home', url: `${SITE_URL}` },
+      { name: 'Feeds', url: `${SITE_URL}/feeds` },
+    ]}
+  />
+  <Fragment slot="head">
+    {
+      groups
+        .filter((g) => g.name !== 'Blog')
+        .flatMap((g) =>
+          g.feeds.map((f) => (
+            <link
+              rel="alternate"
+              type={feedTypes[f.format]}
+              title={`${SITE_TITLE} | ${g.name} ${f.format} Feed`}
+              href={f.url}
+            />
+          ))
+        )
+    }
+  </Fragment>
+  <section>
+    <h1>Feeds</h1>
+    <hr />
+    <p class="page-desc">
+      {description} Pick a format your newsreader supports.
+      <i>
+        (Visit <a href="https://aboutfeeds.com" target="_blank">About Feeds</a> to
+        learn more.)
+      </i>
+    </p>
+    {
+      groups.map((group) => (
+        <>
+          <h2>{group.name}</h2>
+          <p class="group-desc" set:html={group.desc} />
+          <ul>
+            {group.feeds.map((feed) => (
+              <li>
+                <span class="feed-title">
+                  {feed.format === 'RSS' && (
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M4 11a9 9 0 0 1 9 9" />
+                      <path d="M4 4a16 16 0 0 1 16 16" />
+                      <circle cx="5" cy="19" r="1" />
+                    </svg>
+                  )}
+                  {feed.format === 'Atom' && (
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <circle cx="12" cy="12" r="1" />
+                      <path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.5-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.5 4.52 9.87 6.54 11.9 4.5Z" />
+                      <path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5Z" />
+                    </svg>
+                  )}
+                  {feed.format === 'JSON' && (
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1" />
+                      <path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1" />
+                    </svg>
+                  )}
+                  <a href={'path' in feed ? feed.path : feed.url} target="_blank" class="title-link">
+                    {feed.format}
+                  </a>
+                  <button
+                    class="feed-copy"
+                    data-url={feed.url}
+                    aria-label={`Copy ${group.name} ${feed.format} feed URL`}
+                  >
+                    Copy URL
+                  </button>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </>
+      ))
+    }
+    <hr />
+    <BackToTop />
+  </section>
+</BaseLayout>
+
+<script>
+  const flash = (btn: HTMLButtonElement, label: string) => {
+    btn.textContent = label;
+    setTimeout(() => (btn.textContent = 'Copy URL'), 2000);
+  };
+
+  const fallbackCopy = (text: string, btn: HTMLButtonElement) => {
+    const textArea = document.createElement('textarea');
+    textArea.value = text;
+    textArea.style.position = 'fixed';
+    textArea.style.left = '-999999px';
+    document.body.appendChild(textArea);
+    textArea.select();
+    try {
+      document.execCommand('copy');
+      flash(btn, 'Copied!');
+    } catch {
+      flash(btn, 'Failed');
+    }
+    document.body.removeChild(textArea);
+  };
+
+  document.querySelectorAll<HTMLButtonElement>('.feed-copy').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const url = btn.dataset.url ?? '';
+      if (navigator.clipboard) {
+        navigator.clipboard
+          .writeText(url)
+          .then(() => flash(btn, 'Copied!'))
+          .catch(() => fallbackCopy(url, btn));
+      } else {
+        fallbackCopy(url, btn);
+      }
+    });
+  });
+</script>
