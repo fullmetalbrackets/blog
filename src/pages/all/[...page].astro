@@ -9,7 +9,7 @@ import BackToTop from '@components/BackToTop.astro';
 import CollectionPageSchema from '@components/CollectionPageSchema.astro';
 import BreadcrumbSchema from '@components/BreadcrumbSchema.astro';
 import { Image } from 'astro:assets';
-import { SITE_URL } from '@consts';
+import { SITE_URL, SITE_TITLE } from '@consts';
 import { pages as sitePages, type Page } from '@data/pages';
 import { hashKey } from '@utils/cacheKey';
 
@@ -77,6 +77,9 @@ const pageUrl =
     description={description}
     url={pageUrl}
   />
+  <link slot="head" rel="alternate" type="application/rss+xml" title={`${SITE_TITLE} | Firehose RSS Feed`} href="/feeds/all/rss.xml" />
+  <link slot="head" rel="alternate" type="application/atom+xml" title={`${SITE_TITLE} | Firehose Atom Feed`} href="/feeds/all/atom.xml" />
+  <link slot="head" rel="alternate" type="application/feed+json" title={`${SITE_TITLE} | Firehose JSON Feed`} href="/feeds/all/feed.json" />
   <section class="h-feed">
     <h1 class="p-name">{title}</h1>
     <a class="u-url" href={`${SITE_URL}/all`} hidden>Permalink</a>
