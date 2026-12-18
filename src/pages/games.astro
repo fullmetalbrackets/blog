@@ -24,6 +24,10 @@ import PS1 from '@img/games/psx.svg';
 import XB from '@img/games/xbox.svg';
 import Steam from '@img/games/steam.svg';
 import Epic from '@img/games/epic.svg';
+import GOG from '@img/games/gog.svg';
+import Ubi from '@img/games/ubi.svg';
+import Origin from '@img/games/origin.svg';
+import Prime from '@img/games/prime-gaming.svg';
 import FormattedDate from '@components/FormattedDate.astro';
 import { pages } from '@data/pages';
 import { pageUpdates } from '@utils/pageUpdates';
@@ -57,6 +61,10 @@ const platformIcons: Record<string, { component: any; class?: string }> = {
   'XBox 360': { component: XB },
   Steam: { component: Steam },
   Epic: { component: Epic, class: 'epic-icon' },
+  'GOG Galaxy': { component: GOG, class: 'gog-icon' },
+  'Ubisoft Connect': { component: Ubi, class: 'ubi-icon' },
+  'EA Origin': { component: Origin, class: 'origin-icon'},
+  'Prime Gaming': { component: Prime, class: 'prime-icon' }
 };
 
 const allGames = gamesByPlatform
@@ -132,12 +140,22 @@ const { title, description } = pages.find((p) => p.href === '/games')!;
                   )}
                   {platform === 'Steam' && (
                     <p class="platform-note">
-                      This is only a <b>partial</b> list, as I have 528 games in my Steam Library and I've never played most of them.
+                      This is only a <i>partial</i> list, as I have <b>530</b> games in my Steam Library and I've never played most of them.
                     </p>
                   )}
                   {platform === 'Nintendo Switch 2' && (
                     <p class="platform-note">
                       Most of these are <em>Nintendo Switch 2 Edition</em> upgrades of Switch games I already owned.
+                    </p>
+                  )}
+                  {platform === 'GOG Galaxy' && (
+                    <p class="platform-note">
+                      I think these are mostly from Twitch Prime/Prime Gaming free giveaways.
+                    </p>
+                  )}
+                  {platform === 'Prime Gaming' && (
+                    <p class="platform-note">
+                      Exclusively free games claimed from Twitch via Amazon Prime
                     </p>
                   )}
                   <ul>
@@ -264,17 +282,17 @@ const { title, description } = pages.find((p) => p.href === '/games')!;
       margin-bottom: -1em;
     }
 
-    .switch2-icon {
+    .switch2-icon, .wii-icon {
       width: 36px;
       height: auto;
     }
 
-    .wii-icon {
-      width: 36px;
+    .ubi-icon, .prime-icon {
+      width: 32px;
       height: auto;
     }
 
-    .epic-icon {
+    .epic-icon, .gog-icon, .origin-icon {
       width: auto;
       height: 32px;
     }
