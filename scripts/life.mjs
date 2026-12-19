@@ -22,7 +22,7 @@ type: game
 title: ${title}
 pubDate: ${pubDate}
 platform: 
-image: ./_images/${slug}.webp
+image: ./_images/${slug}.jpg
 rating: liked
 ---
 `,
