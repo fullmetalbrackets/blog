@@ -12,6 +12,7 @@ This game has not aged well visually, but the mechanics are so deep and the writ
 ## Related
 
 - [Sid Meier's Civilization IV](game_sid-meiers-civilization-iv)
+- [Sid Meier's Civilization IV: Colonization](game_sid-meiers-civilization-iv-colonization)
 - [Sid Meier's Civilization V](game_sid-meiers-civilization-v)
 - [Sid Meier's Civilization VI](game_sid-meiers-civilization-vi)
 - [Sid Meier's Civilization: Beyond Earth](game_sid-meiers-civilization-beyond-earth)

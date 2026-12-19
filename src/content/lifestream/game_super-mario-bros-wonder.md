@@ -11,4 +11,7 @@ A 2D Mario game in the 2020's and it's actually super fun? Inject it directly in
 
 ## Related
 
+- [Super Mario Land 2: 6 Golden Coins](game_super-mario-land-2-6-golden-coins)
 - [Super Mario World](game_super-mario-world)
+- [Super Mario 3D All-Stars](game_super-mario-3d-all-stars)
+- [Super Mario Oddysey](game_super-mario-oddysey)

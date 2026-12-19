@@ -14,6 +14,7 @@ rating: loved
 ## Related
 
 - [Sid Meier's Alpha Centauri](game_sid-meiers-alpha-centauri)
+- [Sid Meier's Civilization IV: Colonization](game_sid-meiers-civilization-iv-colonization)
 - [Sid Meier's Civilization V](game_sid-meiers-civilization-v)
 - [Sid Meier's Civilization VI](game_sid-meiers-civilization-vi)
 - [Sid Meier's Civilization: Beyond Earth](game_sid-meiers-civilization-beyond-earth)

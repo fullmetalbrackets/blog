@@ -7,3 +7,7 @@ rating: liked
 ---
 
 Second movie in the Pauly Shore trilogy.
+
+## Previously Watched
+
+- 11/08/2016

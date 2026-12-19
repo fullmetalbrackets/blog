@@ -8,3 +8,10 @@ rating: loved
 ---
 
 God I loved this game as a kid, but hell if I know where my cartridge ended up. (Or my Game Boy, for that matter.) Happy to replay it on Nintendo Switch Online emulator thing.
+
+## Related
+
+- [Super Mario World](game_super-mario-world)
+- [Super Mario 3D All-Stars](game_super-mario-3d-all-stars)
+- [Super Mario Bros. Wonder](game_super-mario-bros-wonder)
+- [Super Mario Oddysey](game_super-mario-oddysey)

@@ -7,3 +7,7 @@ rating: loved
 ---
 
 I love this movie, but it makes me feel old.
+
+## Previously Watched
+
+- 9/27/2015

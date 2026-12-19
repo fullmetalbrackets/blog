@@ -8,6 +8,10 @@ rating: loved
 
 March 27, 2026 was the *25th anniversary* of this gem.
 
+## Previously Watched
+
+- 6/25/2016
+
 ## Related
 
 - [The Mummy](movie_the-mummy)

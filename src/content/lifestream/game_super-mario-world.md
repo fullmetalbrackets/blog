@@ -11,4 +11,7 @@ Forever a masterpiece.
 
 ## Related
 
+- [Super Mario Land 2: 6 Golden Coins](game_super-mario-land-2-6-golden-coins)
+- [Super Mario 3D All-Stars](game_super-mario-3d-all-stars)
 - [Super Mario Bros. Wonder](game_super-mario-bros-wonder)
+- [Super Mario Oddysey](game_super-mario-oddysey)

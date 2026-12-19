@@ -31,5 +31,6 @@ After finishing this latest campaign (I beat the game as Hiawatha this time) I c
 
 - [Sid Meier's Alpha Centauri](game_sid-meiers-alpha-centauri)
 - [Sid Meier's Civilization IV](game_sid-meiers-civilization-iv)
-- [Sid Meier's Civilization VI](game_sid-meiers-civilization-vi)
+- [Sid Meier's Civilization IV: Colonization](game_sid-meiers-civilization-iv-colonization)
 - [Sid Meier's Civilization: Beyond Earth](game_sid-meiers-civilization-beyond-earth)
+- [Sid Meier's Civilization VI](game_sid-meiers-civilization-vi)

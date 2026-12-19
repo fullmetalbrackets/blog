@@ -7,3 +7,7 @@ rating: loved
 ---
 
 This is one of my wife's favorite movies.
+
+## Previously Watched
+
+- 4/7/2017

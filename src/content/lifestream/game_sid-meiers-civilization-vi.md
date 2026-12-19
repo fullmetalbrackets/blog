@@ -25,5 +25,6 @@ Civ V is still my all-time favorite, but this is great and just as addictive.
 
 - [Sid Meier's Alpha Centauri](game_sid-meiers-alpha-centauri)
 - [Sid Meier's Civilization IV](game_sid-meiers-civilization-iv)
+- [Sid Meier's Civilization IV: Colonization](game_sid-meiers-civilization-iv-colonization)
 - [Sid Meier's Civilization V](game_sid-meiers-civilization-v)
 - [Sid Meier's Civilization: Beyond Earth](game_sid-meiers-civilization-beyond-earth)
