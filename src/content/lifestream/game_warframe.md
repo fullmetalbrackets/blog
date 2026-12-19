@@ -7,6 +7,4 @@ image: ./_images/warframe.png
 rating: loved
 ---
 
-## Previously Played
-
-- 2/28/2019
+This game is fun and addictive, and totally free. I've put more than 475 hours into it, and I enjoyed every minute, but I'm going to take an extended break from it.
