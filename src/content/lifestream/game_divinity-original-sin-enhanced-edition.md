@@ -1,7 +1,7 @@
 ---
 type: game
 title: 'Divinity: Original Sin - Enhanced Edition'
-pubDate: 2018-06-17 12:00:00
+pubDate: 2015-01-14 12:00:00
 platform: PC
 image: ./_images/divinity-original-sin-enhanced-edition.png
 rating: loved
