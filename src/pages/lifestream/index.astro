@@ -431,7 +431,10 @@ const lifestreamItems = entries.map((entry) => ({
   #filter-2021:checked ~ details .filters label[for='filter-2021'],
   #filter-2020:checked ~ details .filters label[for='filter-2020'],
   #filter-2019:checked ~ details .filters label[for='filter-2019'],
-  #filter-2018:checked ~ details .filters label[for='filter-2018'] {
+  #filter-2018:checked ~ details .filters label[for='filter-2018'],
+  #filter-2017:checked ~ details .filters label[for='filter-2017'],
+  #filter-2016:checked ~ details .filters label[for='filter-2016'],
+  #filter-2015:checked ~ details .filters label[for='filter-2015'] {
     background-color: var(--info);
     color: #000;
     opacity: 1;
@@ -580,7 +583,10 @@ const lifestreamItems = entries.map((entry) => ({
   #filter-2021:not(:checked) ~ .ls-grid .card[data-year='2021'],
   #filter-2020:not(:checked) ~ .ls-grid .card[data-year='2020'],
   #filter-2019:not(:checked) ~ .ls-grid .card[data-year='2019'],
-  #filter-2018:not(:checked) ~ .ls-grid .card[data-year='2018'] {
+  #filter-2018:not(:checked) ~ .ls-grid .card[data-year='2018'],
+  #filter-2017:not(:checked) ~ .ls-grid .card[data-year='2017'],
+  #filter-2016:not(:checked) ~ .ls-grid .card[data-year='2016'],
+  #filter-2015:not(:checked) ~ .ls-grid .card[data-year='2015'] {
     display: none;
   }
 
@@ -650,7 +656,8 @@ const lifestreamItems = entries.map((entry) => ({
     #filter-2021:checked ~ details .filters label[for='filter-2021']:hover,
     #filter-2020:checked ~ details .filters label[for='filter-2020']:hover,
     #filter-2019:checked ~ details .filters label[for='filter-2019']:hover,
-    #filter-2018:checked ~ details .filters label[for='filter-2018']:hover {
+    #filter-2018:checked ~ details .filters label[for='filter-2018']:hover,
+    #filter-2017:checked ~ details .filters label[for='filter-2017']:hover,    #filter-2016:checked ~ details .filters label[for='filter-2016']:hover,    #filter-2015:checked ~ details .filters label[for='filter-2015']:hover {
       background: var(--hover);
     }
     .filter-btn:hover {

@@ -6,6 +6,8 @@ image: ./_images/dune-part-1.webp
 rating: masterpiece
 ---
 
+Amazing adaptation. I've seen the 80's original adaptation (weird but awesome) and the Sci-Fi Channel miniseries adaptation (needed a bigger budget, but very good and book accurate), and this one surpasses both easily even though it's only around half the story.
+
 ## Previously Watched
 
 - 2/29/2024
@@ -14,3 +16,4 @@ rating: masterpiece
 ## Related
 
 - [Dune: Part Two](movie_dune-part-2)
+- [Dune: Part Three](movie_dune-part-3)
