@@ -77,7 +77,7 @@ tag: information
 
 <em>Total:</em> <span class="sub-font w9 secondary">6</span>
 
-- [Adventure of Elliot: The Millenium Tales](/lifestream/game_the-adventures-of-elliot-the-millennium-tales) - *Fun, but got repetitive... I'll come back to it*
+- [Adventure of Elliot: The Millenium Tales](/lifestream/game_the-adventures-of-elliot-the-millennium-tales) - *Fun, but got repetitive... I'll try again someday*
 - [Grand Theft Auto III: The Definitive Edition](/lifestream/game_grand-theft-auto-iii-the-definitive-edition) - *Feels old, or I'm too old to find it fun anymore*
 - [Need for Speed Heat](/lifestream/game_need-for-speed-heat) - *Looks and plays great, but too easy and therefore boring*
 - [Radiant Silvergun](/lifestream/game_radiant-silvergun) - *It's fun, but too hard for me to keep coming back to*
@@ -86,17 +86,18 @@ tag: information
 
 ## Plan to play in 2027
 
-<em>Total:</em> <span class="sub-font w9 secondary">5</span>
+<em>Total:</em> <span class="sub-font w9 secondary">6</span>
 
 - Ace Combat 6: Fires of Liberation
 - Colony Wars: Vengeance
 - Hollow Knight: Silksong *(Act III + Sea of Sorrow DLC)*
+- Metroid Ravenous **(Day 1, baby!)**
 - The Last Guardian
 - Thief: The Dark Project Remastered
 
 ## Related
 
-- [Video games I finished in 2025](beaten-games-2025)
-- [Video games I finished in 2024](beaten-games-2024)
-- [Video games I finished in 2023](beaten-games-2023)
-- [Video games I finished in 2022](beaten-games-2022)
+- [Video games I played in 2025](beaten-games-2025)
+- [Video games I played in 2024](beaten-games-2024)
+- [Video games I played in 2023](beaten-games-2023)
+- [Video games I played in 2022](beaten-games-2022)
