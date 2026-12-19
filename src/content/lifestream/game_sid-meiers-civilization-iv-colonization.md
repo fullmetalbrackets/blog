@@ -1,7 +1,7 @@
 ---
 type: game
 title: "Sid Meier's Civilization IV: Colonization"
-pubDate: 2015-04-27 12:00:00
+pubDate: 2015-04-15 12:00:00
 platform: PC
 image: ./_images/sid-meiers-civilization-iv-colonization.jpg
 rating: liked
