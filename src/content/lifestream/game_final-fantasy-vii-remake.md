@@ -1,6 +1,6 @@
 ---
 type: game
-title: Final Fantasy VII Remake
+title: Final Fantasy VII Remake Intergrade
 pubDate: 2024-06-24 12:00:00
 platform: PlayStation 5
 image: ./_images/final-fantasy-vii-remake.jpg
