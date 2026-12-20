@@ -1,7 +1,8 @@
 ---
 type: movie
-title: Dune
+title: 'Dune: Part One'
 pubDate: 2025-01-04 12:00:00
+updatedDate: 2026-12-19 12:00:00
 image: ./_images/dune-part-1.webp
 rating: masterpiece
 ---
@@ -10,10 +11,10 @@ Amazing adaptation. I've seen the 80's original adaptation (weird but awesome) a
 
 ## Previously Watched
 
+- 1/4/2025
 - 2/29/2024
 - 10/24/2021
 
 ## Related
 
 - [Dune: Part Two](movie_dune-part-2)
-- [Dune: Part Three](movie_dune-part-3)
