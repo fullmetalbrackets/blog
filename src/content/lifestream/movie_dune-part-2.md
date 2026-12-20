@@ -2,6 +2,7 @@
 type: movie
 title: 'Dune: Part Two'
 pubDate: 2025-01-05 12:00:00
+updatedDate: 2026-12-19 18:00:00
 image: ./_images/dune-part-2.webp
 rating: masterpiece
 ---
@@ -10,9 +11,9 @@ Even better than the original and a great adaptation of the second half of the b
 
 ## Previously Watched
 
+- 1/5/2025
 - 3/2/2024
 
 ## Related
 
-- [Dune](movie_dune)
-- [Dune: Part Three](movie_dune-part-3)
+- [Dune](movie_dune-part-1)
