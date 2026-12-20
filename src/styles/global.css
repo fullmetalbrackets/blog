@@ -1249,15 +1249,23 @@ button a,
 button a:active,
 button a:visited,
 button a:hover,
+button a:focus,
 a.button,
 a.button:active,
 a.button:visited,
 a.button:hover,
+a.button:focus,
 a.btn,
 a.btn:active,
 a.btn:visited,
-a.btn:hover {
+a.btn:hover,
+a.btn:focus {
   color: #000;
+}
+
+button a:active, a.button:active, a.btn:active {
+  box-shadow: none;
+  transform: translate(0px, 0px);
 }
 
 a.button:hover {
