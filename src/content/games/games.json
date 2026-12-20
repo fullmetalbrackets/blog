@@ -35,7 +35,8 @@
       },
       {
         "moby": 0,
-        "title": "The Legend of Zelda: Ocarina of Time (remake)"
+        "title": "The Legend of Zelda: Ocarina of Time (remake)",
+        "physical": true
       },
       {
         "moby": 203119,
@@ -81,7 +82,8 @@
       },
       {
         "moby": 0,
-        "title": "Donkey Kong Country Returns HD"
+        "title": "Donkey Kong Country Returns HD",
+        "physical": true
       },
       {
         "moby": 0,
@@ -89,11 +91,13 @@
       },
       {
         "moby": 0,
-        "title": "Fire Emblem: Three Houses"
+        "title": "Fire Emblem: Three Houses",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "Fire Emblem Warriors"
+        "title": "Fire Emblem Warriors",
+        "physical": true
       },
       {
         "moby": 0,
@@ -109,15 +113,18 @@
       },
       {
         "moby": 0,
-        "title": "Mario + Rabbids Kingdom Battle"
+        "title": "Mario + Rabbids Kingdom Battle",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "Mario + Rabbids Sparks of Hope"
+        "title": "Mario + Rabbids Sparks of Hope",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "Mario Kart 8 Deluxe"
+        "title": "Mario Kart 8 Deluxe",
+        "physical": true
       },
       {
         "moby": 0,
@@ -153,19 +160,23 @@
       },
       {
         "moby": 0,
-        "title": "Super Mario Odyssey"
+        "title": "Super Mario Odyssey",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "Super Mario RPG"
+        "title": "Super Mario RPG",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "Super Mario Bros. Wonder"
+        "title": "Super Mario Bros. Wonder",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "Super Smash Bros. Ultimate"
+        "title": "Super Smash Bros. Ultimate",
+        "physical": true
       },
       {
         "moby": 0,
@@ -173,204 +184,251 @@
       },
       {
         "moby": 0,
-        "title": "The Legend of Zelda: Breath of the Wild"
+        "title": "The Legend of Zelda: Breath of the Wild",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "The Legend of Zelda: Echoes of Wisdom"
+        "title": "The Legend of Zelda: Echoes of Wisdom",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "The Legend of Zelda: Link's Awakening"
+        "title": "The Legend of Zelda: Link's Awakening",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "The Legend of Zelda: Tears of the Kingdom"
+        "title": "The Legend of Zelda: Tears of the Kingdom",
+        "physical": true
       }
     ],
     "Wii": [
       {
         "moby": 0,
-        "title": "Mario Kart Wii"
+        "title": "Mario Kart Wii",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "Mario Strikers Charged"
+        "title": "Mario Strikers Charged",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "My Fitness Coach: Get In Shape"
+        "title": "My Fitness Coach: Get In Shape",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "New Super Mario Bros. Wii"
+        "title": "New Super Mario Bros. Wii",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "Wii Fit"
+        "title": "Wii Fit",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "Wii Play"
+        "title": "Wii Play",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "Wii Sports Resort"
+        "title": "Wii Sports Resort",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "Wii Sports [Pack In]"
+        "title": "Wii Sports [Pack In]",
+        "physical": true
       }
     ],
     "GameCube": [
       {
         "moby": 0,
-        "title": "Animal Crossing"
+        "title": "Animal Crossing",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "Eternal Darkness: Sanity's Requiem"
+        "title": "Eternal Darkness: Sanity's Requiem",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "Final Fantasy Crystal Chronicles"
+        "title": "Final Fantasy Crystal Chronicles",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "F-Zero GX"
+        "title": "F-Zero GX",
+        "physical": true
       },
       {
         "moby": 166,
-        "title": "Mario Kart: Double Dash!!"
+        "title": "Mario Kart: Double Dash!!",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "Metroid Prime"
+        "title": "Metroid Prime",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "Metroid Prime 2: Echoes"
+        "title": "Metroid Prime 2: Echoes",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "Metal Gear Solid: The Twin Snakes"
+        "title": "Metal Gear Solid: The Twin Snakes",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "Paper Mario: The Thousand Year Door"
+        "title": "Paper Mario: The Thousand Year Door",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "Prince of Persia: Sands of Time"
+        "title": "Prince of Persia: Sands of Time",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "Resident Evil 4"
+        "title": "Resident Evil 4",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "Resident Evil Zero"
+        "title": "Resident Evil Zero",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "Super Smash Bros. Melee"
+        "title": "Super Smash Bros. Melee",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "Tales of Symphonia"
+        "title": "Tales of Symphonia",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "The Legend of Zelda: The Wind Waker"
+        "title": "The Legend of Zelda: The Wind Waker",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "The Legend of Zelda: Twilight Princess"
+        "title": "The Legend of Zelda: Twilight Princess",
+        "physical": true
       }
     ],
     "Nintendo 3DS": [
       {
         "moby": 0,
-        "title": "Mario Kart 7"
+        "title": "Mario Kart 7",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "Metroid: Samus Returns"
+        "title": "Metroid: Samus Returns",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "The Legend of Zelda: A Link Between Worlds"
+        "title": "The Legend of Zelda: A Link Between Worlds",
+        "physical": true
       }
     ],
     "Nintendo DS": [
       {
         "moby": 0,
-        "title": "Castlevania: Dawn of Sorrow"
+        "title": "Castlevania: Dawn of Sorrow",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "Chrono Trigger"
+        "title": "Chrono Trigger",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "Dragon Quest IX: Sentinels of the Starry Sky"
+        "title": "Dragon Quest IX: Sentinels of the Starry Sky",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "Final Fantasy Tactics A2: Grimoire of the Rift"
+        "title": "Final Fantasy Tactics A2: Grimoire of the Rift",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "Mario Kart DS"
+        "title": "Mario Kart DS",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "Meteos"
+        "title": "Meteos",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "New Super Mario Bros."
+        "title": "New Super Mario Bros.",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "Tetris DS"
+        "title": "Tetris DS",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "The Legend of Zelda: Phantom Hourglass"
+        "title": "The Legend of Zelda: Phantom Hourglass",
+        "physical": true
       }
     ],
     "GameBoy Advance": [
       {
         "moby": 0,
-        "title": "Castlevania: Aria of Sorrow"
+        "title": "Castlevania: Aria of Sorrow",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "Final Fantasy Tactics Advance"
+        "title": "Final Fantasy Tactics Advance",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "Mario Kart Advance"
+        "title": "Mario Kart Advance",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "Metroid Fusion"
+        "title": "Metroid Fusion",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "Metroid Zero Mission"
+        "title": "Metroid Zero Mission",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "Pokemon: Fire Red"
+        "title": "Pokemon: Fire Red",
+        "physical": true
       }
     ],
 
     "PlayStation 5": [
       {
         "moby": 0,
-        "title": "Final Fantasy VII Remake Intergrade"
+        "title": "Final Fantasy VII Remake Intergrade",
+        "physical": true
       },
       {
         "moby": 0,
@@ -378,7 +436,8 @@
       },
       {
         "moby": 0,
-        "title": "God of War: Ragnarok"
+        "title": "God of War: Ragnarok",
+        "physical": true
       },
       {
         "moby": 0,
@@ -386,19 +445,23 @@
       },
       {
         "moby": 0,
-        "title": "Hogwarts Legacy"
+        "title": "Hogwarts Legacy",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "Marvel's Spider-Man: Miles Morales"
+        "title": "Marvel's Spider-Man: Miles Morales",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "Ratchet & Clank: Rift Apart"
+        "title": "Ratchet & Clank: Rift Apart",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "Resident Evil 4 (Remake)"
+        "title": "Resident Evil 4 (Remake)",
+        "physical": true
       },
       {
         "moby": 0,
@@ -408,23 +471,23 @@
     "PlayStation 4": [
       {
         "moby": 0,
-        "title": "Bloodborne"
-      },
-      {
-        "moby": 0,
-        "title": "God of War"
+        "title": "Bloodborne",
+        "physical": true
       },
       {
         "moby": 146988,
-        "title": "Ghost of Tsushima"
+        "title": "Ghost of Tsushima",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "Red Dead Redemption 2"
+        "title": "Red Dead Redemption 2",
+        "physical": true
       },
-            {
+      {
         "moby": 0,
-        "title": "The Last Guardian"
+        "title": "The Last Guardian",
+        "physical": true
       }
     ],
     "PlayStation 3": [
@@ -438,114 +501,130 @@
       },
       {
         "moby": 0,
-        "title": "Kingdom Hearts HD 2.5 ReMIX"
+        "title": "Kingdom Hearts HD 2.5 ReMIX",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "Metal Gear Solid 4: Guns of the Patriots"
+        "title": "Metal Gear Solid 4: Guns of the Patriots",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "Ratchet & Clank Collection"
+        "title": "Ratchet & Clank Collection",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "The Last Of Us"
+        "title": "The Last Of Us",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "Uncharted: Drake's Fortune"
+        "title": "Uncharted: Drake's Fortune",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "Uncharted 2: Among Thieves"
+        "title": "Uncharted 2: Among Thieves",
+        "physical": true
       }
     ],
     "PlayStation 2": [
       {
         "moby": 0,
-        "title": "Final Fantasy X"
+        "title": "Final Fantasy X",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "Final Fantasy XII"
+        "title": "Final Fantasy XII",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "Grand Theft Auto III"
+        "title": "Jak II",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "Grand Theft Auto: Vice City"
+        "title": "Metal Gear Solid 2: Sons of Liberty",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "Jak II"
+        "title": "Metal Gear Solid 3: Snake Eater",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "Metal Gear Solid 2: Sons of Liberty"
-      },
-      {
-        "moby": 0,
-        "title": "Metal Gear Solid 3: Snake Eater"
-      },
-      {
-        "moby": 0,
-        "title": "Ratchet & Clank"
+        "title": "Ratchet & Clank",
+        "physical": true
       }
     ],
     "PlayStation": [
       {
         "moby": 0,
-        "title": "Chrono Cross"
+        "title": "Chrono Cross",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "Colony Wars"
+        "title": "Colony Wars",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "Colony Wars: Vengeance"
+        "title": "Colony Wars: Vengeance",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "Final Fantasy Tactics"
+        "title": "Final Fantasy Tactics",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "Final Fantasy VII"
+        "title": "Final Fantasy VII",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "Final Fantasy VIII"
+        "title": "Final Fantasy VIII",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "Final Fantasy IX"
+        "title": "Final Fantasy IX",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "Parasite Eve"
+        "title": "Parasite Eve",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "Resident Evil 2"
+        "title": "Resident Evil 2",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "Tenchu 2: Birth of the Stealth Assassins"
+        "title": "Tenchu 2: Birth of the Stealth Assassins",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "Vagrant Story"
+        "title": "Vagrant Story",
+        "physical": true
       }
     ],
 
     "XBox 360": [
       {
         "moby": 0,
-        "title": "Ace Combat 6: Fires of Liberation"
+        "title": "Ace Combat 6: Fires of Liberation",
+        "physical": true
       },
       {
         "moby": 0,
@@ -557,7 +636,8 @@
       },
       {
         "moby": 0,
-        "title": "Bioshock Infinite"
+        "title": "Bioshock Infinite",
+        "physical": true
       },
       {
         "moby": 0,
@@ -621,11 +701,13 @@
       },
       {
         "moby": 0,
-        "title": "Fallout 3"
+        "title": "Fallout 3",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "Fallout: New Vegas"
+        "title": "Fallout: New Vegas",
+        "physical": true
       },
       {
         "moby": 0,
@@ -633,11 +715,13 @@
       },
       {
         "moby": 0,
-        "title": "Forza Horizon"
+        "title": "Forza Horizon",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "Gears of War"
+        "title": "Gears of War",
+        "physical": true
       },
       {
         "moby": 0,
@@ -645,11 +729,13 @@
       },
       {
         "moby": 0,
-        "title": "Gears of War 3"
+        "title": "Gears of War 3",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "Grand Theft Auto IV"
+        "title": "Grand Theft Auto IV",
+        "physical": true
       },
       {
         "moby": 0,
@@ -701,7 +787,8 @@
       },
       {
         "moby": 0,
-        "title": "Red Dead Redemption"
+        "title": "Red Dead Redemption",
+        "physical": true
       },
       {
         "moby": 0,
@@ -717,7 +804,8 @@
       },
       {
         "moby": 0,
-        "title": "The Chronicles of Riddick"
+        "title": "The Chronicles of Riddick: Escape from Butcher Bay",
+        "physical": true
       },
       {
         "moby": 0,
@@ -725,11 +813,13 @@
       },
       {
         "moby": 0,
-        "title": "The Elder Scrolls IV: Oblivion"
+        "title": "The Elder Scrolls IV: Oblivion",
+        "physical": true
       },
       {
         "moby": 0,
-        "title": "The Elder Scrolls V: Skyrim"
+        "title": "The Elder Scrolls V: Skyrim",
+        "physical": true
       },
       {
         "moby": 0,

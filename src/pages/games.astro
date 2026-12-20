@@ -28,6 +28,8 @@ import GOG from '@img/games/gog.svg';
 import Ubi from '@img/games/ubi.svg';
 import EA from '@img/games/ea.svg';
 import Prime from '@img/games/prime-gaming.svg';
+import SD from '@img/icons/sd.svg';
+import Disc from '@img/icons/disc.svg';
 import FormattedDate from '@components/FormattedDate.astro';
 import { pages } from '@data/pages';
 import { pageUpdates } from '@data/pageUpdates';
@@ -43,6 +45,7 @@ type GameEntry = {
   moby: number;
   title: string;
   image?: ImageMetadata;
+  physical?: boolean;
 };
 
 const platformIcons: Record<string, { component: any; class?: string }> = {
@@ -65,6 +68,22 @@ const platformIcons: Record<string, { component: any; class?: string }> = {
   'Ubisoft Connect': { component: Ubi, class: 'ubi-icon' },
   'EA Games': { component: EA, class: 'ea-icon'},
   'Amazon Games': { component: Prime, class: 'prime-icon' }
+};
+
+const physicalMedia: Record<string, { component: any; label: string }> = {
+  'Nintendo Switch 2': { component: SD, label: 'Physical cartridge' },
+  'Nintendo Switch': { component: SD, label: 'Physical cartridge' },
+  Wii: { component: Disc, label: 'Physical disc' },
+  'GameBoy Advance': { component: SD, label: 'Physical cartridge' },
+  'Nintendo DS': { component: SD, label: 'Physical cartridge' },
+  'Nintendo 3DS': { component: SD, label: 'Physical cartridge' },
+  GameCube: { component: Disc, label: 'Physical disc' },
+  PlayStation: { component: Disc, label: 'Physical disc' },
+  'PlayStation 2': { component: Disc, label: 'Physical disc' },
+  'PlayStation 3': { component: Disc, label: 'Physical disc' },
+  'PlayStation 4': { component: Disc, label: 'Physical disc' },
+  'PlayStation 5': { component: Disc, label: 'Physical disc' },
+  'XBox 360': { component: Disc, label: 'Physical disc' },
 };
 
 const allGames = gamesByPlatform
@@ -98,11 +117,11 @@ const { title, description } = pages.find((p) => p.href === '/games')!;
     >
     <hr />
     <p class="desc">
-      {description}
+      {description} Games whose physical versions I own are marked with <SD class="physical-icon"/> and <Disc class="physical-icon"/> icons.
     </p>
-    <span class="toggle-all-wrap">
-      <a href="#" id="toggle-all">[Toggle All]</a>
-    </span>
+    <button class="toggle-all-wrap btn">
+      <a href="#" id="toggle-all">Toggle All</a>
+    </button>
 
     {
       updatedDate && (
@@ -145,7 +164,7 @@ const { title, description } = pages.find((p) => p.href === '/games')!;
                   )}
                   {platform === 'Nintendo Switch 2' && (
                     <p class="platform-note">
-                      Most of these are <em>Nintendo Switch 2 Edition</em> upgrades of Switch games I already owned.
+                      Duplicates from Nintendo Switch games list are actually <em>Nintendo Switch 2 Edition</em> upgrades of those games.
                     </p>
                   )}
                   {platform === 'GOG Galaxy' && (
@@ -159,11 +178,23 @@ const { title, description } = pages.find((p) => p.href === '/games')!;
                     </p>
                   )}
                   <ul>
-                    {typedGames.map((game) => (
-                      <li>
-                        <span>{game.title}</span>
-                      </li>
-                    ))}
+                    {typedGames.map((game) => {
+                      const media = game.physical ? physicalMedia[platform] : undefined;
+                      const MediaIcon = media?.component;
+                      return (
+                        <li>
+                          {MediaIcon && (
+                            <MediaIcon
+                              class="physical-icon"
+                              title={media.label}
+                              aria-label={media.label}
+                              role="img"
+                            />
+                          )}
+                          <span>{game.title}</span>
+                        </li>
+                      );
+                    })}
                   </ul>
                 </div>
               </details>
@@ -182,12 +213,10 @@ const { title, description } = pages.find((p) => p.href === '/games')!;
     section {
       margin-bottom: 2em;
     }
-
     .desc {
       margin: 1em auto 0 auto;
       font-size: 1em;
     }
-
     div.date {
       display: flex;
       place-items: center;
@@ -197,7 +226,6 @@ const { title, description } = pages.find((p) => p.href === '/games')!;
       font-weight: 700;
       font-size: 1.1em;
     }
-
     span.updated {
       display: inherit;
       place-items: center;
@@ -206,41 +234,33 @@ const { title, description } = pages.find((p) => p.href === '/games')!;
       margin: 0 0.5em 0 0;
       padding: 0;
     }
-
     .content {
       margin: 0 auto 2em auto;
       max-width: 1000px;
     }
-
     details {
       margin-bottom: 0.5em;
       padding: 0;
     }
-
     details[open] {
       border-bottom: none;
     }
-
     details {
       border-bottom: 1px dotted var(--border);
     }
-
     summary > * {
       display: inline-flex;
       vertical-align: middle;
     }
-
     summary svg {
       fill: var(--emphasis);
     }
-
     .platform-icon {
       width: 100px;
       height: auto;
       margin: 0;
       padding: 0;
     }
-
     .count {
       display: inline-flex;
       justify-content: center;
@@ -254,7 +274,6 @@ const { title, description } = pages.find((p) => p.href === '/games')!;
       font-family: var(--sub-font);
       font-size: 0.5em;
     }
-
     .platform-note {
       padding: 4px 8px;
       background-color: var(--dropdown);
@@ -264,12 +283,10 @@ const { title, description } = pages.find((p) => p.href === '/games')!;
       font-style: italic;
       font-size: 0.75em;
     }
-
     ul {
       padding: 0 0 0 1em;
       margin: 0 0 1em 0;
     }
-
     li {
       align-items: center;
       gap: 0;
@@ -277,47 +294,53 @@ const { title, description } = pages.find((p) => p.href === '/games')!;
       padding: 0;
       font-size: 0.875em;
     }
-
     li:last-of-type {
       margin-bottom: -1em;
     }
-
     .switch2-icon, .wii-icon {
       width: 36px;
       height: auto;
     }
-
     .epic-icon, .gog-icon, .ea-icon {
       width: auto;
       height: 32px;
     }
-
     .prime-icon {
       width: 48px;
       height: auto;
     }
-
     .prime-icon ~ .count {
       margin-top: -1em;
     }
-
     details .details-content {
       transform-origin: top;
       overflow: hidden;
     }
-
     details[open] .details-content {
       animation: bounceOpen 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
       border-bottom: 1px dotted var(--border);
     }
-
     details .details-content.closing {
       animation: bounceClose 0.25s ease-in forwards;
     }
-
+    .physical-icon {
+      width: 24px;
+      height: 24px;
+      vertical-align: -0.25em;
+      fill: var(--gray);
+      display: inline;
+    }
     .toggle-all-wrap {
       margin: 1em auto;
       font-size: 0.875em;
+    }
+    .btn {
+      font-size: 0.75em;
+    }
+    .btn:active {
+      box-shadow: none;
+      transform: translate(0px, 0px);
+      background-color: var(--primary);
     }
 
     @media screen and (max-width: 667px) {
@@ -339,11 +362,29 @@ const { title, description } = pages.find((p) => p.href === '/games')!;
   <script>
     const toggleAll = document.getElementById('toggle-all');
 
+    const closeAnimated = (d: HTMLDetailsElement) => {
+      const content = d.querySelector<HTMLElement>('.details-content');
+      if (!content) {
+        d.open = false;
+        return;
+      }
+      content.classList.add('closing');
+      content.addEventListener(
+        'animationend',
+        (e) => {
+          if (e.target !== content) return;
+          d.open = false;
+          content.classList.remove('closing');
+        },
+        { once: true }
+      );
+    };
+
     toggleAll?.addEventListener('click', (e) => {
       e.preventDefault();
       const all = document.querySelectorAll<HTMLDetailsElement>('.content details');
       const allOpen = Array.from(all).every((d) => d.open);
-      all.forEach((d) => (d.open = !allOpen));
+      all.forEach((d) => (allOpen ? closeAnimated(d) : (d.open = true)));
     });
   </script>
 

@@ -72,6 +72,7 @@ const games = defineCollection({
             image: image().optional(),
             moby: z.number().optional(),
             steamdb: z.number().optional(),
+            physical: z.boolean().optional(),
           })
         )
       ),
