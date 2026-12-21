@@ -906,6 +906,9 @@ const hmIntensity = (key: string) => {
     h2.section-head {
       font-size: 1.2em;
     }
+    .intro {
+      font-size: 18px;
+    }
     .stat-grid {
       grid-template-columns: repeat(2, 1fr);
     }
@@ -973,18 +976,18 @@ const hmIntensity = (key: string) => {
     <!-- BLOG -->
     <h2 id="blog" class="section-head">Blog</h2>
     <p class="blog-intro">
-      My first blog post was on <strong
+      <p>My first blog post was on <strong
         >{fmtDateLong(firstPost.data.pubDate)}</strong
       > and my most recent was on <strong
         >{fmtDateLong(lastPost.data.pubDate)}</strong
-      >.<br />
-      I've written <strong>{totalWords.toLocaleString()}</strong> words total across
+      >.</p>
+      <p>I've written <strong>{totalWords.toLocaleString()}</strong> words total across
       <strong>{totalPosts}</strong> blog posts, averaging <strong
         >{avgWords.toLocaleString()}</strong
-      > words per post.<br />
-      <strong>{postsWithCode}</strong> posts contain code snippets, totaling <strong
+      > words per post.</p>
+      <p><strong>{postsWithCode}</strong> posts contain code snippets, totaling <strong
         >{totalCodeWords.toLocaleString()}</strong
-      > lines of code.
+      > lines of code.</p>
     </p>
     <div class="stat-grid">
       <div class="stat-card">
