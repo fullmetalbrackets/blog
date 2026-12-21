@@ -13,8 +13,12 @@ import Switch2 from '@img/games/switch2.svg';
 import Switch from '@img/games/switch.svg';
 import Wii from '@img/games/wii.svg';
 import GC from '@img/games/gc.svg';
+import N64 from '@img/games/nintendo64.svg';
+import SNES from '@img/games/snes.svg';
+import NES from '@img/games/nes.svg';
 import N3DS from '@img/games/3ds.svg';
 import DS from '@img/games/ds.svg';
+import GB from '@img/games/gameboy.svg';
 import GBA from '@img/games/gba.svg';
 import PS5 from '@img/games/ps5.svg';
 import PS4 from '@img/games/ps4.svg';
@@ -28,6 +32,7 @@ import GOG from '@img/games/gog.svg';
 import Ubi from '@img/games/ubi.svg';
 import EA from '@img/games/ea.svg';
 import Prime from '@img/games/prime-gaming.svg';
+import Windows from '@img/games/windows.svg';
 import SD from '@img/icons/sd.svg';
 import Disc from '@img/icons/disc.svg';
 import FormattedDate from '@components/FormattedDate.astro';
@@ -58,23 +63,32 @@ const platformIcons: Record<string, { component: any; class?: string }> = {
   'Nintendo Switch': { component: Switch },
   Wii: { component: Wii, class: 'wii-icon' },
   GameCube: { component: GC },
+  NES: { component: NES, class: 'nes-icon' },
+  'Super NES': { component: SNES, class: 'snes-icon' },
+  'Nintendo 64': { component: N64 },
   'Nintendo 3DS': { component: N3DS },
   'Nintendo DS': { component: DS },
-  'GameBoy Advance': { component: GBA },
+  'Game Boy': { component: GB },
+  'Game Boy Advance': { component: GBA },
   'XBox 360': { component: XB },
   Steam: { component: Steam },
   Epic: { component: Epic, class: 'epic-icon' },
   'GOG Galaxy': { component: GOG, class: 'gog-icon' },
   'Ubisoft Connect': { component: Ubi, class: 'ubi-icon' },
   'EA Games': { component: EA, class: 'ea-icon'},
-  'Amazon Games': { component: Prime, class: 'prime-icon' }
+  'Amazon Games': { component: Prime, class: 'prime-icon' },
+  "Classic PC Games": { component: Windows },
 };
 
 const physicalMedia: Record<string, { component: any; label: string }> = {
   'Nintendo Switch 2': { component: SD, label: 'Physical cartridge' },
   'Nintendo Switch': { component: SD, label: 'Physical cartridge' },
   Wii: { component: Disc, label: 'Physical disc' },
-  'GameBoy Advance': { component: SD, label: 'Physical cartridge' },
+  'Nintendo 64': { component: SD, label: 'Physical cartridge' },
+  'NES': { component: SD, label: 'Physical cartridge' },
+  'Super NES': { component: SD, label: 'Physical cartridge' },
+  'Game Boy': { component: SD, label: 'Physical cartridge' },
+  'Game Boy Advance': { component: SD, label: 'Physical cartridge' },
   'Nintendo DS': { component: SD, label: 'Physical cartridge' },
   'Nintendo 3DS': { component: SD, label: 'Physical cartridge' },
   GameCube: { component: Disc, label: 'Physical disc' },
@@ -84,6 +98,7 @@ const physicalMedia: Record<string, { component: any; label: string }> = {
   'PlayStation 4': { component: Disc, label: 'Physical disc' },
   'PlayStation 5': { component: Disc, label: 'Physical disc' },
   'XBox 360': { component: Disc, label: 'Physical disc' },
+  'Classic PC Games': { component: Disc, label: 'Physical disc' },
 };
 
 const allGames = gamesByPlatform
@@ -96,6 +111,10 @@ const allGames = gamesByPlatform
   : [];
 
 const { title, description } = pages.find((p) => p.href === '/games')!;
+const totalGames = allGames.length;
+const totalPhysical = gamesByPlatform
+  ? Object.values(gamesByPlatform).flat().filter((g: any) => g.physical).length
+  : 0;
 ---
 
 <BaseLayout
@@ -164,7 +183,7 @@ const { title, description } = pages.find((p) => p.href === '/games')!;
                   )}
                   {platform === 'Nintendo Switch 2' && (
                     <p class="platform-note">
-                      Duplicates from Nintendo Switch games list are actually <em>Nintendo Switch 2 Edition</em> upgrades of those games.
+                      Games marked with <b>★</b> are <em>Nintendo Switch 2 Edition</em> upgrades of original Nintendo Switch games.
                     </p>
                   )}
                   {platform === 'GOG Galaxy' && (
@@ -175,6 +194,11 @@ const { title, description } = pages.find((p) => p.href === '/games')!;
                   {platform === 'Prime Gaming' && (
                     <p class="platform-note">
                       Exclusively free games claimed from Twitch via Amazon Prime
+                    </p>
+                  )}
+                    {platform === 'Classic PC Games' && (
+                    <p class="platform-note">
+                      Classic PC games in their original case before Steam and digital games were a thing.
                     </p>
                   )}
                   <ul>
@@ -191,7 +215,7 @@ const { title, description } = pages.find((p) => p.href === '/games')!;
                               role="img"
                             />
                           )}
-                          <span>{game.title}</span>
+                          <span set:html={game.title}>{game.title}</span>
                         </li>
                       );
                     })}
@@ -202,6 +226,9 @@ const { title, description } = pages.find((p) => p.href === '/games')!;
           })
       }
     </div>
+    <p class="total">
+      <span class="total-amount">{totalGames}</span> total games, <span class="total-amount">{totalPhysical} <SD class="physical-icon"/> <Disc class="physical-icon"/></span> physical games.
+    </p>
     <WebMentions />
     <Comments />
     <hr />
@@ -301,7 +328,7 @@ const { title, description } = pages.find((p) => p.href === '/games')!;
       width: 36px;
       height: auto;
     }
-    .epic-icon, .gog-icon, .ea-icon {
+    .epic-icon, .gog-icon, .ea-icon, .nes-icon {
       width: auto;
       height: 32px;
     }
@@ -341,6 +368,17 @@ const { title, description } = pages.find((p) => p.href === '/games')!;
       box-shadow: none;
       transform: translate(0px, 0px);
       background-color: var(--primary);
+    }
+    .total {
+      margin: -0.75em 0 2em 0;
+      font-family: var(--main-font);
+      font-weight: 400;
+      color: var(--text);
+    }
+    .total-amount {
+      font-family: var(--sub-font);
+      font-weight: 900;
+      color: var(--primary);
     }
 
     @media screen and (max-width: 667px) {
