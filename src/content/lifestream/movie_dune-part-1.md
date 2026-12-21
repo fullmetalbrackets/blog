@@ -2,7 +2,7 @@
 type: movie
 title: 'Dune: Part One'
 pubDate: 2025-01-04 12:00:00
-updatedDate: 2026-12-19 12:00:00
+updatedDate: 2026-12-20 12:00:00
 image: ./_images/dune-part-1.webp
 rating: masterpiece
 ---

@@ -2,7 +2,7 @@
 type: movie
 title: 'Dune: Part Two'
 pubDate: 2025-01-05 12:00:00
-updatedDate: 2026-12-19 18:00:00
+updatedDate: 2026-12-20 18:00:00
 image: ./_images/dune-part-2.webp
 rating: masterpiece
 ---
