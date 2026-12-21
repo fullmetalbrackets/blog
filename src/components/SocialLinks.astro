@@ -15,22 +15,48 @@ import { GITHUB, BLUESKY, MASTODON, DONATE } from '@consts';
   }
   .personal-links {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
+    gap: 1em;
     margin: 1.5em auto -0.75em auto;
     padding: 0;
-    height: 1vw;
+    height: auto;
     max-width: 1000px;
   }
   .personal-links a {
-    filter: var(--svg);
+    display: flex;
+    align-items: center;
+    gap: 0.25em;
     width: auto;
     height: auto;
     margin: 0;
     padding: 0;
+    color: var(--social-link);
+    font-size: 0.85em;
+    font-family: var(--code-font);
+    font-weight: 700;
+  }
+  .personal-links a svg {
+    filter: var(--svg);
   }
   .personal-links a:hover {
+    color: var(--social-hover);
+  }
+  .personal-links a:hover svg {
     filter: var(--ext);
+  }
+  .label {
+    white-space: nowrap;
+  }
+  a:hover svg {
+    animation: wiggle 0.25s ease-in-out;
+  }
+  svg.gh {
+    margin-right: 0.05em;
+  }
+  svg.coffee {
+    margin-right: -0.25em;
   }
   svg {
     height: 32px;
@@ -47,66 +73,46 @@ import { GITHUB, BLUESKY, MASTODON, DONATE } from '@consts';
     height: 24px;
     width: 24px;
   }
-  svg:hover {
-    animation: wiggle 0.25s ease-in-out;
-  }
   @media (hover: none) {
-    svg:hover {
+    a:hover svg {
       animation: none;
+    }
+  }
+  @media screen and (max-width: 667px) {
+    .personal-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      justify-items: center;
+    }
+    .personal-links a {
+      font-size: 18px;
     }
   }
 </style>
 
 <div class="personal-links">
-  <a
-    class="u-email"
-    href="mailto:contact@fullmetalbrackets.com"
-    aria-label="Send email"
-    data-umami-event="front-page-mail"
-  >
-    <Email aria-hidden="true" aria-label="Send email" />
+  <a class="u-email" href="mailto:contact@fullmetalbrackets.com" data-umami-event="front-page-mail">
+    <Email aria-hidden="true" />
+    <span class="label">Email</span>
   </a>
-  <a
-    rel="me"
-    href={MASTODON}
-    target="_blank"
-    aria-label="Mastodon profile"
-    data-umami-event="front-page-social"
-  >
-    <Mastodon aria-hidden="true" aria-label="Mastodon profile" />
+  <a rel="me" href={GITHUB} target="_blank" data-umami-event="front-page-github">
+    <GitHub aria-hidden="true" class="gh" />
+    <span class="label">GitHub</span>
   </a>
-  <a
-    rel="me atproto"
-    href={BLUESKY}
-    target="_blank"
-    aria-label="Bluesky profile"
-    data-umami-event="front-page-bsky"
-  >
-    <Bluesky aria-hidden="true" aria-label="BlueSky profile" />
+  <a rel="me" href={MASTODON} target="_blank" data-umami-event="front-page-social">
+    <Mastodon aria-hidden="true" />
+    <span class="label">Mastodon</span>
   </a>
-  <a
-    rel="me"
-    href={GITHUB}
-    target="_blank"
-    aria-label="GitHub profile"
-    data-umami-event="front-page-github"
-  >
-    <GitHub aria-hidden="true" aria-label="GitHub profile" />
+  <a rel="me atproto" href={BLUESKY} target="_blank" data-umami-event="front-page-bsky">
+    <Bluesky aria-hidden="true" />
+    <span class="label">Bluesky</span>
   </a>
-  <a
-    rel="me"
-    href={DONATE}
-    target="_blank"
-    aria-label="Buy me a coffee"
-    data-umami-event="front-page-coffee"
-  >
-    <BuyMeCoffee aria-hidden="true" aria-label="Buy me a coffee" />
+  <a href="/feeds" data-umami-event="front-page-feeds">
+    <RSS class="rss" aria-hidden="true" />
+    <span class="label">Feeds</span>
   </a>
-  <a
-    href="/feeds"
-    aria-label="Feeds"
-    data-umami-event="front-page-feeds"
-  >
-    <RSS class="rss" aria-hidden="true" aria-label="Feeds" />
+  <a rel="me" href={DONATE} target="_blank" data-umami-event="front-page-coffee">
+    <BuyMeCoffee aria-hidden="true" class="coffee" />
+    <span class="label">Support</span>
   </a>
 </div>
