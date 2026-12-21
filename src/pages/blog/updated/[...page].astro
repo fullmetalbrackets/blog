@@ -38,7 +38,9 @@ export async function getStaticPaths({
 }: {
   paginate: PaginateFunction;
 }) {
-const posts = await getPostsWithReadingTime();
+const posts = (await getPostsWithReadingTime()).filter(
+  (post: Post) => post.data.updatedDate
+);
 return paginate(posts, { pageSize: 5 }).map((p) => ({
   ...p,
   cacheKey: hashKey(
