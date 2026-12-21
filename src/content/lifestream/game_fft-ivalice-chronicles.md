@@ -15,3 +15,7 @@ This remaster with QOL improvements, all new features and gameplay segments, ful
 
 - [Final Fantasy Tactics Advance](game_final-fantasy-tactics-advance)
 - [Final Fantasy Tactics A2: Grimoire of the Rift](game_final-fantasy-tactics-a2-grimoire-of-the-rift)
+- [Final Fantasy VII](game_final-fantasy-vii-remake)
+- [Final Fantasy IX](game_final-fantasy-ix)
+- [Final Fantasy XIV](game_final-fantasy-xiv)
+- [Final Fantasy XVI](game_final-fantasy-xvi)

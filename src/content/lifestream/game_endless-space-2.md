@@ -15,3 +15,4 @@ rating: loved
 ## Related
 
 - [Endless Space](game_endless-space)
+- [Endless Legend](game_endless-legend)

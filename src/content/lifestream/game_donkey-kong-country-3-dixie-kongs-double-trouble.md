@@ -12,4 +12,4 @@ I didn't stick with this one and finish it, I'll come back to it eventually. Jus
 ## Related
 
 - [Donkey Kong Country](game_donkey-kong-country)
-- [Donkey Kong Country](game_donkey-kong-country-2-diddys-kong-quest)
+- [Donkey Kong Country 2: Diddy's Kong Quest](game_donkey-kong-country-2-diddys-kong-quest)

@@ -13,8 +13,8 @@ I would like to think we'll see a Metroid Prime 5 some day, but I'm not so sure 
 
 ## Related
 
-- [Metroid Dread](game_metroid-dread)
-- [Metroid Fusion](game_metroid-fusion)
 - [Metroid Prime Remastered](game_metroid-prime-remastered)
 - [Metroid: Zero Mission](game_metroid-zero-mission)
 - [Super Metroid](game_super-metroid)
+- [Metroid Fusion](game_metroid-fusion)
+- [Metroid Dread](game_metroid-dread)

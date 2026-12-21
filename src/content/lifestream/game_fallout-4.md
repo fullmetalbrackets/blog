@@ -15,5 +15,6 @@ rating: loved
 
 - [Fallout](game_fallout)
 - [Fallout 2](game_fallout-2)
+- [Fallout 3](game_fallout-3)
 - [Fallout 76](game_fallout-76)
 - [Fallout: New Vegas](game_fallout-new-vegas)

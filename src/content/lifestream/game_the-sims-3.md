@@ -6,3 +6,8 @@ platform: PC
 image: ./_images/the-sims-3.jpg
 rating: loved
 ---
+
+## Related
+
+- [Sim City 3000 Unlimited](game_sim-city-3000-unlimited)
+- [Sim City 4](game_sim-city-4)

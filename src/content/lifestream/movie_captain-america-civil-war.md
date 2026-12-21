@@ -12,4 +12,6 @@ rating: loved
 
 ## Related
 
-- [Captain America: Brave New World](movie_captain-america-brave-new-world)
+- [Captain America: The First Avenger](game_captain-america-the-first-avenger)
+- [Captain America: The Winter Soldier](game_captain-america-the-winter-soldier)
+- [Captain America: Brave New World](game_captain-america-brave-new-world)

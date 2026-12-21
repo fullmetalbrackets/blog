@@ -10,3 +10,5 @@ rating: loved
 
 - [Patriot Games](movie_patriot-games)
 - [The Hunt for Red October](movie_the-hunt-for-red-october)
+- [The Sum of All Fears](movie_the-sum-of-all-fears)
+- [Jack Ryan: Shadow Recruit](movie_jack-ryan-shadow-recruit)

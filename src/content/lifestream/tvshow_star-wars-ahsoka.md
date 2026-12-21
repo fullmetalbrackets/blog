@@ -12,3 +12,4 @@ Rosario Dawson is great as Ahsoka and I loved that this was sort of a Rebels seq
 ## Related
 
 - [Star Wars Rebels](tvshow_star-wars-rebels)
+- [Star Wars: The Clone Wars](tvshow_star-wars-the-clone-wars)

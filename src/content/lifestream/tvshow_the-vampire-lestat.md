@@ -8,5 +8,5 @@ rating: loved
 
 ## Related
 
-- [Season 1](tvshow_interview-with-the-vampire)
-- [Season 2](tvshow_interview-with-the-vampire-2)
+- [Interview with the Vampire - Season 1](tvshow_interview-with-the-vampire)
+- [Interview with the Vampire - Season 2](tvshow_interview-with-the-vampire-2)

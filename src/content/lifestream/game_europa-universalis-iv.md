@@ -11,4 +11,7 @@ I've been playing this on and off for years since release, such a great strategy
 
 ## Related
 
+- [Crusader Kings II](game_crusader-kings-ii)
 - [Stellaris](game_stellaris)
+- [Victoria II](game_victoria-2)
+- [Victoria 3](game_victoria-3)

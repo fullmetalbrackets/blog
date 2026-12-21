@@ -7,3 +7,7 @@ rating: masterpiece
 ---
 
 My wife never saw this, so I had to make her see it.
+
+## Related
+
+- [Doctor Sleep](movie_doctor-sleep)

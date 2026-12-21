@@ -7,3 +7,9 @@ rating: liked
 ---
 
 This show jumped the shark starting with season 4 and beyond, but it was fun.
+
+## Related
+
+- [The Walking Dead](tvshow_the-walking-dead)
+- [The Walking Dead: Daryl Dixon](tvshow_the-walking-dead-daryl-dixon)
+- [The Walking Dead: The Ones Who Live](tvshow_the-ones-who-live)

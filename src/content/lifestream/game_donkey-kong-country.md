@@ -11,5 +11,5 @@ Forever a classic!
 
 ## Related
 
-- [Donkey Kong Country](game_donkey-kong-country-3-dixie-kongs-double-trouble)
-- [Donkey Kong Country](game_donkey-kong-country-2-diddys-kong-quest)
+- [Donkey Kong Country 2: Diddy's Kong Quest](game_donkey-kong-country-2-diddys-kong-quest)
+- [Donkey Kong Country 3: Dixie Kong's Double Trouble](game_donkey-kong-country-3-dixie-kongs-double-trouble)

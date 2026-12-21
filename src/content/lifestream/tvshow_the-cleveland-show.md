@@ -6,3 +6,8 @@ image: ./_images/the-cleveland-show.webp
 season: 1 - 4
 rating: loved
 ---
+
+## Related
+
+- [Family Guy](tvshow_family-guy)
+- [American Dad](tvshow_american-dad)

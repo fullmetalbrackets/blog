@@ -11,9 +11,9 @@ Great game! Though I never played the original Metroid 2, and I probably never w
 
 ## Related
 
-- [Metroid Dread](game_metroid-dread)
-- [Metroid Fusion](game_metroid-fusion)
-- [Metroid Prime 4: Beyond](game_metroid-prime-4-beyond)
-- [Metroid Prime Remastered](game_metroid-prime-remastered)
 - [Metroid: Zero Mission](game_metroid-zero-mission)
 - [Super Metroid](game_super-metroid)
+- [Metroid Fusion](game_metroid-fusion)
+- [Metroid Dread](game_metroid-dread)
+- [Metroid Prime Remastered](game_metroid-prime-remastered)
+- [Metroid Prime 4: Beyond](game_metroid-prime-4-beyond)

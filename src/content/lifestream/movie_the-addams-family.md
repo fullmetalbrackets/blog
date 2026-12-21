@@ -9,3 +9,7 @@ rating: loved
 ## Previously Watched
 
 - 7/19/2013
+
+## Related
+
+- [Addams Family Values](movie_addams-family-values)

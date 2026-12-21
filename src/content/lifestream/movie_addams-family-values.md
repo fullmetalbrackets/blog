@@ -9,3 +9,7 @@ rating: loved
 ## Previously Watched
 
 - 7/19/2013
+
+## Related
+
+- [The Addams Family](movie_the-addams-family)

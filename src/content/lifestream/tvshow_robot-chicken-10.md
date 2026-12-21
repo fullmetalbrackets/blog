@@ -6,3 +6,8 @@ image: ./_images/robot-chicken.webp
 season: '10'
 rating: loved
 ---
+
+## Related
+
+- [Seasons 1 - 9](tvshow_robot-chicken)
+- [Season 11](tvshow_robot-chicken-11)

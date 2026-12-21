@@ -6,3 +6,7 @@ platform: PC
 image: ./_images/assassins-creed-iv-black-flag.jpg
 rating: liked
 ---
+
+## Related
+
+- [Assassin's Creed Odyssey](game_assassins-creed-odyssey)

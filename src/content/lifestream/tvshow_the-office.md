@@ -12,3 +12,8 @@ Wife and I binge the whole thing every year or so. Won't be stopping anytime soo
 
 - 11/20/2019
 - 4/7/2018
+
+## Related
+
+- [The Paper - Season 1](tvshow_the-paper)
+- [The Paper - Season 2](tvshow_the-paper-2)

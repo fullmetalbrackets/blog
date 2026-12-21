@@ -7,3 +7,8 @@ rating: liked
 ---
 
 It's okay I guess... but why did Kang get killed off already? Isn't there a Kang Dynasty movie coming?
+
+## Related
+
+- [Ant Man](movie_ant-man)
+- [Ant Man and the Wasp](movie_ant-man-and-the-wasp)

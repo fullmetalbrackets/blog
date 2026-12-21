@@ -13,3 +13,4 @@ Great game! All the references to older games were great, especially the RE2 Rem
 
 - [Resident Evil 2](game_resident-evil-2)
 - [Resident Evil 4](game_resident-evil-4)
+- [Resident Evil (movie)](movie_resident-evil)

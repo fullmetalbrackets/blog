@@ -17,3 +17,4 @@ rating: loved
 ## Related
 
 - [Endless Space 2](game_endless-space-2)
+- [Endless Legend](game_endless-legend)

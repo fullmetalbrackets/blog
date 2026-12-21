@@ -8,4 +8,6 @@ rating: liked
 
 ## Related
 
+- [Thor](movie_thor)
+- [Thor: The Dark World](movie_thor-the-dark-world)
 - [Thor: Ragnarok](movie_thor-ragnarok)

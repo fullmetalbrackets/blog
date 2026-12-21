@@ -11,3 +11,4 @@ Binged the show over a few weeks and loved it.
 ## Related
 
 - [Star Wars: Ahsoka](tvshow_star-wars-ahsoka)
+- [Star Wars: The Clone Wars](tvshow_star-wars-the-clone-wars)

@@ -6,3 +6,7 @@ platform: PC
 image: ./_images/transistor.jpg
 rating: loved
 ---
+
+## Related
+
+- [Bastion](game_bastion)

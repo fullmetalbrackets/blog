@@ -12,3 +12,7 @@ rating: liked
 - [Star Trek: Deep Space Nine](tvshow_star-trek-deep-space-nine)
 - [Star Trek: Voyager](tvshow_star-trek-voyager)
 - [Star Trek: Picard](tvshow_star-trek-picard)
+- [Star Trek: Strange New Worlds - Season 1](tvshow_star-trek-strange-new-worlds)
+- [Star Trek: Strange New Worlds - Season 2](tvshow_star-trek-strange-new-worlds-2)
+- [Star Trek: Strange New Worlds - Season 3](tvshow_star-trek-strange-new-worlds-3)
+- [Star Trek: Strange New Worlds - Season 4](tvshow_star-trek-strange-new-worlds-4)

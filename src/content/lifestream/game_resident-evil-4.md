@@ -17,3 +17,4 @@ Still the best game in the series.
 
 - [Resident Evil 2](game_resident-evil-2)
 - [Resident Evil Requiem](game_resident-evil-requiem)
+- [Resident Evil (movie)](movie_resident-evil)

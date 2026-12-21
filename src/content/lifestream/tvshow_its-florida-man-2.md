@@ -1,6 +1,6 @@
 ---
 type: tvshow
-title: "It's Florida Man"
+title: "It's Florida, Man"
 pubDate: 2026-01-02 12:00:00
 image: ./_images/its-florida-man-2.webp
 season: '2'

@@ -8,3 +8,7 @@ rating: loved
 ---
 
 My favorite shoot'em'up ever, I'm not great at it, but I'm not terrible either. I can at least get to the final level every now and then... on the easiest setting.
+
+## Related
+
+- [Radiant Silvergun](game_radiant-silvergun)

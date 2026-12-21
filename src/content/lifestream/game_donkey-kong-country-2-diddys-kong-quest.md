@@ -12,4 +12,4 @@ Still the best DKC game!
 ## Related
 
 - [Donkey Kong Country](game_donkey-kong-country)
-- [Donkey Kong Country](game_donkey-kong-country-3-dixie-kongs-double-trouble)
+- [Donkey Kong Country 3: Dixie Kong's Double Trouble](game_donkey-kong-country-3-dixie-kongs-double-trouble)

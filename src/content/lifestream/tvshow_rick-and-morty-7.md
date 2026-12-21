@@ -6,3 +6,11 @@ image: ./_images/rick-and-morty.jpg
 season: '7'
 rating: loved
 ---
+
+## Related
+
+- [Season 4](tvshow_rick-and-morty-4)
+- [Season 5](tvshow_rick-and-morty-5)
+- [Season 6](tvshow_rick-and-morty-6)
+- [Season 8](tvshow_rick-and-morty)
+- [Rick and Morty: The Anime](tvshow_rick-and-morty-the-anime)

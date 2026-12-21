@@ -8,3 +8,7 @@ rating: liked
 ---
 
 Feels like old school Quake, but it's a hero shooter. It's fun, but not a game I would play very often, if ever again.
+
+## Related
+
+- [Quake Live](game_quake-live)

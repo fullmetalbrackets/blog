@@ -6,3 +6,8 @@ image: ./_images/family-guy.webp
 season: 1 - 14
 rating: loved
 ---
+
+## Related
+
+- [American Dad](tvshow_american-dad)
+- [The Cleveland Show](tvshow_the-cleveland-show)

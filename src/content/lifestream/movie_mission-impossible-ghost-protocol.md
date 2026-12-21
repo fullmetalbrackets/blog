@@ -1,6 +1,6 @@
 ---
 type: movie
-title: "Mission Impossible: Ghost Protocol"
+title: "Mission: Impossible - Ghost Protocol"
 pubDate: 2025-02-21 12:00:00
 updatedDate: 2026-04-11 18:00:00
 image: ./_images/mission-impossible-ghost-protocol.jpg
@@ -14,10 +14,14 @@ This movie is great, but feels like a bridge between two different "eras" of Mis
 - 2/21/2025
 - 10/14/2023
 - 7/8/2020
+- 10/23/2016
 
 ## Related
 
-- [Mission Impossible: Dead Reckoning](movie_mission-impossible-dead-reckoning)
-- [Mission Impossible: Fallout](movie_mission-impossible-fallout)
-- [Mission Impossible: The Final Reckoning](movie_mission-impossible-final-reckoning)
+- [Mission Impossible](movie_mission-impossible)
+- [Mission Impossible 2](movie_mission-impossible-2)
+- [Mission Impossible 3](movie_mission-impossible-3)
 - [Mission Impossible: Rogue Nation](movie_mission-impossible-rogue-nation)
+- [Mission Impossible: Fallout](movie_mission-impossible-fallout)
+- [Mission Impossible: Dead Reckoning](movie_mission-impossible-dead-reckoning)
+- [Mission Impossible: The Final Reckoning](movie_mission-impossible-final-reckoning)

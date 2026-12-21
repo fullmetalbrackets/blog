@@ -11,3 +11,8 @@ rating: liked
 
 - 1/24/2016
 - 10/7/2014
+
+## Related
+
+- [Endless Space](game_endless-space)
+- [Endless Space 2](game_endless-space-2)

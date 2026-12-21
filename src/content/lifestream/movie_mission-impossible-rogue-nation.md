@@ -1,6 +1,6 @@
 ---
 type: movie
-title: "Mission Impossible: Rogue Nation"
+title: "Mission: Impossible - Rogue Nation"
 pubDate: 2025-02-23 12:00:00
 updatedDate: 2026-04-12 12:00:00
 image: ./_images/mission-impossible-rogue-nation.jpg
@@ -16,7 +16,10 @@ Great movie, up there with Fallout as the best of the series.
 
 ## Related
 
-- [Mission Impossible: Dead Reckoning](movie_mission-impossible-dead-reckoning)
-- [Mission Impossible: Fallout](movie_mission-impossible-fallout)
-- [Mission Impossible: The Final Reckoning](movie_mission-impossible-final-reckoning)
+- [Mission Impossible](movie_mission-impossible)
+- [Mission Impossible 2](movie_mission-impossible-2)
+- [Mission Impossible 3](movie_mission-impossible-3)
 - [Mission Impossible: Ghost Protocol](movie_mission-impossible-ghost-protocol)
+- [Mission Impossible: Fallout](movie_mission-impossible-fallout)
+- [Mission Impossible: Dead Reckoning](movie_mission-impossible-dead-reckoning)
+- [Mission Impossible: The Final Reckoning](movie_mission-impossible-final-reckoning)

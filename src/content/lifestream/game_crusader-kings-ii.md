@@ -8,3 +8,8 @@ rating: liked
 ---
 
 It's good, but I like Europa Universalis IV way more.
+
+## Related
+
+- [Europa Universalis IV](game_europa-universalis-iv)
+- [Stellaris](game_stellaris)

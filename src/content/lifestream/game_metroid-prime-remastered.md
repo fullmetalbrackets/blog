@@ -11,8 +11,8 @@ The original is one of my favorite games of all time, and this is just the perfe
 
 ## Related
 
-- [Metroid Dread](game_metroid-dread)
-- [Metroid Fusion](game_metroid-fusion)
 - [Metroid Prime 4: Beyond](game_metroid-prime-4-beyond)
 - [Metroid: Zero Mission](game_metroid-zero-mission)
 - [Super Metroid](game_super-metroid)
+- [Metroid Fusion](game_metroid-fusion)
+- [Metroid Dread](game_metroid-dread)

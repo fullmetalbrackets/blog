@@ -8,3 +8,7 @@ rating: liked
 ---
 
 Satisfyingly old school.
+
+## Related
+
+- [Quake Champions](game_quake-champions)

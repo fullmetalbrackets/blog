@@ -11,9 +11,9 @@ An amazing remake of the original Metroid, which I played a lot back in the day,
 
 ## Related
 
-- [Metroid Dread](game_metroid-dread)
-- [Metroid Fusion](game_metroid-fusion)
-- [Metroid Prime 4: Beyond](game_metroid-prime-4-beyond)
-- [Metroid Prime Remastered](game_metroid-prime-remastered)
-- [Metroid Samus Returns](game_metroid-samus-returns)
 - [Super Metroid](game_super-metroid)
+- [Metroid: Samus Returns](game_metroid-samus-returns)
+- [Metroid Fusion](game_metroid-fusion)
+- [Metroid Dread](game_metroid-dread)
+- [Metroid Prime Remastered](game_metroid-prime-remastered)
+- [Metroid Prime 4: Beyond](game_metroid-prime-4-beyond)

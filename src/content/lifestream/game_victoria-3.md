@@ -14,3 +14,6 @@ rating: loved
 ## Related
 
 - [Victoria II](game_victoria-2)
+- [Crusader Kings II](game_crusader-kings-ii)
+- [Europa Universalis IV](game_europa-universalis-iv)
+- [Stellaris](game_stellaris)

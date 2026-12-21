@@ -7,3 +7,9 @@ rating: masterpiece
 ---
 
 Best thing Mike Flanagan has done so far.
+
+## Related
+
+- [The Haunting of Hill House](tvshow_the-haunting-of-hill-house)
+- [The Haunting of Bly Manor](tvshow_the-haunting-of-bly-manor)
+- [Midnight Mass](tvshow_midnight-mass)

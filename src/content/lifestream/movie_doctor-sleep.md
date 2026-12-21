@@ -7,3 +7,7 @@ rating: loved
 ---
 
 A worthy sequel to the original masterpiece.
+
+## Related
+
+- [The Shining](movie_the-shining)

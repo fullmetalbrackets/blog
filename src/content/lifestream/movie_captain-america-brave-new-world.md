@@ -14,4 +14,6 @@ Don't care what anyone says, this movie is good.
 
 ## Related
 
-- [Captain America: Civil War](movie_captain-america-civil-war)
+- [Captain America: The First Avenger](game_captain-america-the-first-avenger)
+- [Captain America: The Winter Soldier](game_captain-america-the-winter-soldier)
+- [Captain America: Civil War](game_captain-america-civil-war)

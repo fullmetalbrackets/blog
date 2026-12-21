@@ -8,3 +8,7 @@ rating: liked
 ---
 
 I'm not good enough for this game, but I can recognize that it is really good.
+
+## Related
+
+- [Ikaruga](game_ikaruga)

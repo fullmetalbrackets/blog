@@ -7,3 +7,7 @@ rating: masterpiece
 ---
 
 Love this show, wife and I rewatch it every few years.
+
+## Previously Watched
+
+- 10/31/2018

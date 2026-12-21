@@ -8,3 +8,9 @@ rating: liked
 ---
 
 Can't go wrong with this guy.
+
+## Related
+
+- [The Walking Dead](tvshow_the-walking-dead)
+- [The Walking Dead: The Ones Who Live](tvshow_the-ones-who-live)
+- [Fear The Walking Dead](tvshow_fear-the-walking-dead)

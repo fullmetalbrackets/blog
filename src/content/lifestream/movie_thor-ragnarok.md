@@ -13,4 +13,6 @@ rating: loved
 
 ## Related
 
+- [Thor](movie_thor)
+- [Thor: The Dark World](movie_thor-the-dark-world)
 - [Thor: Love and Thunder](movie_thor-love-and-thunder)

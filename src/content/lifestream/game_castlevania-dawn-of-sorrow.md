@@ -18,3 +18,5 @@ Somehow even better than the original?! (Except for the character art... Yuck.)
 
 - [Castlevania: Aria of Sorrow](game_castlevania-aria-of-sorrow)
 - [Castlevania: Symphony of the Night](game_castlevania-symphony-of-the-night)
+- [Castlevania: Lords of Shadow](game_castlevania-lords-of-shadow)
+- [Castlevania: Lords of Shadow 2](game_castlevania-lords-of-shadow-2)

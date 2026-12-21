@@ -15,3 +15,4 @@ Only beat Leon's story, though. I'll be back at some point for Claire's campaign
 
 - [Resident Evil 4](game_resident-evil-4)
 - [Resident Evil Requiem](game_resident-evil-requiem)
+- [Resident Evil (movie)](movie_resident-evil)

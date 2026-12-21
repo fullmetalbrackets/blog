@@ -15,4 +15,4 @@ rating: loved
 ## Related
 
 - [Season 2](tvshow_interview-with-the-vampire-2)
-- [Season 3](tvshow_the-vampire-lestat)
+- [Season 3 - The Vampire Lestat](tvshow_the-vampire-lestat)
