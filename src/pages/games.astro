@@ -104,7 +104,7 @@ const physicalMedia: Record<string, { component: any; label: string }> = {
 const allGames = gamesByPlatform
   ? Object.entries(gamesByPlatform).flatMap(([platform, games]) =>
       (games as GameEntry[]).map((game) => ({
-        name: game.title,
+        name: game.title.replace(/<[^>]*>/g, ''),
         type: 'VideoGame',
       }))
     )
