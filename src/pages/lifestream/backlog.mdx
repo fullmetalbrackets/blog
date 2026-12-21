@@ -1,0 +1,65 @@
+---
+layout: '@layouts/Page.astro'
+title: Backlog
+description: A list of media I intend to consume in the near future. <a href="/lifestream">Back to Lifestream.</a>
+showTop: true
+updatedDate: '2026-12-21'
+---
+
+export const prerender = true;
+import FormattedDate from '@components/FormattedDate.astro';
+import '@styles/page.css';
+
+<a class='u-url' href='https://fullmetalbrackets.com/lifestream/backlog' hidden>
+  Permalink
+</a>
+
+<div class='date'>
+  <span class='updated'>Updated </span>
+  <FormattedDate date={new Date(`${frontmatter.updatedDate}T12:00:00`)} />
+</div>
+
+## Watching In Theaters Soon...
+
+- Avengers: Doomsday
+- Dune: Part Three
+
+## Other Movies
+
+- Clayface
+- Digger
+- Musk
+- Obsession
+- Ready Or Not
+- Ready Or Not 2
+- Send Help
+- Street Fighter
+- Wicker
+- You Can See Everything
+
+## TV shows
+
+- Blade Runner 2099
+- Foundation (Season 3)
+- Neagley
+- Paradise
+- Silo
+- Slow Horses
+- The Circle (Season 8)
+- VisionQuest
+
+## Video games
+
+- Ace Combat 8: Wings of Theve
+- Castlevania: Belmont’s Curse
+- Dark Souls Remastered
+- Dark Souls III
+- Marvel's Spider-Man 2
+- Metal Gear Solid Delta: Snake Eater
+- Mina the Hollower
+- Resident Evil 4 Remake
+
+## Books
+
+- Ministry for the Future
+- The Way of Kings
