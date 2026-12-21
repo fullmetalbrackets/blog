@@ -12,6 +12,7 @@ The AI big bad is ripped from the headlines, but it's still great.
 ## Previously Watched
 
 - 2/23/2025
+- 1/5/2024
 - 10/14/2023
 
 ## Related

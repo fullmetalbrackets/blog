@@ -10,6 +10,11 @@ I've seen this movie many times since I came out in the long, long ago of 1999. 
 
 Still a classic, and I always forget the movie is more of a musical than every South Park episode or special ever made. I feel like now is the time to make another South Park movie/special/episode that is a musical.
 
+## Previously Watched
+
+- 1/23/2024
+- 12/17/2022
+
 ## Related
 
 - [South Park, Seasons 1 - 26](tvshow_south-park)

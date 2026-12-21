@@ -13,6 +13,7 @@ Great movie, up there with Fallout as the best of the series.
 
 - 2/23/2025
 - 10/15/2023
+- 12/28/2022
 
 ## Related
 

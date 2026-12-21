@@ -6,6 +6,11 @@ image: ./_images/stargate-ark-of-truth.webp
 rating: loved
 ---
 
+## Previously Watched
+
+- 6/19/2023
+- 8/5/2022
+
 ## Related
 
 - [Stargate: Continuum](movie_stargate-continuum)
