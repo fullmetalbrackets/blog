@@ -9,7 +9,7 @@ div.date {
 }
 
 nav.toc-container ~ .content > div.date {
-  margin-top: 1.5em;
+  margin: 1em 0 -0.5em 0;
 }
 
 span.updated {
