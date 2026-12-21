@@ -3,11 +3,11 @@
     "Nintendo Switch 2": [
       {
         "moby": 102091,
-        "title": "Animal Crossing: New Horizons"
+        "title": "<b>★</b> Animal Crossing: New Horizons"
       },
       {
         "moby": 84194,
-        "title": "Hollow Knight"
+        "title": "<b>★</b> Hollow Knight"
       },
       {
         "moby": 76855,
@@ -22,16 +22,20 @@
         "title": "Metroid Prime 4: Beyond"
       },
       {
-        "moby": 261399,
+        "moby": 0,
         "title": "Mina the Hollower"
       },
       {
-        "moby": 263341,
+        "moby": 0,
         "title": "Star Fox"
       },
       {
+        "moby": 0,
+        "title": "<b>★</b> Super Mario Bros. Wonder"
+      },
+      {
         "moby": 84595,
-        "title": "The Legend of Zelda: Breath of the Wild"
+        "title": "<b>★</b> The Legend of Zelda: Breath of the Wild"
       },
       {
         "moby": 0,
@@ -40,7 +44,7 @@
       },
       {
         "moby": 203119,
-        "title": "The Legend of Zelda: Tears of the Kingdom"
+        "title": "<b>★</b> The Legend of Zelda: Tears of the Kingdom"
       }
     ],
     "Nintendo Switch": [
@@ -298,12 +302,17 @@
       },
       {
         "moby": 0,
-        "title": "Resident Evil 4",
+        "title": "Resident Evil",
         "physical": true
       },
       {
         "moby": 0,
         "title": "Resident Evil Zero",
+        "physical": true
+      },
+      {
+        "moby": 0,
+        "title": "Resident Evil 4",
         "physical": true
       },
       {
@@ -324,6 +333,237 @@
       {
         "moby": 0,
         "title": "The Legend of Zelda: Twilight Princess",
+        "physical": true
+      }
+    ],
+    "Nintendo 64": [
+      {
+        "moby": 0,
+        "title": "Banjo-Kazooie",
+        "physical": true
+      },
+      {
+        "moby": 0,
+        "title": "Diddy Kong Racing",
+        "physical": true
+      },
+      {
+        "moby": 0,
+        "title": "Donkey Kong 64",
+        "physical": true
+      },
+      {
+        "moby": 0,
+        "title": "GoldenEye 007",
+        "physical": true
+      },
+      {
+        "moby": 0,
+        "title": "Jet Force Gemini",
+        "physical": true
+      },
+      {
+        "moby": 0,
+        "title": "Mario Kart 64",
+        "physical": true
+      },
+      {
+        "moby": 0,
+        "title": "Perfect Dark",
+        "physical": true
+      },
+      {
+        "moby": 0,
+        "title": "Star Fox 64",
+        "physical": true
+      },
+      {
+        "moby": 0,
+        "title": "Star Wars: Shadows of the Empire",
+        "physical": true
+      },
+      {
+        "moby": 0,
+        "title": "Star Wars: Rogue Squadron",
+        "physical": true
+      },
+      {
+        "moby": 0,
+        "title": "Super Mario 64",
+        "physical": true
+      },
+      {
+        "moby": 0,
+        "title": "Super Smash Bros.",
+        "physical": true
+      },
+      {
+        "moby": 0,
+        "title": "Tetrisphere",
+        "physical": true
+      },
+      {
+        "moby": 0,
+        "title": "The Legend of Zelda: Ocarina of Time",
+        "physical": true
+      }
+    ],
+    "NES": [
+      {
+        "moby": 0,
+        "title": "A Boy and His Blob",
+        "physical": true
+      },
+      {
+        "moby": 0,
+        "title": "Donkey Kong",
+        "physical": true
+      },
+      {
+        "moby": 0,
+        "title": "Donkey Kong Jr.",
+        "physical": true
+      },
+      {
+        "moby": 0,
+        "title": "Link's Adventure: The Legend of Zelda II",
+        "physical": true
+      },
+      {
+        "moby": 0,
+        "title": "Mario Bros.",
+        "physical": true
+      },
+      {
+        "moby": 0,
+        "title": "Micro Machines",
+        "physical": true
+      },
+      {
+        "moby": 0,
+        "title": "Metroid",
+        "physical": true
+      },
+      {
+        "moby": 0,
+        "title": "Super Mario Bros.",
+        "physical": true
+      },
+      {
+        "moby": 0,
+        "title": "Super Mario Bros. 2",
+        "physical": true
+      },
+      {
+        "moby": 0,
+        "title": "Super Mario Bros. 3",
+        "physical": true
+      },
+      {
+        "moby": 0,
+        "title": "Tetris",
+        "physical": true
+      },
+      {
+        "moby": 0,
+        "title": "The Legend of Zelda",
+        "physical": true
+      }
+    ],
+    "Super NES": [
+      {
+        "moby": 0,
+        "title": "Chrono Trigger",
+        "physical": true
+      },
+      {
+        "moby": 0,
+        "title": "Donkey Kong Country",
+        "physical": true
+      },
+      {
+        "moby": 0,
+        "title": "Donkey Kong Country 2: Diddy's Kong Quest",
+        "physical": true
+      },
+      {
+        "moby": 0,
+        "title": "Donkey Kong Country 3: Dixie Kong's Double Trouble",
+        "physical": true
+      },
+      {
+        "moby": 0,
+        "title": "EarthBound",
+        "physical": true
+      },
+      {
+        "moby": 0,
+        "title": "Final Fantasy III",
+        "physical": true
+      },
+      {
+        "moby": 0,
+        "title": "Killer Instinct",
+        "physical": true
+      },
+      {
+        "moby": 0,
+        "title": "Mario Paint",
+        "physical": true
+      },
+      {
+        "moby": 0,
+        "title": "Star Fox",
+        "physical": true
+      },
+      {
+        "moby": 0,
+        "title": "Street Fighter II",
+        "physical": true
+      },
+      {
+        "moby": 0,
+        "title": "Super Mario All-Stars",
+        "physical": true
+      },
+      {
+        "moby": 0,
+        "title": "Super Mario RPG: Legend of the Seven Stars",
+        "physical": true
+      },
+      {
+        "moby": 0,
+        "title": "Super Mario Kart",
+        "physical": true
+      },
+      {
+        "moby": 0,
+        "title": "Super Mario World",
+        "physical": true
+      },
+      {
+        "moby": 0,
+        "title": "Super Mario World 2: Yoshi's Island",
+        "physical": true
+      },
+      {
+        "moby": 0,
+        "title": "Super Metroid",
+        "physical": true
+      },
+      {
+        "moby": 0,
+        "title": "Teenage Mutant Ninja Turtles: Tournament Fighters",
+        "physical": true
+      },
+      {
+        "moby": 0,
+        "title": "Teenage Mutant Ninja Turtles IV: Turtles in Time",
+        "physical": true
+      },
+      {
+        "moby": 0,
+        "title": "The Legend of Zelda: A Link To The Past",
         "physical": true
       }
     ],
@@ -391,7 +631,54 @@
         "physical": true
       }
     ],
-    "GameBoy Advance": [
+    "Game Boy": [
+      {
+        "moby": 0,
+        "title": "Dr. Mario",
+        "physical": true
+      },
+      {
+        "moby": 0,
+        "title": "Kirby's Dream Land",
+        "physical": true
+      },
+      {
+        "moby": 0,
+        "title": "Super Mario Land",
+        "physical": true
+      },
+      {
+        "moby": 0,
+        "title": "Super Mario Land 2: 6 Golden Coins",
+        "physical": true
+      },
+      {
+        "moby": 0,
+        "title": "Tetris",
+        "physical": true
+      },
+      {
+        "moby": 0,
+        "title": "Teenage Mutant Ninja Turtles: Fall of the Foot Clan",
+        "physical": true
+      },
+      {
+        "moby": 0,
+        "title": "The Legend of Zelda: Link's Awakening",
+        "physical": true
+      },
+            {
+        "moby": 0,
+        "title": "The Bugs Bunny Crazy Castle",
+        "physical": true
+      },
+      {
+        "moby": 0,
+        "title": "The Bugs Bunny Crazy Castle 2",
+        "physical": true
+      }
+    ],
+    "Game Boy Advance": [
       {
         "moby": 0,
         "title": "Castlevania: Aria of Sorrow",
@@ -493,11 +780,8 @@
     "PlayStation 3": [
       {
         "moby": 0,
-        "title": "InFamous"
-      },
-      {
-        "moby": 0,
-        "title": "InFamous 2"
+        "title": "InFamous",
+        "physical": true
       },
       {
         "moby": 0,
@@ -636,6 +920,11 @@
       },
       {
         "moby": 0,
+        "title": "Bioshock",
+        "physical": true
+      },
+      {
+        "moby": 0,
         "title": "Bioshock Infinite",
         "physical": true
       },
@@ -657,7 +946,8 @@
       },
       {
         "moby": 0,
-        "title": "Call of Duty: Modern Warfare"
+        "title": "Call of Duty: Modern Warfare",
+        "physical": true
       },
       {
         "moby": 0,
@@ -725,7 +1015,8 @@
       },
       {
         "moby": 0,
-        "title": "Gears of War 2"
+        "title": "Gears of War 2",
+        "physical": true
       },
       {
         "moby": 0,
@@ -759,7 +1050,18 @@
       },
       {
         "moby": 0,
-        "title": "Mass Effect 3"
+        "title": "Mass Effect",
+        "physical": true
+      },
+      {
+        "moby": 0,
+        "title": "Mass Effect 2",
+        "physical": true
+      },
+      {
+        "moby": 0,
+        "title": "Mass Effect 3",
+        "physical": true
       },
       {
         "moby": 0,
@@ -2443,6 +2745,44 @@
       { "title": "Vampire: The Masquerade - Redemption" },
       { "title": "Warsow" },
       { "title": "Wasteland 1: The Original Classic" }
+    ],
+    "Classic PC Games": [
+      {
+        "title": "Diablo II",
+        "physical": true
+      },
+      {
+        "title": "Guild Wars",
+        "physical": true
+      },
+      {
+        "title": "Myst",
+        "physical": true
+      },
+      {
+        "title": "Riven: The Sequel to Myst",
+        "physical": true
+      },
+      {
+        "title": "Myst III: Exile",
+        "physical": true
+      },
+      {
+        "title": "Quake III Arena",
+        "physical": true
+      },
+      {
+        "title": "SimCity 3000 Unlimited",
+        "physical": true
+      },
+      {
+        "title": "Unreal Tournament",
+        "physical": true
+      },
+      {
+        "title": "World of Warcraft",
+        "physical": true
+      }
     ]
   }
 }
