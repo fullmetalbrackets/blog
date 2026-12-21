@@ -15,7 +15,7 @@ import { pages } from '@data/pages';
 
 const links = await getSortedLinks();
 const { title, description } = pages.find((p) => p.href === '/links')!;
-
+const lowerDescription = description.charAt(0).toLowerCase() + description.slice(1);
 const linkItems = links.map((link) => ({
   name: link.data.title,
   url: link.data.url,
@@ -72,6 +72,9 @@ const linkItems = links.map((link) => ({
   }
   .bottom-line {
     margin: 1em auto;
+  }
+  span.links-desc::first-letter {
+    text-transform: lowercase;
   }
   @media (hover: hover) {
     li:has(.title-link:hover) .link-tag {
@@ -130,11 +133,7 @@ const linkItems = links.map((link) => ({
     <a class="u-url" href={`${SITE_URL}/links`} hidden>Permalink</a>
     <hr />
     <p>
-      {description} I'm constantly adding to this as I find new things I consider
-      worth sharing. <i>(All links are external and open in new tab.)</i>
-    </p>
-    <p>
-      <span class="total">{links.length} links</span> and counting...
+      <span class="total">{links.length}</span> {lowerDescription} I'm constantly adding to this as I find new things I consider worth sharing. You can subscribe to updates via <a href="/feeds/links/atom.xml">Atom</a>, <a href="/feeds/links/rss.xml">RSS</a> or <a href="/feeds/links/feed.json">JSON</a> feed.
     </p>
     <ul>
       {

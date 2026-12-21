@@ -3,7 +3,8 @@
     "Nintendo Switch 2": [
       {
         "moby": 102091,
-        "title": "<b>★</b> Animal Crossing: New Horizons"
+        "title": "<b>★</b> Animal Crossing: New Horizons",
+        "physical": true
       },
       {
         "moby": 84194,
@@ -35,16 +36,18 @@
       },
       {
         "moby": 84595,
-        "title": "<b>★</b> The Legend of Zelda: Breath of the Wild"
+        "title": "<b>★</b> The Legend of Zelda: Breath of the Wild",
+        "physical": true
+      },
+      {
+        "moby": 203119,
+        "title": "<b>★</b> The Legend of Zelda: Tears of the Kingdom",
+        "physical": true
       },
       {
         "moby": 0,
         "title": "The Legend of Zelda: Ocarina of Time (remake)",
         "physical": true
-      },
-      {
-        "moby": 203119,
-        "title": "<b>★</b> The Legend of Zelda: Tears of the Kingdom"
       }
     ],
     "Nintendo Switch": [
@@ -174,8 +177,7 @@
       },
       {
         "moby": 0,
-        "title": "Super Mario Bros. Wonder",
-        "physical": true
+        "title": "Super Mario Bros. Wonder"
       },
       {
         "moby": 0,

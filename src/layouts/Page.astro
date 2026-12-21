@@ -11,7 +11,7 @@ import { SITE_URL } from '@consts';
 const { frontmatter, headings = [] } = Astro.props;
 const showTop = frontmatter.showTop !== false;
 const showToc = frontmatter.toc === true;
-
+const plainDescription = (frontmatter.description ?? '').replace(/<[^>]*>/g, '');
 const currentPath = Astro.url.pathname;
 
 const crumbs = [
@@ -26,7 +26,7 @@ const schema = {
   '@type': schemaType,
   '@id': `${SITE_URL}${currentPath}#page`,
   name: frontmatter.title,
-  description: frontmatter.description,
+  description: plainDescription,
   url: `${SITE_URL}${currentPath}`,
   inLanguage: 'en-US',
   isPartOf: {
@@ -86,7 +86,7 @@ const schema = {
 
 <BaseLayout
   title={frontmatter.title}
-  description={frontmatter.description}
+  description={plainDescription}
   ogImage={`${SITE_URL}/og${currentPath}.png`}
 >
   <BreadcrumbSchema slot="head" crumbs={crumbs} />
@@ -101,7 +101,7 @@ const schema = {
   <article data-pagefind-body>
     <h1>{frontmatter.title}</h1>
     <hr />
-    <p class="desc">
+    <p class="desc" set:html={frontmatter.description}>
       {frontmatter.description}
     </p>
     {showToc && <TOC headings={headings} />}
