@@ -244,12 +244,6 @@ const selectedPosts = popularSlugs
               </span>
             )}
             <p class="info">
-              <FormattedDate
-                class="dt-published"
-                date={post.data.pubDate}
-                monthFormat="short"
-              />
-              &nbsp;
               {!simple && (
                 <span class="reading">
                   <ReadingTime time={post.readingTime} />
