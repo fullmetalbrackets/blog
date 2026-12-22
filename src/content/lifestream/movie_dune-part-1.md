@@ -18,3 +18,4 @@ Amazing adaptation. I've seen the 80's original adaptation (weird but awesome) a
 ## Related
 
 - [Dune: Part Two](movie_dune-part-2)
+- [Dune: Part Three](movie_dune-part-3)

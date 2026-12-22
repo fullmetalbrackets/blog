@@ -16,4 +16,5 @@ Even better than the original and a great adaptation of the second half of the b
 
 ## Related
 
-- [Dune](movie_dune-part-1)
+- [Dune: Part One](movie_dune-part-1)
+- [Dune: Part Three](movie_dune-part-3)

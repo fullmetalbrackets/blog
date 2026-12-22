@@ -16,6 +16,7 @@ What can be said about this besides that it's probably the best superhero/comicb
 
 ## Related
 
-- [The Avengers](movie_avengers-endgame)
-- [Avengers: Age of Ultron](movie_avengers-endgame)
-- [Avengers: Infinity War](movie_avengers-endgame)
+- [The Avengers](movie_the-avengers)
+- [Avengers: Age of Ultron](movie_avengers-age-of-ultron)
+- [Avengers: Infinity War](movie_avengers-infinity-war)
+- [Avengers: Doomsday](movie_avengers-doomsday)

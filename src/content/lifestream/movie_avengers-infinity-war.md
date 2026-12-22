@@ -13,6 +13,7 @@ rating: masterpiece
 
 ## Related
 
-- [The Avengers](movie_avengers-endgame)
-- [Avengers: Age of Ultron](movie_avengers-endgame)
+- [The Avengers](movie_the-avengers)
+- [Avengers: Age of Ultron](movie_avengers-age-of-ultron)
 - [Avengers: Endgame](movie_avengers-endgame)
+- [Avengers: Doomsday](movie_avengers-doomsday)

@@ -11,3 +11,4 @@ rating: loved
 - [Avengers: Age of Ultron](movie_avengers-endgame)
 - [Avengers: Infinity War](movie_avengers-endgame)
 - [Avengers: Endgame](movie_avengers-endgame)
+- [Avengers: Doomsday](movie_avengers-doomsday)
