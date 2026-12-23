@@ -53,6 +53,37 @@ import { SITE_TITLE, SITE_DESCRIPTION } from '@consts';
     gap: 1em;
     margin: 0 auto;
   }
+  /* external link indicator */
+.intro-text a[target='_blank']:not(.stats, .edit, .view-counts-container a)::after {
+  content: '';
+  display: inline-block;
+  width: 0.65em;
+  height: 0.65em;
+  margin-left: 0.2em;
+  margin-bottom: 0;
+  background-color: currentColor;
+  mask-image: url('/assets/external.svg');
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+  vertical-align: middle;
+}
+
+.intro-text a[target='_blank'][href^='/']::after,
+.intro-text a[target='_blank'][href^='#']::after {
+  content: none;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .intro-text a[target='_blank']:not(.stats, .edit, .view-counts-container a):hover::after {
+    animation: bouncy 0.5s ease-in-out;
+  }
+}
+@keyframes bouncy {
+  30% { transform: scale(1.4, 0.7); }
+  50% { transform: scale(0.8, 1.3); }
+  70% { transform: scale(1.15, 0.9); }
+}
   @media screen and (max-width: 992px) {
     .column-item, .column-item2 {
       display: flex;
