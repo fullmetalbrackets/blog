@@ -98,8 +98,8 @@ const schema = {
   <CodeblockCopy />
   <HeadingCopy />
 
-  <article data-pagefind-body>
-    <h1>{frontmatter.title}</h1>
+  <article>
+    <h1 data-pagefind-body data-pagefind-meta="type:page">{frontmatter.title}</h1>
     <hr />
     <p class="desc" set:html={frontmatter.description}>
       {frontmatter.description}

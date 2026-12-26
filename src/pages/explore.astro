@@ -41,8 +41,8 @@ const exploreItems = pages.map((page) => ({
     id={`${SITE_URL}/explore/#list`}
     items={exploreItems}
   />
-  <section class="h-feed" data-pagefind-body>
-    <h1 class="p-name">{title}</h1>
+  <section class="h-feed">
+    <h1 class="p-name" data-pagefind-body data-pagefind-meta="type:page">{title}</h1>
     <a class="u-url" href={`${SITE_URL}/explore`} hidden>Permalink</a>
     <hr />
     <p>

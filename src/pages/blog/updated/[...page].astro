@@ -269,7 +269,7 @@ const updatedItems = page.data.map((post: Post) => ({
   />
   <ItemListSchema slot="head" id={`${pageUrl}/#list`} items={updatedItems} />
   <section class="h-feed">
-    <h1 class="p-name">Recently Updated</h1>
+    <h1 class="p-name" data-pagefind-body data-pagefind-meta="type:page">Recently Updated</h1>
     <a class="u-url" href={`${SITE_URL}/blog/updated`} hidden>Permalink</a>
     <hr />
     <p>

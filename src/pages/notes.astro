@@ -37,7 +37,7 @@ const entries = await getSortedNotes();
   <link slot="head" rel="alternate" type="application/atom+xml" title={`${SITE_TITLE} | Notes Atom Feed`} href="https://ariel.lol/atom.xml" />
   <link slot="head" rel="alternate" type="application/feed+json" title={`${SITE_TITLE} | Notes JSON Feed`} href="https://ariel.lol/feed.json" />
   <section class="h-feed">
-    <h1 class="p-name">{title}</h1>
+    <h1 class="p-name" data-pagefind-body data-pagefind-meta="type:page">{title}</h1>
     <a class="u-url" href={`https://fullmetalbrackets.com/notes`} hidden
       >Permalink</a
     >
