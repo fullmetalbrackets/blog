@@ -39,7 +39,7 @@ const desc = 'Search blog and wiki.';
 </style>
 
 <BaseLayout title={title} description={desc} noindex>
-  <section class="search-section">
+  <section class="search-section" data-pagefind-ignore>
     <h1 class="search-title title">{title}</h1>
     <a class="u-url" href={`${SITE_URL}/search`} hidden>Permalink</a>
     <hr />
