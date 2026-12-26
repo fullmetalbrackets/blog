@@ -34,10 +34,11 @@ const blog = blogData[initialIndex];
         <img
           id="random-blog-favicon"
           class="favicon"
-          alt=""
+          alt={blog.name}
           width="32"
           height="32"
           decoding="async"
+          loading="lazy"
         />
         <div class="blog-text">
           <span id="random-blog-name">{blog.name}</span>
