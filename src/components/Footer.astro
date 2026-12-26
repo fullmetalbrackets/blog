@@ -219,34 +219,42 @@ const buildTime = new Date().toISOString();
     font-size: 0.65em;
     margin: -0.5em auto 1em auto;
   }
-
-  /* no AI button */
+  .whoowns-light, .whoowns-dark {
+    margin-top: 0.25em;
+  }
+  /* light & dark buttons */
   .notbyai img {
     margin-bottom: -0.25em;
   }
-  .notbyai-dark {
+  .notbyai-dark, .whoowns-dark {
     display: none;
   }
   @media (prefers-color-scheme: dark) {
-    :global(html:not(.light):not(.dark)) .notbyai-light {
+    :global(html:not(.light):not(.dark)) .notbyai-light,
+    :global(html:not(.light):not(.dark)) .whoowns-light {
       display: none;
     }
-    :global(html:not(.light):not(.dark)) .notbyai-dark {
+    :global(html:not(.light):not(.dark)) .notbyai-dark,
+    :global(html:not(.light):not(.dark)) .whoowns-dark {
       display: inline;
     }
   }
 
   /* Manual overrides from the toggle */
-  :global(html.dark) .notbyai-light {
+  :global(html.dark) .notbyai-light,
+  :global(html.dark) .whoowns-light {
     display: none;
   }
-  :global(html.dark) .notbyai-dark {
+  :global(html.dark) .notbyai-dark,
+  :global(html.dark) .whoowns-dark {
     display: inline;
   }
-  :global(html.light) .notbyai-light {
+  :global(html.light) .notbyai-light,
+  :global(html.light) .whoowns-light {
     display: inline;
   }
-  :global(html.light) .notbyai-dark {
+  :global(html.light) .notbyai-dark,
+  :global(html.light) .whoowns-dark {
     display: none;
   }
 
@@ -347,6 +355,7 @@ const buildTime = new Date().toISOString();
       <a href="/links" data-umami-event="footer-links">Links</a>
       <a href="/blogroll" data-umami-event="footer-blogroll">Blogroll</a>
       <a href="/postroll" data-umami-event="footer-postroll">Postroll</a>
+      <a href="/search" data-umami-event="footer-search">Search</a>
       <a href="/notes" data-umami-event="footer-notes">Notes</a>
       <a href="/all" data-umami-event="footer-all">All</a>
     </div>
@@ -356,6 +365,7 @@ const buildTime = new Date().toISOString();
       <a href="/lifestream" data-umami-event="footer-lifestream">Lifestream</a>
       <a href="/self-hosted" data-umami-event="footer-selfhosted">Self-hosted</a
       >
+      <a href="/concerts" data-umami-event="footer-concerts">Concerts</a>
       <a href="/games" data-umami-event="footer-games">Games</a>
       <a href="/uses" data-umami-event="footer-uses">Uses</a>
     </div>
@@ -366,6 +376,7 @@ const buildTime = new Date().toISOString();
       <a href="/changelog" data-umami-event="footer-changelog">Changelog</a>
       <a href="/explore" data-umami-event="footer-explore">Explore</a>
       <a href="/style" data-umami-event="footer-style">Style</a>
+      <a href="/feeds" data-umami-event="footer-feed">Feeds</a>
     </div>
   </nav>
 
@@ -596,6 +607,25 @@ const buildTime = new Date().toISOString();
         aria-hidden="true"
         width="131"
         height="82"
+        loading="lazy"
+        decoding="async"
+      />
+    </a>
+    <a href="https://whoownsnumber.com/314159" target="_blank" rel="noreferrer noopener">
+      <img
+        class="whoowns-light"
+        src="/assets/314159.svg"
+        alt="Who owns #314159 on Who Owns Number"
+        height="28"
+        loading="lazy"
+        decoding="async"
+      />
+      <img
+        class="whoowns-dark"
+        src="/assets/314159-dark.svg"
+        alt="Who owns #314159 on Who Owns Number"
+        aria-hidden="true"
+        height="28"
         loading="lazy"
         decoding="async"
       />
