@@ -69,6 +69,13 @@ export const pages: Page[] = [
     event: 'explore-colophon',
   },
   {
+    href: '/concerts',
+    title: 'Concerts',
+    description:
+      "A list of concerts, operas and live music events I've been to over the years.",
+    event: 'explore-concerts',
+  },
+  {
     href: '/explore',
     title: 'Explore',
     description: 'Explore all of the pages on fullmetalbrackets.com',
