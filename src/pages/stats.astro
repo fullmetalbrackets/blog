@@ -442,6 +442,20 @@ for (let i = 1; i < allSorted.length; i++) {
     qEnd = allSorted[i];
   }
 }
+const DAY = 86_400_000;
+const dayNums = allSorted.map((d) => Math.floor(d.valueOf() / DAY));
+
+let runStart = 0;
+let best = { days: 0, items: 0, start: today, end: today };
+
+dayNums.forEach((day, i) => {
+  if (i > 0 && day - dayNums[i - 1] > 1) runStart = i;
+  const days = day - dayNums[runStart] + 1;
+  if (days > best.days) {
+    best = { days, items: 0, start: allSorted[runStart], end: allSorted[i] };
+  }
+  if (allSorted[runStart] === best.start) best.items = i - runStart + 1;
+});
 
 // Slashpage count
 const totalSlashpages = pages.filter((p) => {
@@ -543,7 +557,10 @@ const hmIntensity = (key: string) => {
     border-radius: 0.4em;
     padding: 0.7em 0.9em;
     display: flex;
-    flex-direction: column;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    align-items: center;
+    text-align: center;
     gap: 0.2em;
   }
   .stat-card--wide {
@@ -611,7 +628,7 @@ const hmIntensity = (key: string) => {
     color: var(--hover);
   }
   .hc-value {
-    font-size: 0.78em;
+    font-size: 0.8em;
     font-family: var(--sub-font);
     font-weight: 700;
     color: var(--secondary);
@@ -626,7 +643,8 @@ const hmIntensity = (key: string) => {
   .gap-dates {
     color: var(--secondary);
     font-family: var(--sub-font);
-    font-size: 0.88em;
+    font-weight: 700;
+    font-size: 0.85em;
     display: block;
     margin-top: 0.2em;
   }
@@ -651,7 +669,7 @@ const hmIntensity = (key: string) => {
     width: 3em;
     font-family: var(--sub-font);
     font-weight: 800;
-    font-size: 0.78em;
+    font-size: 0.8em;
     flex-shrink: 0;
     text-align: right;
   }
@@ -684,7 +702,7 @@ const hmIntensity = (key: string) => {
     color: var(--secondary);
     font-family: var(--sub-font);
     font-weight: 700;
-    font-size: 0.78em;
+    font-size: 0.8em;
     flex-shrink: 0;
   }
   .bar-chart--stacked .bar-row {
@@ -713,7 +731,7 @@ const hmIntensity = (key: string) => {
   .type-label {
     font-family: var(--sub-font);
     font-weight: 800;
-    font-size: 0.78em;
+    font-size: 0.8em;
     margin: 0 0 0.3em;
   }
 
@@ -891,17 +909,23 @@ const hmIntensity = (key: string) => {
   /* other */
   .popular-desc {
     margin: 0 auto;
-    font-size: 0.9em;
-  }
-  .more-popular {
-    margin-top: 0.25em;
+    font-size: 0.85em;
     font-family: var(--sub-font);
     font-weight: 900;
+    text-transform: uppercase;
+    color: var(--primary);
+  }
+  .more-popular {
+    margin-top: 0.5em;
+    font-family: var(--sub-font);
+    font-weight: 700;
   }
   .info-button {
     margin: 0;
   }
-
+  table {
+    font-size: 0.8em;
+  }
   @media screen and (max-width: 667px) {
     h2.section-head {
       font-size: 1.2em;
@@ -1000,7 +1024,7 @@ const hmIntensity = (key: string) => {
       </div>
       <div class="stat-card">
         <span class="stat-value">{totalUniqueTags}</span>
-        <span class="stat-label">Unique tags</span>
+        <span class="stat-label">Unique categories</span>
       </div>
       <div class="stat-card">
         <span
@@ -1034,6 +1058,7 @@ const hmIntensity = (key: string) => {
           >{longestPost?.data.title}</a
         >
         <span class="hc-value">{longestPost?.readingTime}</span>
+        <span class="hc-value">{countWords(longestPost?.body).toLocaleString()} words</span>
       </div>
       <div class="highlight-card">
         <span class="hc-eyebrow">Shortest post</span>
@@ -1041,6 +1066,7 @@ const hmIntensity = (key: string) => {
           >{shortestPost?.data.title}</a
         >
         <span class="hc-value">{shortestPost?.readingTime}</span>
+        <span class="hc-value">{countWords(shortestPost?.body).toLocaleString()} words</span>
       </div>
       <div class="highlight-card">
         <span class="hc-eyebrow">Most prolific year</span>
@@ -1081,7 +1107,7 @@ const hmIntensity = (key: string) => {
       }
     </div>
 
-    <h3>Top tags</h3>
+    <h3>Top categories</h3>
     <ul class="tag-cloud">
       {
         topTags.map(([tag, count]) => (
@@ -1099,7 +1125,7 @@ const hmIntensity = (key: string) => {
     </ul>
 
     <div class="popular">
-      <p class="popular-desc">Most popular posts over the last 30 days:</p>
+      <p class="popular-desc">Most popular posts over the last 30 days</p>
       <Popular simple />
       <p class="more-popular">
         <a href="/blog/popular">See more popular posts</a>
@@ -1210,12 +1236,14 @@ const hmIntensity = (key: string) => {
         >
       </div>
       <div class="stat-card stat-card--wide">
-        <span class="stat-value">{mostRecentEntry?.data.title}</span>
+        <span class="stat-value">
+          <a href={`/lifestream/${mostRecentEntry?.id}`}>{mostRecentEntry?.data.title}</a>
+        </span>
         <span class="stat-label">Most recent entry</span>
       </div>
     </div>
 
-    <h3>Favorite rating by type</h3>
+    <h3>Most common ratings</h3>
     <div class="stat-grid">
       {
         MEDIA_TYPES.map((t) => (
@@ -1227,7 +1255,7 @@ const hmIntensity = (key: string) => {
       }
     </div>
 
-    <h3>By media type</h3>
+    <h3>Entries by media type</h3>
     <div class="media-type">
       <div
         class="bar-chart bar-chart--stacked"
@@ -1256,7 +1284,7 @@ const hmIntensity = (key: string) => {
     {
       topPlatforms.length > 0 && (
         <>
-          <h3>By game platform</h3>
+          <h3>Entries by game platform</h3>
           <div class="game-platforms">
             <div
               class="bar-chart bar-chart--stacked"
@@ -1283,7 +1311,7 @@ const hmIntensity = (key: string) => {
       )
     }
 
-    <h3>By rating</h3>
+    <h3>Entries by rating</h3>
     <div class="ratings">
       <div
         class="bar-chart"
@@ -1487,7 +1515,35 @@ const hmIntensity = (key: string) => {
         })
       }
     </div>
-
+    <h3>Year over year</h3>
+    <div style="overflow-x: auto; text-align: center; margin-top: -0.75em">
+      <table>
+        <thead>
+          <tr>
+            <th class="code-font">Year</th>
+            {contentTypes.map((t) => <th class="secondary">{t}</th>)}
+            <th class="code-font">Total</th>
+            <th class="code-font">Change</th>
+          </tr>
+        </thead>
+        <tbody class="sub-font">
+          {uYears.map((yr) => {
+            const sum = (y: number) =>
+              Object.values(unifiedByYear[y] ?? {}).reduce((s, n) => s + n, 0);
+            const diff = unifiedByYear[yr - 1] ? sum(yr) - sum(yr - 1) : null;
+            return (
+              <tr>
+                <th class="primary">{yr}</th>
+                {contentTypes.map((t) => <td>{unifiedByYear[yr][t] ?? 0}</td>)}
+                <td class="primary">{sum(yr)}</td>
+                <td class="w7 other">{diff === null ? '—' : diff > 0 ? `+${diff}` : diff}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+    
     <h3>Activity heatmap</h3>
     <p class="hm-sub">
       Combined publishing activity across all collections, by month.
@@ -1534,13 +1590,17 @@ const hmIntensity = (key: string) => {
     </div>
 
     <p class="gap-note">
-      Quietest stretch: <strong>{qGapDays} days</strong> with no content published
+      Busiest stretch: <strong class="sub-font">{best.days} days</strong> in a row, with <strong class="sub-font primary">{best.items}</strong> items published.
+      <span class="gap-dates">{fmtDate(best.start)} → {fmtDate(best.end)}</span>
+    </p>
+    <p class="gap-note">
+      Quietest stretch: <strong class="sub-font">{qGapDays} days</strong> with no content published
       across any collection.
       <span class="gap-dates">{fmtDate(qStart)} → {fmtDate(qEnd)}</span>
     </p>
 
     <p class="hm-sub">
-      Last site build on <b class="sub-font w9 other"><BuildTime /></b>
+      Last site build on <b class="sub-font w7 other"><BuildTime /></b>
     </p>
   </section>
   <hr />
@@ -1550,7 +1610,7 @@ const hmIntensity = (key: string) => {
 <script>
   document.querySelectorAll('[data-date]').forEach((el) => {
     const date = new Date((el as HTMLElement).dataset.date!);
-    const days = Math.floor((Date.now() - date.getTime()) / 86_400_000);
+    const days = Math.max(0, Math.floor((Date.now() - date.getTime()) / 86_400_000));
     el.textContent = days.toString();
   });
 </script>
