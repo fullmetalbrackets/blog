@@ -381,7 +381,7 @@
           var title =
             item.meta && item.meta.title ? item.meta.title : 'Untitled';
           var url = item.url || '#';
-          var tags = item.filters && item.filters.tag ? item.filters.tag : [];
+          var tags = item.filters && item.filters.Categories ? item.filters.Categories : [];
           var type = item.meta && item.meta.type;
           var badges = tags.map(function (t) {
             return '<span class="search-result-tag">' + t + '</span>';
