@@ -1,0 +1,17 @@
+/* humanstxt.org */
+
+/* TEAM */
+  Creator: Ariel Diaz
+  Site: fullmetalbrackets.com
+  Contact: contact@fullmetalbrackets.com
+  Fediverse: @adiaz@social.lol
+  Bluesky: @fullmetalbrackets.com
+  From: Florida, US
+  Language: English, Spanish
+
+/* SITE */
+  Founded: September 2022
+  IDE: VS Code
+  Software: Astro.js
+  Hosting: Cloudflare Workers
+  Icons: Material Design (https://pictogrammers.com/library/mdi/)
