@@ -552,7 +552,7 @@ const relatedLinks = selectedPosts.map((p) => `${SITE_URL}/blog/${p.id}`);
     data-updated-date={updatedDate ? updatedDate.toISOString() : ''}
     data-pagefind-body
   >
-    <h1 class="p-name" data-pagefind-meta="type:blog">{title}</h1>
+    <h1 class="p-name" data-pagefind-meta="type:blog" data-pagefind-filter="Type:blog">{title}</h1>
     <a class="u-url" href={`https://fullmetalbrackets.com/blog/${slug}`} data-pagefind-ignore hidden
       >Permalink</a
     >

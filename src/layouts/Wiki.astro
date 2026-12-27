@@ -317,7 +317,7 @@ const relatedLinks = selectedPosts.map((p) => `${SITE_URL}/blog/${p.id}`);
         ><LeftArrow height={24} width={24} /> Go to Wiki</a
       >
     </nav>
-    <h1 class="wiki-title" data-pagefind-meta="type:wiki">{title}</h1>
+    <h1 class="wiki-title" data-pagefind-meta="type:wiki" data-pagefind-filter="Type:wiki">{title}</h1>
     <a class="u-url" href={`https://fullmetalbrackets.com/wiki/${slug}`} data-pagefind-ignore hidden
       >Permalink</a
     >

@@ -133,6 +133,13 @@ const { title, description } = pages.find((p) => p.href === '/search')!;
   #search :global(.pagefind-ui__filter-checkbox:checked:focus-visible + .pagefind-ui__filter-label) {
     outline-color: var(--other);
   }
+  #search :global(.pagefind-ui__filter-panel) {
+    display: flex;
+    flex-direction: column;
+  }
+  #search :global(.pagefind-ui__filter-block:has(input[name='Type'])) {
+    order: -1;
+  }
   @media screen and (max-width: 667px) {
     section {
       margin-top: 0;
