@@ -82,18 +82,56 @@ const { title, description } = pages.find((p) => p.href === '/search')!;
   #search :global(.pagefind-ui__drawer) {
     flex-basis: 100%;
   }
-    #search :global(.pagefind-ui__filter-value) {
+  #search :global(.pagefind-ui__filter-group) {
     display: flex;
-    align-items: center;
+    flex-wrap: wrap;
     gap: 0.5em;
+    border: 0;
+    margin: 0;
+    padding: 0.75em 0 0.25em;
+  }
+  #search :global(.pagefind-ui__filter-group-label) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  #search :global(.pagefind-ui__filter-value) {
+    position: relative;
+    margin: 0;
+    padding: 0;
+    border: 0;
   }
   #search :global(.pagefind-ui__filter-checkbox) {
-    flex: none;
-    width: auto;
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
     margin: 0;
   }
   #search :global(.pagefind-ui__filter-label) {
+    display: block;
     margin: 0;
+    font: 800 0.9rem/1 var(--sub-font);
+    background-color: var(--info);
+    color: #000;
+    border-radius: 0.25em;
+    padding: 6px 10px;
+    cursor: pointer;
+  }
+  #search :global(.pagefind-ui__filter-label:hover) {
+    background-color: var(--hover);
+  }
+  #search :global(.pagefind-ui__filter-checkbox:checked + .pagefind-ui__filter-label) {
+    background-color: var(--primary);
+  }
+  #search :global(.pagefind-ui__filter-checkbox:focus-visible + .pagefind-ui__filter-label) {
+    outline: 2px solid var(--hover);
+    outline-offset: 2px;
+  }
+  #search :global(.pagefind-ui__filter-checkbox:checked:focus-visible + .pagefind-ui__filter-label) {
+    outline-color: var(--other);
   }
   @media screen and (max-width: 667px) {
     section {
