@@ -29,7 +29,6 @@ const { title, description } = pages.find((p) => p.href === '/search')!;
     font-size: 0;
     padding: 0;
     background: none;
-    gap: 0.2em;
   }
   #search :global(.pagefind-ui__result-tag[data-pagefind-ui-meta^='type-'])::after {
     display: inline-block;
@@ -50,6 +49,10 @@ const { title, description } = pages.find((p) => p.href === '/search')!;
     margin-bottom: 0;
   }
   #search :global(.pagefind-ui__result-tags) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.2em;
     margin: 0.25em 0 0;
     padding: 0;
   }
