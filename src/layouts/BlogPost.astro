@@ -548,11 +548,10 @@ const relatedLinks = selectedPosts.map((p) => `${SITE_URL}/blog/${p.id}`);
 
   <article
     class="h-entry"
-    data-pagefind-body
     data-pub-date={pubDate.toISOString()}
     data-updated-date={updatedDate ? updatedDate.toISOString() : ''}
   >
-    <h1 class="p-name">{title}</h1>
+    <h1 class="p-name" data-pagefind-body data-pagefind-meta="type:blog">{title}</h1>
     <a class="u-url" href={`https://fullmetalbrackets.com/blog/${slug}`} hidden
       >Permalink</a
     >

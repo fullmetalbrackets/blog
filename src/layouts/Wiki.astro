@@ -308,7 +308,7 @@ const relatedLinks = selectedPosts.map((p) => `${SITE_URL}/blog/${p.id}`);
   <CodeblockCopy />
   <HeadingCopy />
 
-  <article class="h-entry wiki-article" data-pagefind-body>
+  <article class="h-entry wiki-article">
     <nav class="wiki-links">
       <a href="/wiki/articles" class="articles-back-link"
         ><LeftArrow height={24} width={24} /> Back to All Articles</a
@@ -317,7 +317,7 @@ const relatedLinks = selectedPosts.map((p) => `${SITE_URL}/blog/${p.id}`);
         ><LeftArrow height={24} width={24} /> Go to Wiki</a
       >
     </nav>
-    <h1 class="wiki-title">{title}</h1>
+    <h1 class="wiki-title" data-pagefind-body data-pagefind-meta="type:wiki">{title}</h1>
     <a class="u-url" href={`https://fullmetalbrackets.com/wiki/${slug}`} hidden
       >Permalink</a
     >
