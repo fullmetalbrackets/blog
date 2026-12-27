@@ -65,8 +65,27 @@ const desc = 'Search blog and wiki.';
   }
   #search :global(.pagefind-ui__result) {
     border-top: none;
-    border-bottom: 2px dotted var(--border);
+    border-bottom: 4px dotted var(--border);
     padding: 0.75em 0;
+  }
+  #search :global(.pagefind-ui__form) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 0.5em;
+  }
+  #search :global(.pagefind-ui__search-input) {
+    flex: 1;
+    min-width: 0;
+    width: auto;
+    margin: 0;
+  }
+  #search :global(.pagefind-ui__search-clear) {
+    position: static;
+    margin: 0;
+  }
+  #search :global(.pagefind-ui__drawer) {
+    flex-basis: 100%;
   }
   @media screen and (max-width: 667px) {
     section {
