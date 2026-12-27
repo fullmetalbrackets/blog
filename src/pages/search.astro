@@ -24,9 +24,11 @@ const desc = 'Search blog and wiki.';
   .search-section {
     margin: 2em auto;
   }
+  form {
+    width: 75%;
+  }
   input.pagefind-ui__search-input {
     color: var(--emphasis);
-    width: 75%;
   }
   #search :global(.pagefind-ui__result-tag[data-pagefind-ui-meta^='type-']) {
     font-size: 0;
@@ -35,7 +37,7 @@ const desc = 'Search blog and wiki.';
   }
   #search :global(.pagefind-ui__result-tag[data-pagefind-ui-meta^='type-'])::after {
     display: inline-block;
-    font: 800 0.75em/1 var(--sub-font);
+    font: 800 0.825rem/1 var(--sub-font);
     color: #000;
     border-radius: 0.25rem;
     padding: 4px 8px;
