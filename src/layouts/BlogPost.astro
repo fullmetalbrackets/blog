@@ -553,7 +553,7 @@ const relatedLinks = selectedPosts.map((p) => `${SITE_URL}/blog/${p.id}`);
     data-pagefind-body
   >
     <h1 class="p-name" data-pagefind-meta="type:blog">{title}</h1>
-    <a class="u-url" href={`https://fullmetalbrackets.com/blog/${slug}`} hidden
+    <a class="u-url" href={`https://fullmetalbrackets.com/blog/${slug}`} data-pagefind-ignore hidden
       >Permalink</a
     >
     <div class="blog-tags">
@@ -591,7 +591,9 @@ const relatedLinks = selectedPosts.map((p) => `${SITE_URL}/blog/${p.id}`);
         )
       }
     </p>
-    <ViewCount slug={slug!} />
+    <div data-pagefind-ignore>
+      <ViewCount slug={slug!} />
+    </div>
     <hr />
     <p class="p-summary description">{description}</p>
     <TableOfContents headings={headings} depth={tocDepth} />
