@@ -550,8 +550,9 @@ const relatedLinks = selectedPosts.map((p) => `${SITE_URL}/blog/${p.id}`);
     class="h-entry"
     data-pub-date={pubDate.toISOString()}
     data-updated-date={updatedDate ? updatedDate.toISOString() : ''}
+    data-pagefind-body
   >
-    <h1 class="p-name" data-pagefind-body data-pagefind-meta="type:blog">{title}</h1>
+    <h1 class="p-name" data-pagefind-meta="type:blog">{title}</h1>
     <a class="u-url" href={`https://fullmetalbrackets.com/blog/${slug}`} hidden
       >Permalink</a
     >
@@ -574,13 +575,13 @@ const relatedLinks = selectedPosts.map((p) => `${SITE_URL}/blog/${p.id}`);
         }
       </span>
     </div>
-    <div class="info">
+    <div class="info" data-pagefind-ignore>
       <span><FormattedDate class="dt-published" date={pubDate} /></span>
       <span class="readingtime"
         ><ReadingTime time={readingTime} data-pagefind-ignore /></span
       >
     </div>
-    <p class="updated">
+    <p class="updated" data-pagefind-ignore>
       {
         updatedDate && (
           <>
@@ -604,9 +605,9 @@ const relatedLinks = selectedPosts.map((p) => `${SITE_URL}/blog/${p.id}`);
       </slot>
     </div>
 
-    <h3 class="thanks">Written by a human, thanks for reading!</h3>
+    <h3 class="thanks" data-pagefind-ignore>Written by a human, thanks for reading!</h3>
     <HCard />
-    <div class="footer-grid" aria-label="End of post.">
+    <div class="footer-grid" aria-label="End of post." data-pagefind-ignore>
       <div class="coffee">
         <span>Support me</span>
         <a href={DONATE} rel="noopener noreferrer" target="_blank">
