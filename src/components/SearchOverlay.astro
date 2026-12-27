@@ -293,7 +293,7 @@
     line-height: 1;
   }
 
-  .search-result-tag-page, .search-result-tag-entry {
+  .search-result-tag-, .search-result-tag-wiki, .search-result-tag-lifestream {
     background-color: var(--primary);
   }
 
@@ -382,22 +382,16 @@
             item.meta && item.meta.title ? item.meta.title : 'Untitled';
           var url = item.url || '#';
           var tags = item.filters && item.filters.tag ? item.filters.tag : [];
-
-          var tagHtml = tags.length
-            ? '<div class="search-result-tags">' +
-              tags
-                .map(function (t) {
-                  return '<span class="search-result-tag">' + t + '</span>';
-                })
-                .join('') +
-              '</div>'
+          var type = item.meta && item.meta.type;
+          var badges = tags.map(function (t) {
+            return '<span class="search-result-tag">' + t + '</span>';
+          });
+          if (type) {
+            badges.unshift('<span class="search-result-tag search-result-tag-' + type + '">' + type.toUpperCase() + '</span>');
+          }
+          var tagHtml = badges.length
+            ? '<div class="search-result-tags">' + badges.join('') + '</div>'
             : '';
-            if (item.meta && item.meta.type === 'page') {
-              tagHtml =
-                '<div class="search-result-tags">' +
-                '<span class="search-result-tag search-result-tag-page">PAGE</span>' +
-                '</div>';
-            }
           return (
             '<li class="search-result-item" role="option" id="sr-' +
             i +

@@ -24,6 +24,26 @@ const desc = 'Search blog and wiki.';
   .search-section {
     margin: 2em auto;
   }
+  #search :global(.pagefind-ui__result-tag[data-pagefind-ui-meta^='type-']) {
+    font-size: 0;
+    padding: 0;
+    background: none;
+  }
+  #search :global(.pagefind-ui__result-tag[data-pagefind-ui-meta^='type-'])::after {
+    display: inline-block;
+    font: 800 0.75rem/1 var(--sub-font);
+    color: #000;
+    border-radius: 0.25rem;
+    padding: 4px 8px;
+  }
+  #search :global([data-pagefind-ui-meta='type-page'])::after { content: 'PAGE'; background: var(--primary); }
+  #search :global([data-pagefind-ui-meta='type-blog'])::after { content: 'BLOG'; background: var(--primary); }
+  #search :global([data-pagefind-ui-meta='type-wiki'])::after { content: 'WIKI'; background: var(--primary); }
+  #search :global([data-pagefind-ui-meta='type-lifestream'])::after { content: 'LIFESTREAM'; background: var(--primary); }
+
+  #search :global(.pagefind-ui__result-inner:has([data-pagefind-ui-meta='type-page']) .pagefind-ui__result-excerpt) {
+    display: none;
+  }
   @media screen and (max-width: 667px) {
     section {
       margin-top: 0;
@@ -65,6 +85,14 @@ const desc = 'Search blog and wiki.';
           processTerm: function (term) {
             history.replaceState({}, '', `?q=${encodeURIComponent(term)}`);
             return term;
+          },
+          processResult: function (result) {
+            var type = result.meta.type;
+            if (type) {
+              delete result.meta.type;
+              result.meta['type-' + type] = type;
+            }
+            return result;
           },
         });
         const params = new URLSearchParams(window.location.search);
