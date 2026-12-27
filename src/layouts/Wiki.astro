@@ -309,7 +309,7 @@ const relatedLinks = selectedPosts.map((p) => `${SITE_URL}/blog/${p.id}`);
   <HeadingCopy />
 
   <article class="h-entry wiki-article" data-pagefind-body>
-    <nav class="wiki-links" data-pagefind-ignore>
+    <nav class="wiki-links">
       <a href="/wiki/articles" class="articles-back-link"
         ><LeftArrow height={24} width={24} /> Back to All Articles</a
       >
@@ -318,16 +318,16 @@ const relatedLinks = selectedPosts.map((p) => `${SITE_URL}/blog/${p.id}`);
       >
     </nav>
     <h1 class="wiki-title" data-pagefind-meta="type:wiki" data-pagefind-filter="Type:wiki">{title}</h1>
-    <a class="u-url" href={`https://fullmetalbrackets.com/wiki/${slug}`} data-pagefind-ignore hidden
+    <a class="u-url" href={`https://fullmetalbrackets.com/wiki/${slug}`} hidden
       >Permalink</a
     >
     <p class="tag" data-pagefind-ignore>
       <span data-pagefind-filter="Categories">{tag}</span>
     </p>
-    <div class="info" data-pagefind-ignore>
+    <div class="info">
       <span><FormattedDate class="dt-published" date={pubDate} /></span>
     </div>
-    <p class="updated" data-pagefind-ignore>
+    <p class="updated">
       {
         updatedDate && (
           <>
