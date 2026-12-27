@@ -293,6 +293,10 @@
     line-height: 1;
   }
 
+  .search-result-tag-page, .search-result-tag-entry {
+    background-color: var(--primary);
+  }
+
   .search-status {
     font-family: var(--sub-font);
     font-size: 0.8em;
@@ -388,7 +392,12 @@
                 .join('') +
               '</div>'
             : '';
-
+            if (item.meta && item.meta.type === 'page') {
+              tagHtml =
+                '<div class="search-result-tags">' +
+                '<span class="search-result-tag search-result-tag-page">PAGE</span>' +
+                '</div>';
+            }
           return (
             '<li class="search-result-item" role="option" id="sr-' +
             i +
