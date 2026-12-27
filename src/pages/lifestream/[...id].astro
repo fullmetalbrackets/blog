@@ -160,7 +160,15 @@ const schema = {
       </div>
 
       <div class="info-col">
-        <h1 data-pagefind-body data-pagefind-meta="type:lifestream" data-pagefind-filter="Type:lifestream">{data.title}</h1>
+        <h1
+          data-category={data.type}
+          data-pagefind-body
+          data-pagefind-filter="Categories[data-category], Type:lifestream"
+          data-vibe={data.rating}
+          data-pagefind-meta="vibe[data-vibe], type:lifestream"
+        >
+          {data.title}
+        </h1>
 
         <p class="vibe" style={`color: ${vibe.color}`}>
           {vibe.emoji}

@@ -29,6 +29,7 @@ const { title, description } = pages.find((p) => p.href === '/search')!;
     font-size: 0;
     padding: 0;
     background: none;
+    gap: 0.2em;
   }
   #search :global(.pagefind-ui__result-tag[data-pagefind-ui-meta^='type-'])::after {
     display: inline-block;
@@ -140,6 +141,29 @@ const { title, description } = pages.find((p) => p.href === '/search')!;
   #search :global(.pagefind-ui__filter-block:has(input[name='Type'])) {
     order: -1;
   }
+  #search :global(.pagefind-ui__result-tag:not([data-pagefind-ui-meta^='type-']):not([data-pagefind-ui-meta^='vibe-'])) {
+    font-size: 0;
+    padding: 0;
+    background: none;
+  }
+  #search :global(.pagefind-ui__result-tag:not([data-pagefind-ui-meta^='type-']):not([data-pagefind-ui-meta^='vibe-']))::after {
+    content: attr(data-pagefind-ui-meta);
+    display: inline-block;
+    font: 800 0.9rem/1 var(--sub-font);
+    background: var(--info);
+    color: #000;
+    border-radius: 0.25rem;
+    padding: 4px 8px;
+  }
+  #search :global(.pagefind-ui__result-tag[data-pagefind-ui-meta^='vibe-']) {
+    font-size: 0;
+    padding: 0;
+    background: none;
+    align-self: center;
+  }
+  #search :global(.pagefind-ui__result-tag[data-pagefind-ui-meta^='vibe-'])::after {
+    font-size: 0.9rem;
+  }
   @media screen and (max-width: 667px) {
     section {
       margin-top: 0;
@@ -186,10 +210,20 @@ const { title, description } = pages.find((p) => p.href === '/search')!;
           },
           processResult: function (result) {
             var type = result.meta.type;
-            if (type) {
-              delete result.meta.type;
-              result.meta['type-' + type] = type;
-            }
+              if (type) {
+                delete result.meta.type;
+                result.meta['type-' + type] = type;
+              }
+              if (type === 'lifestream') {
+                (result.filters.Categories || []).forEach(function (c) {
+                  result.meta[c] = c;
+                });
+              }
+            var vibe = result.meta.vibe;
+              if (vibe) {
+                delete result.meta.vibe;
+                result.meta['vibe-' + vibe] = vibe;
+              }
             return result;
           },
         });
