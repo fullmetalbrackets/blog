@@ -3,8 +3,9 @@ export const prerender = true;
 
 import BaseLayout from '@layouts/BaseLayout.astro';
 import { SITE_URL } from '@consts';
-const title = 'Search';
-const desc = 'Search blog and wiki.';
+import { pages } from '@data/pages';
+
+const { title, description } = pages.find((p) => p.href === '/search')!;
 ---
 
 <style scoped>
@@ -23,12 +24,6 @@ const desc = 'Search blog and wiki.';
   }
   .search-section {
     margin: 2em auto;
-  }
-  form {
-    width: 75%;
-  }
-  input.pagefind-ui__search-input {
-    color: var(--emphasis);
   }
   #search :global(.pagefind-ui__result-tag[data-pagefind-ui-meta^='type-']) {
     font-size: 0;
@@ -78,7 +73,7 @@ const desc = 'Search blog and wiki.';
     flex: 1;
     min-width: 0;
     width: auto;
-    margin: 0;
+    margin: 1em 0;
   }
   #search :global(.pagefind-ui__search-clear) {
     position: static;
@@ -86,6 +81,19 @@ const desc = 'Search blog and wiki.';
   }
   #search :global(.pagefind-ui__drawer) {
     flex-basis: 100%;
+  }
+    #search :global(.pagefind-ui__filter-value) {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+  }
+  #search :global(.pagefind-ui__filter-checkbox) {
+    flex: none;
+    width: auto;
+    margin: 0;
+  }
+  #search :global(.pagefind-ui__filter-label) {
+    margin: 0;
   }
   @media screen and (max-width: 667px) {
     section {
@@ -101,12 +109,14 @@ const desc = 'Search blog and wiki.';
   }
 </style>
 
-<BaseLayout title={title} description={desc} noindex>
+<BaseLayout title={title} description={description}>
   <section class="search-section" data-pagefind-ignore>
     <h1 class="search-title title">{title}</h1>
     <a class="u-url" href={`${SITE_URL}/search`} hidden>Permalink</a>
     <hr />
-    <p class="desc">{desc}</p>
+    <p class="desc">
+      Search within the site for <a href="/blog">blog</a> posts, <a href="/wiki">wiki</a> articles, <a href="/lifestream">lifestream</a> entries and <a href="/explore">slashpages</a>. You can also find blog posts <a href="/categories">by category</a> or by <a href="/blog/updated">most recently updated</a>.
+    </p>
     <script is:inline src="/pagefind/pagefind-ui.js" crossorigin="anonymous"
     ></script>
     <div id="search"></div>
