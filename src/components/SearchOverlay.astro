@@ -60,7 +60,7 @@
         id="search-input"
         type="search"
         class="search-input"
-        placeholder="Search blog and wiki"
+        placeholder="Search for pages, blog posts, wiki articles, lifestream entries..."
         autocomplete="off"
         spellcheck="false"
         aria-label="Search"
@@ -293,6 +293,10 @@
     line-height: 1;
   }
 
+  .search-result-tag-page, .search-result-tag-blog, .search-result-tag-wiki, .search-result-tag-lifestream {
+    background-color: var(--primary);
+  }
+
   .search-status {
     font-family: var(--sub-font);
     font-size: 0.8em;
@@ -377,18 +381,17 @@
           var title =
             item.meta && item.meta.title ? item.meta.title : 'Untitled';
           var url = item.url || '#';
-          var tags = item.filters && item.filters.tag ? item.filters.tag : [];
-
-          var tagHtml = tags.length
-            ? '<div class="search-result-tags">' +
-              tags
-                .map(function (t) {
-                  return '<span class="search-result-tag">' + t + '</span>';
-                })
-                .join('') +
-              '</div>'
+          var tags = item.filters && item.filters.Categories ? item.filters.Categories : [];
+          var type = item.meta && item.meta.type;
+          var badges = tags.map(function (t) {
+            return '<span class="search-result-tag">' + t + '</span>';
+          });
+          if (type) {
+            badges.unshift('<span class="search-result-tag search-result-tag-' + type + '">' + type.toUpperCase() + '</span>');
+          }
+          var tagHtml = badges.length
+            ? '<div class="search-result-tags">' + badges.join('') + '</div>'
             : '';
-
           return (
             '<li class="search-result-item" role="option" id="sr-' +
             i +

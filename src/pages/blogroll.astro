@@ -54,8 +54,8 @@ const blogrollItems = blogs.map((blog) => ({
     id={`${SITE_URL}/blogroll/#list`}
     items={blogrollItems}
   />
-  <section class="h-feed" data-pagefind-body>
-    <h1 class="p-name">{title}</h1>
+  <section class="h-feed">
+    <h1 class="p-name" data-pagefind-body data-pagefind-meta="type:page">{title}</h1>
     <a class="u-url" href={`${SITE_URL}/blogroll`} hidden>Permalink</a>
     <hr />
     <p class="desc">

@@ -548,12 +548,12 @@ const relatedLinks = selectedPosts.map((p) => `${SITE_URL}/blog/${p.id}`);
 
   <article
     class="h-entry"
-    data-pagefind-body
     data-pub-date={pubDate.toISOString()}
     data-updated-date={updatedDate ? updatedDate.toISOString() : ''}
+    data-pagefind-body
   >
-    <h1 class="p-name">{title}</h1>
-    <a class="u-url" href={`https://fullmetalbrackets.com/blog/${slug}`} hidden
+    <h1 class="p-name" data-pagefind-meta="type:blog" data-pagefind-filter="Type:blog">{title}</h1>
+    <a class="u-url" href={`https://fullmetalbrackets.com/blog/${slug}`} data-pagefind-ignore hidden
       >Permalink</a
     >
     <div class="blog-tags">
@@ -567,7 +567,7 @@ const relatedLinks = selectedPosts.map((p) => `${SITE_URL}/blog/${p.id}`);
                 rel="prefetch-intent tag"
                 data-umami-event="category-from-article"
               >
-                <span class="btn" data-pagefind-filter="tag">
+                <span class="btn" data-pagefind-filter="Categories">
                   {tag}
                 </span>
               </a>
@@ -575,13 +575,13 @@ const relatedLinks = selectedPosts.map((p) => `${SITE_URL}/blog/${p.id}`);
         }
       </span>
     </div>
-    <div class="info">
+    <div class="info" data-pagefind-ignore>
       <span><FormattedDate class="dt-published" date={pubDate} /></span>
       <span class="readingtime"
         ><ReadingTime time={readingTime} data-pagefind-ignore /></span
       >
     </div>
-    <p class="updated">
+    <p class="updated" data-pagefind-ignore>
       {
         updatedDate && (
           <>
@@ -591,7 +591,9 @@ const relatedLinks = selectedPosts.map((p) => `${SITE_URL}/blog/${p.id}`);
         )
       }
     </p>
-    <ViewCount slug={slug!} />
+    <div data-pagefind-ignore>
+      <ViewCount slug={slug!} />
+    </div>
     <hr />
     <p class="p-summary description">{description}</p>
     <TableOfContents headings={headings} depth={tocDepth} />
@@ -605,9 +607,9 @@ const relatedLinks = selectedPosts.map((p) => `${SITE_URL}/blog/${p.id}`);
       </slot>
     </div>
 
-    <h3 class="thanks">Written by a human, thanks for reading!</h3>
+    <h3 class="thanks" data-pagefind-ignore>Written by a human, thanks for reading!</h3>
     <HCard />
-    <div class="footer-grid" aria-label="End of post.">
+    <div class="footer-grid" aria-label="End of post." data-pagefind-ignore>
       <div class="coffee">
         <span>Support me</span>
         <a href={DONATE} rel="noopener noreferrer" target="_blank">

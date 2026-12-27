@@ -229,7 +229,7 @@ const categoryItems = posts.map((post: Post) => ({
     items={categoryItems}
   />
   <section class="h-feed">
-    <h1 class="p-name">
+    <h1 class="p-name" data-pagefind-body data-pagefind-meta="type:page">
       Posts tagged <span class="tag">{`${tagTitle}`}</span>
     </h1>
     <a class="u-url" href={`${SITE_URL}/categories/${tagTitle}`} hidden

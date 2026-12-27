@@ -3,8 +3,9 @@ export const prerender = true;
 
 import BaseLayout from '@layouts/BaseLayout.astro';
 import { SITE_URL } from '@consts';
-const title = 'Search';
-const desc = 'Search blog and wiki.';
+import { pages } from '@data/pages';
+
+const { title, description } = pages.find((p) => p.href === '/search')!;
 ---
 
 <style scoped>
@@ -24,6 +25,121 @@ const desc = 'Search blog and wiki.';
   .search-section {
     margin: 2em auto;
   }
+  #search :global(.pagefind-ui__result-tag[data-pagefind-ui-meta^='type-']) {
+    font-size: 0;
+    padding: 0;
+    background: none;
+  }
+  #search :global(.pagefind-ui__result-tag[data-pagefind-ui-meta^='type-'])::after {
+    display: inline-block;
+    font: 800 0.9rem/1 var(--sub-font);
+    color: #000;
+    border-radius: 0.25rem;
+    padding: 4px 8px;
+  }
+  #search :global([data-pagefind-ui-meta='type-page'])::after { content: 'PAGE'; background: var(--primary); }
+  #search :global([data-pagefind-ui-meta='type-blog'])::after { content: 'BLOG'; background: var(--primary); }
+  #search :global([data-pagefind-ui-meta='type-wiki'])::after { content: 'WIKI'; background: var(--primary); }
+  #search :global([data-pagefind-ui-meta='type-lifestream'])::after { content: 'LIFESTREAM'; background: var(--primary); }
+  #search :global(.pagefind-ui__result-inner:has([data-pagefind-ui-meta='type-page']) .pagefind-ui__result-excerpt),
+  #search :global(.pagefind-ui__result-inner:has([data-pagefind-ui-meta='type-lifestream']) .pagefind-ui__result-excerpt) {
+    display: none;
+  }
+  #search :global(.pagefind-ui__result-title) {
+    margin-bottom: 0;
+  }
+  #search :global(.pagefind-ui__result-tags) {
+    margin: 0.25em 0 0;
+    padding: 0;
+  }
+  #search :global(.pagefind-ui__result-tag) {
+    margin: 0;
+  }
+  #search :global(.pagefind-ui__result-excerpt) {
+    margin: 0.25em 0 0;
+  }
+  #search :global(.pagefind-ui__result) {
+    border-top: none;
+    border-bottom: 4px dotted var(--border);
+    padding: 0.75em 0;
+  }
+  #search :global(.pagefind-ui__form) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 0.5em;
+  }
+  #search :global(.pagefind-ui__search-input) {
+    flex: 1;
+    min-width: 0;
+    width: auto;
+    margin: 1em 0;
+  }
+  #search :global(.pagefind-ui__search-clear) {
+    position: static;
+    margin: 0;
+  }
+  #search :global(.pagefind-ui__drawer) {
+    flex-basis: 100%;
+  }
+  #search :global(.pagefind-ui__filter-group) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5em;
+    border: 0;
+    margin: 0;
+    padding: 0.75em 0 0.25em;
+  }
+  #search :global(.pagefind-ui__filter-group-label) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  #search :global(.pagefind-ui__filter-value) {
+    position: relative;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  #search :global(.pagefind-ui__filter-checkbox) {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+  }
+  #search :global(.pagefind-ui__filter-label) {
+    display: block;
+    margin: 0;
+    font: 800 0.9rem/1 var(--sub-font);
+    background-color: var(--info);
+    color: #000;
+    border-radius: 0.25em;
+    padding: 6px 10px;
+    cursor: pointer;
+  }
+  #search :global(.pagefind-ui__filter-label:hover) {
+    background-color: var(--hover);
+  }
+  #search :global(.pagefind-ui__filter-checkbox:checked + .pagefind-ui__filter-label) {
+    background-color: var(--primary);
+  }
+  #search :global(.pagefind-ui__filter-checkbox:focus-visible + .pagefind-ui__filter-label) {
+    outline: 2px solid var(--hover);
+    outline-offset: 2px;
+  }
+  #search :global(.pagefind-ui__filter-checkbox:checked:focus-visible + .pagefind-ui__filter-label) {
+    outline-color: var(--other);
+  }
+  #search :global(.pagefind-ui__filter-panel) {
+    display: flex;
+    flex-direction: column;
+  }
+  #search :global(.pagefind-ui__filter-block:has(input[name='Type'])) {
+    order: -1;
+  }
   @media screen and (max-width: 667px) {
     section {
       margin-top: 0;
@@ -38,12 +154,14 @@ const desc = 'Search blog and wiki.';
   }
 </style>
 
-<BaseLayout title={title} description={desc} noindex>
-  <section class="search-section">
+<BaseLayout title={title} description={description}>
+  <section class="search-section" data-pagefind-ignore>
     <h1 class="search-title title">{title}</h1>
     <a class="u-url" href={`${SITE_URL}/search`} hidden>Permalink</a>
     <hr />
-    <p class="desc">{desc}</p>
+    <p class="desc">
+      Search within the site for <a href="/blog">blog</a> posts, <a href="/wiki">wiki</a> articles, <a href="/lifestream">lifestream</a> entries and <a href="/explore">slashpages</a>. You can also find blog posts <a href="/categories">by category</a> or by <a href="/blog/updated">most recently updated</a>.
+    </p>
     <script is:inline src="/pagefind/pagefind-ui.js" crossorigin="anonymous"
     ></script>
     <div id="search"></div>
@@ -65,6 +183,14 @@ const desc = 'Search blog and wiki.';
           processTerm: function (term) {
             history.replaceState({}, '', `?q=${encodeURIComponent(term)}`);
             return term;
+          },
+          processResult: function (result) {
+            var type = result.meta.type;
+            if (type) {
+              delete result.meta.type;
+              result.meta['type-' + type] = type;
+            }
+            return result;
           },
         });
         const params = new URLSearchParams(window.location.search);

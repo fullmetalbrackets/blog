@@ -79,7 +79,7 @@ const yearItems = posts.map((post: Post) => ({
     items={yearItems}
   />
   <section class="h-feed">
-    <h1 class="p-name">{title}</h1>
+    <h1 class="p-name" data-pagefind-body>{title}</h1>
     <a class="u-url" href={`${SITE_URL}/blog/years/${year}`} hidden>Permalink</a
     >
     <hr />

@@ -128,8 +128,8 @@ const linkItems = links.map((link) => ({
   <link slot="head" rel="alternate" type="application/rss+xml" title={`${SITE_TITLE} | Links RSS Feed`} href="/feeds/links/rss.xml" />
   <link slot="head" rel="alternate" type="application/atom+xml" title={`${SITE_TITLE} | Links Atom Feed`} href="/feeds/links/atom.xml" />
   <link slot="head" rel="alternate" type="application/feed+json" title={`${SITE_TITLE} | Links JSON Feed`} href="/feeds/links/feed.json" />
-  <section class="h-feed" data-pagefind-body>
-    <h1 class="p-name">Links</h1>
+  <section class="h-feed">
+    <h1 class="p-name" data-pagefind-body data-pagefind-meta="type:page">Links</h1>
     <a class="u-url" href={`${SITE_URL}/links`} hidden>Permalink</a>
     <hr />
     <p>

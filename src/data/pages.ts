@@ -146,8 +146,8 @@ export const pages: Page[] = [
     href: '/search',
     title: 'Search',
     description:
-      "Search page, you probably won't see this, just use the search function in the header.",
-    event: 'explore-style',
+      "Search within the site for blog posts, wiki articles, lifestream entries and slashpages.",
+    event: 'explore-search',
   },
   {
     href: '/self-hosted',
