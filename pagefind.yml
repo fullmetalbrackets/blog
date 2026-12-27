@@ -1,4 +1,12 @@
 exclude_selectors:
- - "[class^='language']"
- - 'pre'
- - 'code'
+  - "[class^='language']"
+  - "pre"
+  - "code"
+  - ".u-url"
+  - "article .info"
+  - "article .updated"
+  - "article .thanks"
+  - "article .footer-grid"
+  - "article .toc-container"
+  - "article .view-counts-container"
+  - "article .h-card"
