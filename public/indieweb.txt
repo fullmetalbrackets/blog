@@ -1,0 +1,26 @@
+# https://indieweb.org/indieweb.txt
+
+# info
+  - name: ariel
+  - design
+    - font-color: #a4aebc (dark mode) / #202124 (light mode)
+    - background-color: #202124 (dark mode) / #ffffff (light mode)
+    - citation-css: a[href*="fullmetalbrackets.com"] { color:#6ec6ba }
+  - contact:
+    - email: contact@fullmetalbrackets.com
+    - fediverse: @adiaz@social.lol
+    - bluesky: @fullmetalbrackets.com
+
+# tools
+  - astro: https://astro.build (site builder/framework)
+  - github: https://github.com (source code repo)
+  - cloudflare: https://cloudflare.com (domain, hosting)
+  - pagefind: https://pagefind.app (search)
+  - giscus: https://giscus.app (comments)
+  - umami: https://umami.is (analytics)
+  - indieweb: (https://indieweb.org)
+    - microformats: https://microformats.org
+    - webmentions: https://webmention.io & https://webmention.app
+    - bridgy: https://brid.gy
+
+indieweb.txt updated: 2026-12-27
