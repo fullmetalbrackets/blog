@@ -5,12 +5,15 @@ import BreadcrumbSchema from '@components/BreadcrumbSchema.astro';
 import CodeblockCopy from '@components/CodeblockCopy.astro';
 import HeadingCopy from '@components/HeadingCopy.astro';
 import TOC from '@components/TableOfContents.astro';
+import FormattedDate from '@components/FormattedDate.astro';
 import type { MarkdownHeading } from '@astrojs/markdown-remark';
 import { SITE_URL } from '@consts';
-
+import '@styles/page.css';
+import '@styles/changelog.css';
 const { frontmatter, headings = [] } = Astro.props;
 const showTop = frontmatter.showTop !== false;
 const showToc = frontmatter.toc === true;
+const showDate = frontmatter.showDate !== false && frontmatter.updatedDate;
 const plainDescription = (frontmatter.description ?? '').replace(/<[^>]*>/g, '');
 const currentPath = Astro.url.pathname;
 
@@ -95,6 +98,7 @@ const schema = {
     set:html={`<script type="application/ld+json">${JSON.stringify(schema)}</script>`}
   />
   <link rel="stylesheet" href="/prism.css" slot="head" />
+  
   <CodeblockCopy />
   <HeadingCopy />
 
@@ -105,13 +109,20 @@ const schema = {
       {frontmatter.description}
     </p>
     {showToc && <TOC headings={headings} />}
-    <div class="content">
+    <div class:list={['content', frontmatter.className]}>
+      <a class="u-url" href={`${SITE_URL}${currentPath}`} hidden>
+        Permalink
+      </a>
+      {
+        showDate && (
+          <div class="date">
+            <span class="updated">Updated</span>
+            <FormattedDate date={new Date(`${frontmatter.updatedDate}T12:00:00`)} />
+          </div>
+        )
+      }
       <slot>
-        <p>
-          If you're seeing this, something went wrong! Please try <em
-            >reloading the page</em
-          >.
-        </p>
+        <!-- your existing fallback -->
       </slot>
     </div>
   </article>

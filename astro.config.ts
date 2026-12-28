@@ -21,7 +21,23 @@ export default defineConfig({
     inlineStylesheets: 'always',
   },
 
-  integrations: [mdx(), sitemap()],
+  integrations: [
+    mdx(),
+    sitemap(),
+    {
+      name: 'prerender-mdx-pages',
+      hooks: {
+        'astro:route:setup': ({ route }) => {
+          if (
+            route.component.startsWith('src/pages/') &&
+            route.component.endsWith('.mdx')
+          ) {
+            route.prerender = true;
+          }
+        },
+      },
+    },
+  ],
 
   prefetch: true,
 

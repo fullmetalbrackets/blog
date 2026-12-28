@@ -7,20 +7,7 @@ toc: true
 updatedDate: '2026-12-13'
 ---
 
-export const prerender = true;
-import FormattedDate from '@components/FormattedDate.astro';
-import '@styles/page.css';
-
-<a class='u-url' href='https://fullmetalbrackets.com/verify' hidden>
-  Permalink
-</a>
-
 import { GITHUB, BLUESKY, DONATE, SITE_URL } from '@consts';
-
-<div class='date'>
-  <span class='updated'>Updated </span>
-  <FormattedDate date={new Date(`${frontmatter.updatedDate}T12:00:00`)} />
-</div>
 
 ## WTF is a Verify slash page?
 

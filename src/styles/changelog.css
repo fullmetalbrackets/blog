@@ -1,0 +1,26 @@
+h2,
+h3 {
+  display: flex;
+}
+
+h2:first-of-type::after {
+  content: 'latest';
+  margin-left: 0.25em;
+  display: inline-flex;
+  justify-content: center;
+  place-items: center;
+  padding: 0 8px;
+  color: var(--main);
+  background: var(--foot-link);
+  font-family: var(--sub-font);
+  font-size: 0.35em;
+  font-weight: 900;
+  border-radius: 1em;
+  margin: 1em 0 1em 1em;
+  font-family: var(--sub-font);
+  text-transform: uppercase;
+}
+
+.heading-link {
+  display: none;
+}
