@@ -143,6 +143,12 @@ export const pages: Page[] = [
     event: 'explore-random',
   },
   {
+    href: '/reading',
+    title: 'Reading',
+    description: "A list of books and graphic novels that I'm currently reading, have previously read, and plan to read soon.",
+    event: 'explore-reading',
+  },
+  {
     href: '/search',
     title: 'Search',
     description:
