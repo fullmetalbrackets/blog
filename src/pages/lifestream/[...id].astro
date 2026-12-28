@@ -240,6 +240,9 @@ const schema = {
           <span />
         )
       }
+        <a href="/lifestream/random" class="entry-nav-link random">
+          <span class="nav-label">Random</span>
+        </a>
       {
         prev && (
           <a href={`/lifestream/${prev.id}`} class="entry-nav-link prev">
@@ -342,6 +345,14 @@ const schema = {
   .entry-nav-link.prev {
     text-align: right;
     margin-left: auto;
+  }
+
+  .entry-nav > * {
+    flex: 1;
+  }
+
+  .entry-nav > .random {
+    flex: 0 0 auto;
   }
 
   .nav-label {
