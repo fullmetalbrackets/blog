@@ -1,9 +1,9 @@
-h2,
-h3 {
+.changelog h2,
+.changelog h3 {
   display: flex;
 }
 
-h2:first-of-type::after {
+.changelog h2:first-of-type::after {
   content: 'latest';
   margin-left: 0.25em;
   display: inline-flex;
@@ -21,6 +21,6 @@ h2:first-of-type::after {
   text-transform: uppercase;
 }
 
-.heading-link {
+.changelog .heading-link {
   display: none;
 }
