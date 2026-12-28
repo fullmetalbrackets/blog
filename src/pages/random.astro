@@ -1,0 +1,17 @@
+---
+export const prerender = false;
+
+const files = Object.keys(
+  import.meta.glob(['./*.{astro,mdx}', './*/*.{astro,mdx}'])
+);
+
+const exclude = ['index', 'random', '404', 'blank'];
+
+const pages = files.flatMap((file) => {
+const match = file.match(/^\.\/([^/[]+)(?:\/(?:index|\[\.\.\.page\]))?\.(?:astro|mdx)$/);
+  return match && !exclude.includes(match[1]) ? [`/${match[1]}`] : [];
+});
+
+const random = pages[Math.floor(Math.random() * pages.length)];
+return Astro.redirect(random);
+---
