@@ -137,9 +137,9 @@ export const pages: Page[] = [
     event: 'explore-privacy',
   },
   {
-    href: '/blog/random',
+    href: '/random',
     title: 'Random',
-    description: 'Go to this page to load a random blog post.',
+    description: 'Click here to go to a random root-level page.',
     event: 'explore-random',
   },
   {
