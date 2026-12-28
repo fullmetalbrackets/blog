@@ -25,6 +25,7 @@
     "music": "node --env-file=.env scripts/last-played.mjs",
     "blogroll": "node scripts/blogroll.mjs",
     "now": "node scripts/now.mjs",
+    "mdx": "node scripts/mdx.mjs",
     "convert": "node scripts/convert.mjs"
   },
   "dependencies": {
