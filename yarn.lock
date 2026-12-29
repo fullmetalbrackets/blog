@@ -3585,9 +3585,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"cf@npm:^1.1.0":
-  version: 1.1.0
-  resolution: "cf@npm:1.1.0"
+"cf@npm:^1.4.0":
+  version: 1.4.0
+  resolution: "cf@npm:1.4.0"
   dependencies:
     "@cloudflare/build-output-utils": "npm:^1.0.0"
     "@cloudflare/config": "npm:^1.0.0"
@@ -3596,7 +3596,7 @@ __metadata:
   bin:
     cf: ./bin/cf
     cloudflare: ./bin/cf
-  checksum: 10c0/9637e1ff57d69f82b01de4d7e93f92d9b0cf60e54301fc34470c5617e46b9f52e89d162e3e9be2cf4225e757703b37b5ed3aca72f64720cadc2e89c4f88edc75
+  checksum: 10c0/f50c5a0f7e9932cbf72fe57513445c7878460549d9e06531e914a98be42f2425b94700b56079d143c839bb7b459c6b33455518654137d773fd9b59c155ccedfd
   languageName: node
   linkType: hard
 
@@ -7036,7 +7036,7 @@ __metadata:
     astro: "npm:7.5.3"
     astro-embed: "npm:^0.14.0"
     astro-og-canvas: "npm:^0.13.3"
-    cf: "npm:^1.1.0"
+    cf: "npm:^1.4.0"
     gab-astro-compress: "npm:^0.1.2"
     glightbox: "npm:^3.3.1"
     mdast-util-to-string: "npm:^4.0.0"
