@@ -105,6 +105,7 @@ const schema = {
   ogImage={`${SITE_URL}/og/${entry.id}.png`}
   disableHeadingLinks={true}
 >
+  <link rel="expect" href="#poster" blocking="render" slot="head" />
   <BreadcrumbSchema
     slot="head"
     crumbs={[
@@ -141,13 +142,17 @@ const schema = {
 
     <div class="entry h-entry">
       <div class="cover-col">
-        <div class="cover-wrap">
+        <div id="poster" class="cover-wrap">
           <Image
             src={data.image}
             alt={data.title}
             widths={[280, 560]}
             quality={90}
             sizes="(max-width: 667px) 160px, 280px"
+            loading="eager"
+            fetchpriority="high"
+            decoding="sync"
+            style={`view-transition-name: poster-${entry.id}`}
           />
         </div>
         <span class="type-label">
@@ -166,6 +171,7 @@ const schema = {
           data-pagefind-filter="Categories[data-category], Type:lifestream"
           data-vibe={data.rating}
           data-pagefind-meta="vibe[data-vibe], type:lifestream"
+          style={`view-transition-name: ls-title-${entry.id}`}
         >
           {data.title}
         </h1>
@@ -426,7 +432,6 @@ const schema = {
   .cover-wrap {
     overflow: hidden;
     aspect-ratio: 2 / 3;
-    background: var(--accent);
   }
 
   .cover-wrap img {
@@ -465,6 +470,7 @@ const schema = {
   }
 
   .info-col h1 {
+    width: fit-content;
     font-size: 1.5em;
     line-height: 1.15;
     color: var(--emphasis);

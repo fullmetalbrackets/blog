@@ -50,6 +50,7 @@ const relatedLinks = selectedPosts.map((p) => `${SITE_URL}/blog/${p.id}`);
   }
   .wiki-title {
     margin: 0.485em 0 0.2em 0;
+    width: fit-content;
   }
   .wiki-hr {
     margin-top: 1em;
@@ -286,6 +287,7 @@ const relatedLinks = selectedPosts.map((p) => `${SITE_URL}/blog/${p.id}`);
   ogType="article"
   ogImage={`${SITE_URL}/og/${slug}.png`}
 >
+  <link rel="expect" href="#wiki-title" blocking="render" slot="head" />
   <link rel="stylesheet" href="/prism.css" slot="head" />
   <BreadcrumbSchema
     slot="head"
@@ -317,7 +319,7 @@ const relatedLinks = selectedPosts.map((p) => `${SITE_URL}/blog/${p.id}`);
         ><LeftArrow height={24} width={24} /> Go to Wiki</a
       >
     </nav>
-    <h1 class="wiki-title" data-pagefind-meta="type:wiki" data-pagefind-filter="Type:wiki">{title}</h1>
+    <h1 style={`view-transition-name: wiki-${slug}`} class="wiki-title" data-pagefind-meta="type:wiki" data-pagefind-filter="Type:wiki">{title}</h1>
     <a class="u-url" href={`https://fullmetalbrackets.com/wiki/${slug}`} hidden
       >Permalink</a
     >

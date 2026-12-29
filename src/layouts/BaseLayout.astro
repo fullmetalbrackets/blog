@@ -431,6 +431,85 @@ const pageTitle =
       }
     </script>
 
+    <!-- view transitions -->
+    <script is:inline>
+      (() => {
+        let clicked;
+        document.addEventListener('click', (e) => {
+          clicked = e.target.closest('a');
+        });
+
+        function nameTitle(transition, url, link) {
+          if (!transition || !url) return;
+          const path = new URL(url).pathname;
+          const match =
+            link?.pathname === path
+              ? link
+              : document.querySelector(`a[href="${path}"]:has([data-vt-name])`);
+          const el = match?.querySelector('[data-vt-name]');
+          if (!el) return;
+
+          el.style.viewTransitionName = el.dataset.vtName;
+          transition.finished.finally(() => (el.style.viewTransitionName = ''));
+        }
+
+        window.addEventListener('pageswap', (e) => {
+          nameTitle(e.viewTransition, e.activation?.entry?.url, clicked);
+        });
+
+        window.addEventListener('pagereveal', (e) => {
+          nameTitle(e.viewTransition, window.navigation?.activation?.from?.url);
+        });
+      })();
+    </script>
+    <script is:inline>
+      (() => {
+        const KEY = 'note-vt';
+        let clicked;
+        document.addEventListener('click', (e) => {
+          clicked = e.target.closest('a');
+        });
+
+        const path = (url) => url && new URL(url).pathname;
+
+        function nameNote(transition) {
+          const el = document.getElementById('latest-note');
+          if (!el) return;
+          el.style.viewTransitionName = 'latest-note';
+          transition.finished.finally(() => (el.style.viewTransitionName = ''));
+        }
+
+        window.addEventListener('pageswap', (e) => {
+          if (!e.viewTransition) return;
+          const from = location.pathname;
+          const to = path(e.activation?.entry?.url);
+
+          if (from === '/') {
+            if (to === '/notes' && clicked?.hasAttribute('data-note-link')) {
+              sessionStorage.setItem(KEY, '1');
+              nameNote(e.viewTransition);
+            } else {
+              sessionStorage.removeItem(KEY);
+            }
+          } else if (from === '/notes' && to === '/' && sessionStorage.getItem(KEY)) {
+            const rect = document.getElementById('latest-note')?.getBoundingClientRect();
+            // skip if you've scrolled past the first note
+            if (rect && rect.bottom > 0) nameNote(e.viewTransition);
+          }
+        });
+
+        window.addEventListener('pagereveal', (e) => {
+          if (!e.viewTransition || !sessionStorage.getItem(KEY)) return;
+          const from = path(window.navigation?.activation?.from?.url);
+          const to = location.pathname;
+
+          if ((from === '/' && to === '/notes') || (from === '/notes' && to === '/')) {
+            nameNote(e.viewTransition);
+          }
+        });
+      })();
+    </script>
+
     <BaseHead
       title={pageTitle}
       description={description}

@@ -60,7 +60,7 @@
         id="search-input"
         type="search"
         class="search-input"
-        placeholder="Search for pages, blog posts, wiki articles, lifestream entries..."
+        placeholder="Type to search..."
         autocomplete="off"
         spellcheck="false"
         aria-label="Search"
@@ -95,7 +95,6 @@
   }
 
   .search-trigger:hover {
-    color: var(--hover);
     transform: none;
     box-shadow: none;
     transition: 0.25s ease-in;
@@ -263,6 +262,8 @@
   }
 
   .search-result-title {
+    width: fit-content;
+    align-self: flex-start;
     font-family: var(--main-font);
     font-size: 0.925em;
     font-weight: 700;
@@ -270,10 +271,10 @@
     line-height: 1.2;
   }
 
-  .search-result-link:hover .search-result-title,
+  /* .search-result-link:hover .search-result-title,
   .search-result-link:focus .search-result-title {
     color: var(--hover);
-  }
+  } */
 
   .search-result-tags {
     display: flex;
@@ -394,7 +395,15 @@
         .map(function (item, i) {
           var title =
             item.meta && item.meta.title ? item.meta.title : 'Untitled';
-          var url = item.url || '#';
+          var url = (item.url || '#')
+            .replace(/(\/index)?\.html$/, '')
+            .replace(/(.)\/$/, '$1');
+          var parts = url.split('/');
+          var prefix = { blog: 'blog', wiki: 'wiki', lifestream: 'ls-title' }[parts[1]];
+          var vtAttr =
+            prefix && parts[2]
+              ? ' data-vt-name="' + prefix + '-' + parts.slice(2).join('/') + '"'
+              : '';
           var tags = item.filters && item.filters.Categories ? item.filters.Categories : [];
           var type = item.meta && item.meta.type;
           var badges = tags.map(function (t) {
@@ -416,7 +425,7 @@
             '<a href="' +
             url +
             '" class="search-result-link" tabindex="-1">' +
-            '<span class="search-result-title">' +
+            '<span class="search-result-title"' + vtAttr + '>' +
             title +
             '</span>' +
             tagHtml +

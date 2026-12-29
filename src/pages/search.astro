@@ -47,6 +47,29 @@ const { title, description } = pages.find((p) => p.href === '/search')!;
   }
   #search :global(.pagefind-ui__result-title) {
     margin-bottom: 0;
+    width: fit-content;
+  }
+  #search :global(.pagefind-ui__result-link),
+  #search :global(.pagefind-ui__result-link:hover) {
+    color: var(--emphasis);
+    font-family: var(--sub-font);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  #search :global(.pagefind-ui__result) {
+    position: relative;
+    padding: 0.75em 0.5em;
+    border-radius: 0.25em 0.25em 0 0;
+    transition: background 0.1s ease;
+  }
+  #search :global(.pagefind-ui__result:hover),
+  #search :global(.pagefind-ui__result:focus-within) {
+    background: color-mix(in srgb, var(--primary) 8%, transparent);
+  }
+  #search :global(.pagefind-ui__result-link::after) {
+    content: '';
+    position: absolute;
+    inset: 0;
   }
   #search :global(.pagefind-ui__result-tags) {
     display: flex;
@@ -213,20 +236,23 @@ const { title, description } = pages.find((p) => p.href === '/search')!;
           },
           processResult: function (result) {
             var type = result.meta.type;
-              if (type) {
-                delete result.meta.type;
-                result.meta['type-' + type] = type;
-              }
-              if (type === 'lifestream') {
-                (result.filters.Categories || []).forEach(function (c) {
-                  result.meta[c] = c;
-                });
-              }
+            if (type) {
+              delete result.meta.type;
+              result.meta['type-' + type] = type;
+            }
+            if (type === 'lifestream') {
+              (result.filters.Categories || []).forEach(function (c) {
+                result.meta[c] = c;
+              });
+            }
             var vibe = result.meta.vibe;
-              if (vibe) {
-                delete result.meta.vibe;
-                result.meta['vibe-' + vibe] = vibe;
-              }
+            if (vibe) {
+              delete result.meta.vibe;
+              result.meta['vibe-' + vibe] = vibe;
+            }
+            result.url = result.url
+              .replace(/(\/index)?\.html$/, '')
+              .replace(/(.)\/$/, '$1');
             return result;
           },
         });
@@ -234,6 +260,21 @@ const { title, description } = pages.find((p) => p.href === '/search')!;
         if (params.has('q')) {
           search_ui.triggerSearch(params.get('q'));
         }
+
+        document.getElementById('search').addEventListener('click', function (e) {
+          var link = e.target.closest('.pagefind-ui__result-link');
+          if (!link || link.querySelector('[data-vt-name]')) return;
+
+          var parts = link.pathname.split('/');
+          var prefix = { blog: 'blog', wiki: 'wiki', lifestream: 'ls-title' }[parts[1]];
+          if (!prefix || !parts[2]) return;
+
+          var span = document.createElement('span');
+          span.dataset.vtName = prefix + '-' + parts.slice(2).join('/');
+          span.style.display = 'inline-block';
+          span.append(...link.childNodes);
+          link.append(span);
+        });
       });
     </script>
     <hr />

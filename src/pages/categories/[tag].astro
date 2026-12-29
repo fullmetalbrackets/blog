@@ -162,6 +162,7 @@ const categoryItems = posts.map((post: Post) => ({
   }
   .title {
     display: block;
+    width: fit-content;
     font-weight: bold;
     line-height: 1.2;
     color: var(--emphasis);
@@ -198,7 +199,10 @@ const categoryItems = posts.map((post: Post) => ({
       font-size: 18px;
     }
     .tag {
-      margin-bottom: 0.25em;
+      display: inline;
+    }
+    .info {
+      margin-top: 0.5em;
     }
   }
 </style>
@@ -275,7 +279,7 @@ const categoryItems = posts.map((post: Post) => ({
               data-umami-event={`${tag}-${post.id}`}
             >
               <div>
-                <span class="p-name title">{post.data.title}</span>
+                <span class="p-name title" data-vt-name={`blog-${post.id}`}>{post.data.title}</span>
                 <p class="tag">
                   {post.data.tags.map((tag: string) => (
                     <button>{tag}</button>

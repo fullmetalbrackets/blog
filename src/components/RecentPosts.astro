@@ -54,6 +54,7 @@ const recentPosts = (await getPostsWithReadingTime()).slice(0, 3);
   }
   .posts-title {
     display: inline-flex;
+    width: fit-content;
     flex-direction: row;
     margin: 0 auto;
     font-weight: bold;
@@ -132,6 +133,7 @@ const recentPosts = (await getPostsWithReadingTime()).slice(0, 3);
       margin: 0.1em 0 -0.2em 0;
     }
     .tag > .btn {
+      font-size: 0.65em;
       margin-bottom: 0.2em;
     }
     .list {
@@ -159,7 +161,7 @@ const recentPosts = (await getPostsWithReadingTime()).slice(0, 3);
             rel="prefetch-intent"
             data-umami-event={`recent-post-${post.id}`}
           >
-            <p class="p-name posts-title">{post.data.title}</p>
+            <p class="p-name posts-title" data-vt-name={`blog-${post.id}`}>{post.data.title}</p>
             <span class="tag">
               {post.data.tags.map((tag) => (
                 <span class="btn">{tag}</span>

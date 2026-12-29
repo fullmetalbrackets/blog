@@ -33,6 +33,7 @@ const entries = await getSortedNotes();
     description={description}
     url={`${SITE_URL}/notes`}
   />
+  <link rel="expect" href="#latest-note" blocking="render" slot="head" />
   <link slot="head" rel="alternate" type="application/rss+xml" title={`${SITE_TITLE} | Notes RSS Feed`} href="https://ariel.lol/rss.xml" />
   <link slot="head" rel="alternate" type="application/atom+xml" title={`${SITE_TITLE} | Notes Atom Feed`} href="https://ariel.lol/atom.xml" />
   <link slot="head" rel="alternate" type="application/feed+json" title={`${SITE_TITLE} | Notes JSON Feed`} href="https://ariel.lol/feed.json" />
@@ -48,7 +49,7 @@ const entries = await getSortedNotes();
 
     <ul class="notes-list">
       {
-        entries.map((note) => {
+        entries.map((note, i) => {
           const date = note.data.published
             ? new Date(note.data.published)
             : null;
@@ -72,7 +73,7 @@ const entries = await getSortedNotes();
 
           return (
             <li class="note-item h-entry">
-              <div class="note-wrap">
+              <div class="note-wrap" id={i === 0 ? 'latest-note' : undefined}>
                 {ytId && <YouTube id={ytId} />}
                 {!ytId && imageUrl && (
                   <img src={imageUrl} alt={imageAlt} class="note-image" />

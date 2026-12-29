@@ -236,6 +236,7 @@ const lifestreamItems = entries.map((entry) => ({
               sizes="(max-width: 480px) 100vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
               loading={i < 8 ? 'eager' : 'lazy'}
               decoding={i < 8 ? 'sync' : 'async'}
+              data-vt-name={`poster-${entry.id}`}
             />
             <span class="card-badge">
               {entry.data.type === 'game' && (
@@ -495,7 +496,6 @@ const lifestreamItems = entries.map((entry) => ({
     text-decoration: none;
     overflow: hidden;
     aspect-ratio: 2 / 3;
-    background: var(--accent);
     will-change: transform;
     transition: transform 0.15s ease-in-out;
   }

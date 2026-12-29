@@ -104,6 +104,7 @@ const description =
   }
   .title {
     display: block;
+    width: fit-content;
     font-weight: bold;
     line-height: 1.2;
     color: var(--emphasis);
@@ -160,6 +161,9 @@ const description =
     .info {
       margin-top: 0.25em;
       margin-bottom: 0.5em;
+    }
+    .reading {
+      margin-left: 0;
     }
     .tag {
       margin: -0.15em auto 0.25em auto;
@@ -225,7 +229,7 @@ const description =
                 rel="prefetch-intent"
                 data-umami-event={post.id}
               >
-                <span class="p-name title">
+                <span class="p-name title" data-vt-name={`blog-${post.id}`}>
                   <span class="rank">#{index + 1}</span>
                   {post.data.title}
                 </span>
