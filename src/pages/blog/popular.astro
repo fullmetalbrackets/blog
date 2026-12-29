@@ -4,7 +4,6 @@ export const prerender = true;
 import BaseLayout from '@layouts/BaseLayout.astro';
 import { getPostsWithReadingTime } from '@utils/collections';
 import type { Post } from '@utils/collections';
-import FormattedDate from '@components/FormattedDate.astro';
 import ReadingTime from '@components/ReadingTime.astro';
 import BackToTop from '@components/BackToTop.astro';
 import BreadcrumbSchema from '@components/BreadcrumbSchema.astro';
@@ -29,6 +28,9 @@ const description =
   }
   .description {
     margin-bottom: 1em;
+  }
+  .reading {
+    margin: 0 0 0 -0.5em;
   }
   .meta {
     font-family: var(--sub-font);
@@ -233,7 +235,7 @@ const description =
                   ))}
                 </p>
                 <p class="info">
-                  <span>
+                  <span class="reading">
                     <ReadingTime time={post.readingTime} />
                   </span>
                 </p>
