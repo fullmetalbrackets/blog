@@ -5,18 +5,17 @@
   "compilerOptions": {
     "strictNullChecks": true,
     "allowJs": true,
-    "baseUrl": ".",
-    "ignoreDeprecations": "6.0",
+    "types": ["node"],
     "paths": {
-      "@components/*": ["src/components/*"],
-      "@layouts/*": ["src/layouts/*"],
-      "@styles/*": ["src/styles/*"],
-      "@img/*": ["src/img/*"],
-      "@icons/*": ["src/img/icons/*"],
-      "@assets/*": ["src/img/assets/*"],
-      "@utils/*": ["src/utils/*"],
-      "@data/*": ["src/data/*"],
-      "@consts": ["src/consts"]
+      "@components/*": ["./src/components/*"],
+      "@layouts/*": ["./src/layouts/*"],
+      "@styles/*": ["./src/styles/*"],
+      "@img/*": ["./src/img/*"],
+      "@icons/*": ["./src/img/icons/*"],
+      "@assets/*": ["./src/img/assets/*"],
+      "@utils/*": ["./src/utils/*"],
+      "@data/*": ["./src/data/*"],
+      "@consts": ["./src/consts"]
     }
   }
 }
