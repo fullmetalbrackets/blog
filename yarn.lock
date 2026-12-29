@@ -3048,6 +3048,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@types/node@npm:^26.6.12":
+  version: 26.6.12
+  resolution: "@types/node@npm:26.6.12"
+  dependencies:
+    undici-types: "npm:~8.9.0"
+  checksum: 10c0/b14bf7f9c70115e5fb5d908e59546ec1573a3f04b3df49d49f35e1f439871361e52f585c7e4cb1c4d49e4246aa06f6909bce2570b63803eee13ccfa555786d31
+  languageName: node
+  linkType: hard
+
 "@types/sax@npm:^1.2.1":
   version: 1.2.7
   resolution: "@types/sax@npm:1.2.7"
@@ -6721,6 +6730,7 @@ __metadata:
     "@astrojs/mdx": "npm:8.2.1"
     "@astrojs/rss": "npm:^4.0.20"
     "@astrojs/sitemap": "npm:3.7.8"
+    "@types/node": "npm:^26.6.12"
     astro: "npm:7.5.3"
     astro-embed: "npm:^0.14.0"
     astro-og-canvas: "npm:^0.13.3"
