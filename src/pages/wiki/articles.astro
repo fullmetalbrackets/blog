@@ -165,6 +165,9 @@ const description = 'All wiki articles, searchable and filterable by tag.';
     padding: 1rem 0;
   }
 
+  .wiki-title {
+    display: inline-block;
+  }
   @media screen and (max-width: 667px) {
     .all-item {
       display: flex;
@@ -246,7 +249,9 @@ const description = 'All wiki articles, searchable and filterable by tag.';
               rel="prefetch-intent"
               data-umami-event={post.id}
             >
-              {post.data.title}
+              <span class="wiki-title" data-vt-name={`wiki-${post.id}`}>
+                {post.data.title}
+              </span>
             </a>
             <span class="all-tag">
               <button>{post.data.tag}</button>

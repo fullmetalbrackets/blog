@@ -2,11 +2,11 @@
 title: 'Video games I played in 2026'
 description: 'A list of videogames I played, to completion or otherwise, in 2026.'
 pubDate: 2026-06-23 12:00:00
-updatedDate: 2026-12-11 18:00:00
+updatedDate: 2026-12-29 12:00:00
 tag: information
 ---
 
-> All games are in alphabetical order. See <a href="/lifestream">lifestream</a> for all games by completion date. Click on the links below for my thoughts on each game.
+> All games are in alphabetical order. See [lifestream](/lifestream) for all games by completion date. Click on the links below for my thoughts on each game.
 
 ## Completed games
 
@@ -47,13 +47,15 @@ tag: information
 
 ## In progress
 
-<em>Total:</em> <span class="sub-font w9 secondary">1</span>
+<em>Total:</em> <span class="sub-font w9 secondary">3</span>
 
 - Grand Theft Auto VI
+- Parasite Eve
+- The Legend of Zelda
 
 ## Started, temporarily on pause
 
-<em>Total:</em> <span class="sub-font w9 secondary">15</span>
+<em>Total:</em> <span class="sub-font w9 secondary">14</span>
 
 <span class="other i sub-font">(Probably won't get back to these till 2027 because of GTA VI...)</span>
 
@@ -69,7 +71,6 @@ tag: information
 - Marvel's Spider-Man 2
 - Mina the Hollower *(surprisingly difficult...)*
 - Metal Gear Solid Delta: Snake Eater
-- Parasite Eve
 - Resident Evil 4 Remake
 - Resident Evil HD Remaster
 

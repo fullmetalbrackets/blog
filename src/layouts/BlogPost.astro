@@ -49,6 +49,7 @@ const relatedLinks = selectedPosts.map((p) => `${SITE_URL}/blog/${p.id}`);
   ogImage={`${SITE_URL}/og/${slug}.png`}
 >
   <link rel="stylesheet" href="/prism.css" slot="head" />
+  <link rel="expect" href="#post-title" blocking="render" slot="head" />
   <link
     rel="alternate"
     type="application/json"
@@ -441,8 +442,12 @@ const relatedLinks = selectedPosts.map((p) => `${SITE_URL}/blog/${p.id}`);
       article {
         margin: 1em 0.5em;
       }
+      .tag {
+        display: inline;
+      }
       .tag .btn {
         font-size: 0.65em;
+        margin: 0 -0.25em 0 0;
       }
       .info {
         justify-content: space-between;
@@ -552,7 +557,7 @@ const relatedLinks = selectedPosts.map((p) => `${SITE_URL}/blog/${p.id}`);
     data-updated-date={updatedDate ? updatedDate.toISOString() : ''}
     data-pagefind-body
   >
-    <h1 class="p-name" data-pagefind-meta="type:blog" data-pagefind-filter="Type:blog">{title}</h1>
+    <h1 id="post-title" class="p-name" style={`view-transition-name: blog-${slug}`} data-pagefind-meta="type:blog" data-pagefind-filter="Type:blog">{title}</h1>
     <a class="u-url" href={`https://fullmetalbrackets.com/blog/${slug}`} hidden
       >Permalink</a
     >

@@ -1,5 +1,4 @@
 ---
-import FormattedDate from './FormattedDate.astro';
 import More from '@icons/arrow-right.svg';
 import ReadingTime from '@components/ReadingTime.astro';
 import { getPostsWithReadingTime } from '@utils/collections';
@@ -70,6 +69,7 @@ const selectedPosts = popularSlugs
   }
   .posts-title {
     display: inline-flex;
+    width: fit-content;
     flex-direction: row;
     margin: 0 auto;
     font-weight: bold;
@@ -172,15 +172,19 @@ const selectedPosts = popularSlugs
     main {
       margin: 0 10px;
     }
+    .reading {
+      margin: 0;
+    }
     .info {
       display: block;
-      margin: 0.5em 0 0.25em 0;
+      margin: 0.25em 0 0 0;
     }
     .tag {
       display: block;
-      margin: 0.1em 0 -0.2em 0;
+      margin: 0.1em 0 0 0;
     }
     .tag > .btn {
+      font-size: 0.65em;
       margin-bottom: 0.2em;
     }
     .list {
@@ -232,7 +236,7 @@ const selectedPosts = popularSlugs
               class:list={[
                 'p-name posts-title',
                 { 'posts-title--simple': simple },
-              ]}
+              ]} data-vt-name={`blog-${post.id}`}
             >
               {post.data.title}
             </p>

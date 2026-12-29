@@ -15,7 +15,7 @@ const recentNotes = (await getSortedNotes()).slice(0, limit);
 
 <section class="h-feed">
   <h2 class="p-name">Latest Note</h2>
-  <ul class="container">
+  <ul class="container" id="latest-note">
     {
       recentNotes.map((note) => {
         const ytMatch = note.data.content?.match(
@@ -53,6 +53,7 @@ const recentNotes = (await getSortedNotes()).slice(0, limit);
                   alt={imageAlt}
                   class="note-image"
                   inferSize={true}
+                  loading="lazy"
                 />
               )}
               {cleanContent && (
@@ -72,8 +73,9 @@ const recentNotes = (await getSortedNotes()).slice(0, limit);
   <span class="more">
     <a
       href="/notes"
+      data-note-link
       rel="prefetch-intent archives"
-      data-umami-event="home-notes">All Notes <More height={24} width={24} /></a
+      data-umami-event="home-notes">All Notes <More height={24} width={24}/></a
     >
   </span>
 </section>

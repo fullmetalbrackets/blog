@@ -38,6 +38,7 @@ const entries = (await getLifestream()).slice(0, limit);
             sizes="(max-width: 400px) 100vw, (max-width: 1024px) 50vw, 25vw"
             loading="lazy"
             decoding="async"
+            data-vt-name={`poster-${entry.id}`}
           />
           <span class="card-badge">
             {entry.data.type === 'game' && <GameIcon width={24} height={24} />}

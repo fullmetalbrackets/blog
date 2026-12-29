@@ -119,6 +119,7 @@ const blogItems = page.data.map((post: Post) => ({
   }
   .title {
     display: block;
+    width: fit-content;
     font-weight: bold;
     line-height: 1.2;
     color: var(--emphasis);
@@ -214,12 +215,12 @@ const blogItems = page.data.map((post: Post) => ({
     section {
       line-height: 1.2;
     }
+    .tag {
+      display: inline;
+    }
     .info {
       margin-top: 0.25em;
       margin-bottom: 0.25em;
-    }
-    .tag button {
-      margin: 0 0.45em 0 0;
     }
     .page-info-top {
       font-size: 0.85em;
@@ -330,7 +331,7 @@ const blogItems = page.data.map((post: Post) => ({
                 rel="prefetch-intent"
                 data-umami-event={post.id}
               >
-                <span class="p-name title">{post.data.title}</span>
+                <span class="p-name title" data-vt-name={`blog-${post.id}`}>{post.data.title}</span>
                 <p class="tag">
                   {post.data.tags.map((tag: string) => (
                     <button>{tag}</button>

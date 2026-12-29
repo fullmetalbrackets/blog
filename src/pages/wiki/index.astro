@@ -173,8 +173,9 @@ const description =
     text-decoration: none;
   }
 
-  .wi-title {
+  .wiki-title {
     display: block;
+    width: fit-content;
     font-weight: 700;
     font-size: 0.875em;
     color: var(--emphasis);
@@ -183,7 +184,7 @@ const description =
     transition: color 0.2s ease-out;
   }
 
-  .wiki-item:hover .wi-title {
+  .wiki-item:hover .wiki-title {
     color: var(--hover);
   }
 
@@ -323,7 +324,9 @@ const description =
                   rel="prefetch-intent"
                   data-umami-event={post.id}
                 >
-                  <span class="wi-title">{post.data.title}</span>
+                  <span class="wiki-title" data-vt-name={`wiki-${post.id}`}>
+                    {post.data.title}
+                  </span>
                   <p class="wi-date">
                     <FormattedDate
                       date={post.data.updatedDate || post.data.pubDate}
@@ -348,7 +351,9 @@ const description =
                   rel="prefetch-intent"
                   data-umami-event={post.id}
                 >
-                  <span class="wi-title">{post.data.title}</span>
+                  <span class="wiki-title" data-vt-name={`wiki-${post.id}`}>
+                    {post.data.title}
+                  </span>
                   <p class="wi-date">
                     <FormattedDate date={post.data.pubDate} />
                   </p>
