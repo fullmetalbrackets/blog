@@ -527,22 +527,12 @@ const relatedLinks = selectedPosts.map((p) => `${SITE_URL}/blog/${p.id}`);
 
     /* wide screens */
     @media screen and (min-width: 2108px) {
-      .info,
-      .updated,
-      .views {
+      .post-meta {
         position: absolute;
         left: 2em;
+        top: 3.875em;
         width: 35%;
         max-width: 35%;
-      }
-      .info {
-        top: 3.875em;
-      }
-      .updated {
-        top: 5.35em;
-      }
-      .views {
-        top: 6.45em;
       }
     }
   </style>
@@ -604,23 +594,25 @@ const relatedLinks = selectedPosts.map((p) => `${SITE_URL}/blog/${p.id}`);
         }
       </span>
     </div>
-    <div class="info">
-      <span><FormattedDate class="dt-published" date={pubDate} /></span>
-      <span class="readingtime"
-        ><ReadingTime time={readingTime} /></span
-      >
+    <div class="post-meta">
+      <div class="info">
+        <span><FormattedDate class="dt-published" date={pubDate} /></span>
+        <span class="readingtime"
+          ><ReadingTime time={readingTime} /></span
+        >
+      </div>
+      <p class="updated">
+        {
+          updatedDate && (
+            <>
+              <span class="last-updated-on">Updated&nbsp;</span>
+              <FormattedDate class="dt-updated" date={updatedDate} />
+            </>
+          )
+        }
+      </p>
+      <div class="views"><ViewCount slug={slug!} /></div>
     </div>
-    <p class="updated">
-      {
-        updatedDate && (
-          <>
-            <span class="last-updated-on">Updated&nbsp;</span>
-            <FormattedDate class="dt-updated" date={updatedDate} />
-          </>
-        )
-      }
-    </p>
-    <div class="views"><ViewCount slug={slug!} /></div>
     <hr />
     <p class="p-summary description">{description}</p>
     <TableOfContents headings={headings} depth={tocDepth} />
