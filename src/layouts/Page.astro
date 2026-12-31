@@ -54,12 +54,17 @@ const schema = {
   }
   .desc {
     margin-top: -0.1em;
-    margin-bottom: 2em;
+    margin-bottom: 1em;
     font-size: 1em;
   }
   article {
     margin: 2em 0.5em;
     min-height: 80dvh;
+  }
+  .date {
+    font-size: 1em;
+    margin-top: 0;
+    margin-bottom: -1em;
   }
   .content {
     margin: 0 auto;
@@ -70,6 +75,14 @@ const schema = {
   }
   .years {
     margin: 1em auto;
+  }
+  @media screen and (max-width: 2059px) {
+    .desc {
+      margin-bottom: -0.5em;
+    }
+    div.content {
+      margin-top: 2em;
+    }
   }
   @media screen and (max-width: 667px) {
     article {
@@ -121,9 +134,7 @@ const schema = {
           </div>
         )
       }
-      <slot>
-        <!-- your existing fallback -->
-      </slot>
+      <slot/>
     </div>
   </article>
   {
