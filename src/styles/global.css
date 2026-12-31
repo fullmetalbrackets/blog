@@ -1439,6 +1439,9 @@ article a[target='_blank'][href^='#']::after {
   @view-transition {
     navigation: auto;
   }
+  ::view-transition-group(root) {
+    animation-duration: 0.5s;
+  }
 }
 ::view-transition-old(root),
 ::view-transition-new(root) {
