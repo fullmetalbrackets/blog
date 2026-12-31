@@ -66,7 +66,7 @@ const blogrollItems = blogs.map((blog) => ({
       All links open in new tabs. Click on an RSS button to copy the URL of a site's RSS feed to clipboard. If you'd like to add <b>all</b> of these blogs to your RSS reader, download and import this <a href="/blogroll.opml" download>OPML file</a>.
     </p>
     <p class="flex">
-      <span class="updated"> Last updated </span>
+      <span class="updated"> Updated </span>
       <FormattedDate date={lastUpdated} monthFormat="long" />
     </p>
     <ul>
@@ -301,6 +301,7 @@ const blogrollItems = blogs.map((blog) => ({
   .updated {
     display: flex;
     font-family: var(--sub-font);
+    font-weight: 700;
     font-size: 0.875em;
     color: var(--emphasis);
     place-items: center;
