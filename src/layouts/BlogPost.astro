@@ -96,11 +96,14 @@ const relatedLinks = selectedPosts.map((p) => `${SITE_URL}/blog/${p.id}`);
     }
     .last-updated-on {
       display: inline-flex;
-    color: var(--other);
+      color: var(--other);
       font-family: var(--sub-font);
       font-size: 0.875em;
       font-weight: 700;
       margin-right: 0.25em;
+    }
+    .views {
+      margin: 0;
     }
     .slot-content {
       margin: 0 auto 1.5em auto;
@@ -521,6 +524,27 @@ const relatedLinks = selectedPosts.map((p) => `${SITE_URL}/blog/${p.id}`);
         border: 2px solid var(--emphasis);
       }
     }
+
+    /* wide screens */
+    @media screen and (min-width: 2108px) {
+      .info,
+      .updated,
+      .views {
+        position: absolute;
+        left: 2em;
+        width: 35%;
+        max-width: 35%;
+      }
+      .info {
+        top: 3.875em;
+      }
+      .updated {
+        top: 5.35em;
+      }
+      .views {
+        top: 6.4em;
+      }
+    }
   </style>
 
   <ScrollProgress />
@@ -596,7 +620,7 @@ const relatedLinks = selectedPosts.map((p) => `${SITE_URL}/blog/${p.id}`);
         )
       }
     </p>
-    <ViewCount slug={slug!} />
+    <div class="views"><ViewCount slug={slug!} /></div>
     <hr />
     <p class="p-summary description">{description}</p>
     <TableOfContents headings={headings} depth={tocDepth} />
