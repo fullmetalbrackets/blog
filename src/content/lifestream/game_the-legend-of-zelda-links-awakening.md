@@ -11,6 +11,7 @@ The original for Game Boy is one of my favorite games of all time, and this is j
 
 ## Related
 
+- [The Legend of Zelda](game_the-legend-of-zelda)
 - [The Legend of Zelda: A Link to the Past](game_the-legend-of-zelda-a-link-to-the-past)
 - [The Legend of Zelda: A Link Between Worlds](game_the-legend-of-zelda-a-link-between-worlds)
 - [The Legend of Zelda: Link's Awakening](game_the-legend-of-zelda-links-awakening)

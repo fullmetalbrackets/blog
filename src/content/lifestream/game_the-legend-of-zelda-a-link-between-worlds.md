@@ -11,6 +11,7 @@ I'm not a fan of the item rental thing, it's just gimmicky and weird. The game i
 
 ## Related
 
+- [The Legend of Zelda](game_the-legend-of-zelda)
 - [The Legend of Zelda: A Link to the Past](game_the-legend-of-zelda-a-link-to-the-past)
 - [The Legend of Zelda: Link's Awakening](game_the-legend-of-zelda-links-awakening)
 - [The Legend of Zelda: Breath of the Wild](game_the-legend-of-zelda-breath-of-the-wild)

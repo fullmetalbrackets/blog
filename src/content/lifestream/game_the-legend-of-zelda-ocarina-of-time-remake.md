@@ -13,6 +13,7 @@ I didn't 100% it this time, but I will on next playthrough sometime next year. (
 
 ## Related
 
+- [The Legend of Zelda](game_the-legend-of-zelda)
 - [The Legend of Zelda: A Link to the Past](game_the-legend-of-zelda-a-link-to-the-past)
 - [The Legend of Zelda: A Link Between Worlds](game_the-legend-of-zelda-a-link-between-worlds)
 - [The Legend of Zelda: Link's Awakening](game_the-legend-of-zelda-links-awakening)

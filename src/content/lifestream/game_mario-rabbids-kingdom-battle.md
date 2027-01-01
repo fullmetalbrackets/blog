@@ -1,7 +1,7 @@
 ---
 type: game
 title: 'Mario + Rabbids: Kingdom Battle'
-pubDate: 2018-11-25 12:00:00
+pubDate: 2018-12-05 12:00:00
 platform: Nintendo Switch
 image: ./_images/mario-rabbids-kingdom-battle.webp
 rating: loved
