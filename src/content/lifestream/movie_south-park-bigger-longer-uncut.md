@@ -1,6 +1,7 @@
 ---
 type: movie
 pubDate: 2026-01-22
+updatedDate: 2026-12-31 12:00:00
 title: 'South Park: Bigger, Longer & Uncut'
 image: ./_images/south-park-bigger-longer-uncut.webp
 rating: masterpiece
