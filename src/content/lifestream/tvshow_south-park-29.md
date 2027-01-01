@@ -2,12 +2,17 @@
 type: tvshow
 title: South Park
 pubDate: 2026-11-26 12:00:00
+updatedDate: 2026-12-18 12:00:00
 image: ./_images/south-park-29.webp
 season: '29'
 rating: loved
 ---
 
 Back to storylines ripped straight from the latest news cycle, as is tradition.
+
+## Previously Watched
+
+- 11/26/2026
 
 ## Related
 

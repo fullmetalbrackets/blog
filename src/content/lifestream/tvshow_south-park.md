@@ -2,6 +2,7 @@
 type: tvshow
 title: South Park
 pubDate: 2026-07-23 12:00:00
+updatedDate: 2026-12-17 12:00:00
 image: ./_images/south-park.webp
 season: 1 - 26
 rating: loved
@@ -11,6 +12,7 @@ This is my guilty pleasure show... and my wife's as well. We've seen all 26 seas
 
 ## Previously Watched
 
+- 7/23/2026
 - 11/25/2025
 - 9/24/2025
 

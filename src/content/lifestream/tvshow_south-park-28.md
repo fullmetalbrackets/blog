@@ -2,7 +2,7 @@
 type: tvshow
 title: South Park
 pubDate: 2025-12-13 12:00:00
-updatedDate: 2026-07-30 12:00:00
+updatedDate: 2026-12-17 18:00:00
 image: ./_images/south-park-27-28.webp
 season: 27 & 28
 rating: loved
@@ -12,6 +12,7 @@ Seasons 27 and 28 are amazing and a return to form.
 
 ## Previously Watched
 
+- 7/30/2026
 - 12/13/2025
 - 9/26/2025
 

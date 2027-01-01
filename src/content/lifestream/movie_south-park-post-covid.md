@@ -2,9 +2,14 @@
 type: movie
 title: 'South Park: Post COVID'
 pubDate: 2021-11-27 12:00:00
+updatedDate: 2026-12-19 12:00:00
 image: ./_images/south-park-post-covid.webp
 rating: loved
 ---
+
+## Previously Watched
+
+- 11/27/2021
 
 ## Related
 

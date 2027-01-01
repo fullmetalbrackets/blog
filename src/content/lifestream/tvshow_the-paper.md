@@ -16,5 +16,5 @@ This was better than I thought it would be! Vibes of both The Office and Parks a
 
 ## Related
 
-- [Season 2](tvshow_the-paper-2)
+- [The Paper - Season 2](tvshow_the-paper-2)
 - [The Office](tvshow_the-office)

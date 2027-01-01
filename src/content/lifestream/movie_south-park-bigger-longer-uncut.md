@@ -13,6 +13,7 @@ Still a classic, and I always forget the movie is more of a musical than every S
 
 ## Previously Watched
 
+- 1/22/2026
 - 1/23/2024
 - 12/17/2022
 

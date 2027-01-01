@@ -9,5 +9,5 @@ rating: loved
 
 ## Related
 
-- [Season 1](tvshow_the-paper)
+- [The Paper - Season 1](tvshow_the-paper)
 - [The Office](tvshow_the-office)
