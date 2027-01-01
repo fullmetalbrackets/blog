@@ -131,12 +131,15 @@ export async function loadWebmentions(): Promise<void> {
   if (!container) return;
 
   const devUrl = (container as HTMLElement).dataset.targetUrl ?? '';
-  let targetUrl = devUrl.trim() || window.location.href.split('#')[0];
-  if (!targetUrl.endsWith('/')) targetUrl += '/';
+  const targetUrl = (devUrl.trim() || window.location.href.split('#')[0]).replace(/\/$/, '');
+  const query = new URLSearchParams([
+    ['target[]', targetUrl],
+    ['target[]', `${targetUrl}/`],
+  ]);
 
   try {
     const res = await fetch(
-      `https://webmention.io/api/mentions.jf2?target=${encodeURIComponent(targetUrl)}&per-page=200&sort-dir=up`
+      `https://webmention.io/api/mentions.jf2?${query}&per-page=200&sort-dir=up`
     );
     if (!res.ok) throw new Error(res.statusText);
 
