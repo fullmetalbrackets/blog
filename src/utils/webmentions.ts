@@ -52,7 +52,7 @@ function avatarLink(m: Webmention, size: 'sm' | 'md' = 'sm'): string {
     <a href="${href}" target="_blank" rel="noopener noreferrer"
        title="${name}" class="wm-avatar wm-avatar--${size}">
       <img src="${esc(src)}" alt="${name}" loading="lazy"
-           onerror="this.closest('a').style.display='none'">
+           onerror="this.onerror=null;this.src='/avatar-fallback.svg'">
     </a>`;
 }
 
