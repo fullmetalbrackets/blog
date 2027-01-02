@@ -13,7 +13,6 @@ const slugify = (str) =>
 const titlify = (str) =>
   str.replace(/^./, (c) => c.toUpperCase()).replace(/\bi\b/g, 'I');
 
-// YYYY-MM-DD in local time
 const updatedDate = new Date().toLocaleDateString('en-CA');
 
 const { values, positionals } = parseArgs({
@@ -38,7 +37,6 @@ const content = `---
 layout: ${layout}
 title: ${title}
 description: 
-toc: false
 updatedDate: '${updatedDate}'
 ---
 
