@@ -208,36 +208,64 @@ export async function getNowItems(): Promise<FeedItem[]> {
   });
 }
 
+// Notes dated up to this one were first published on ariel.lol. They keep their
+// old URL as the feed ID so subscribers don't see them again as new.
+const LAST_MIGRATED_NOTE = '2026-11-17';
+const oldNoteId = (id: string) => `https://ariel.lol/posts/${id}/`;
+
+// MDX entries have no rendered HTML, so convert the simple syntax notes use
+const mdxNoteHtml = (body: string) =>
+  body
+    .replace(/^import .*$/gm, '')
+    .replace(
+      /(?:<span[^>]*>\s*)?<YouTube[^>]*\sid=['"]([\w-]+)['"][^>]*\/>(?:\s*<\/span>)?/g,
+      '<a href="https://www.youtube.com/watch?v=$1">Watch on YouTube</a>'
+    )
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+    .replace(/\[([^\]]+)\]\(([^)]*)\)/g, '<a href="$2">$1</a>')
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .split(/\n\s*\n/)
+    .map((p) => p.trim())
+    .filter(Boolean)
+    .map((p) => `<p>${p}</p>`)
+    .join('');
+
 export async function getNoteItems(): Promise<FeedItem[]> {
   const notes = await getCollection('notes');
   return notes.map((e) => {
-    const url = e.data.url as string;
-    const raw = (e.data.content as string | undefined) ?? '';
-    const image = (e.data.image as any)?.url as string | undefined;
-    const alt = decodeEntities(
-      raw.match(/<img[^>]*?\salt="(.*?)"(?=\s*\/?>|\s+[\w-]+=)/)?.[1] ?? ''
-    );
-    // Unlike the /all page, a feed item isn't wrapped in a link, so keep links.
-    // Images are dropped here and the main image is added once below.
-    const body = raw.replace(/<img[^>]*>/g, '').trim();
-    const text = stripTags(body)
+    const url = `${SITE_URL}/notes/${e.id}`;
+    // The original file, so animated GIFs stay animated
+    const image = e.data.image
+      ? new URL(e.data.image.src, SITE_URL).href
+      : undefined;
+    const alt = e.data.alt ?? '';
+    // Images are dropped from the body and the main image is added once below.
+    const body = absolutize(
+      cleanRenderedHtml(e.rendered?.html ?? mdxNoteHtml(e.body ?? ''))
+        .replace(/<img[^>]*>/g, '')
+        .replace(/<p>\s*<\/p>/g, '')
+    ).trim();
+    const text = decodeEntities(stripTags(body))
       .replace(/\s*\(source\)\s*$/i, '')
       .trim();
     const contentHtml =
       (image
         ? `<p><img src="${escapeXml(image)}" alt="${escapeXml(alt)}" /></p>`
         : '') + body;
-    const published = e.data.published
-      ? new Date(e.data.published as string)
-      : new Date(0);
     return {
-      id: url,
+      id: e.id <= LAST_MIGRATED_NOTE ? oldNoteId(e.id) : url,
       url,
-      title: truncate(text, 80) || truncate(alt, 80) || 'Microblog post',
+      // Dates as titles, like the old ariel.lol feeds
+      title: e.data.pubDate.toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+        timeZone: 'UTC',
+      }),
       summary: truncate(text, 280) || undefined,
       contentHtml: contentHtml || undefined,
-      published,
-      updated: published,
+      published: e.data.pubDate,
+      updated: e.data.pubDate,
       image,
       tags: ['microblog'],
     };
@@ -300,6 +328,13 @@ export const feeds: Record<string, FeedConfig> = {
     homeUrl: `${SITE_URL}/links`,
     getItems: async () => (await getLinkItems()).sort(newestFirst).slice(0, 50),
   },
+  notes: {
+    name: 'notes',
+    title: 'Notes',
+    description: 'Things and stuff that come from my brain.',
+    homeUrl: `${SITE_URL}/notes`,
+    getItems: async () => (await getNoteItems()).sort(newestFirst).slice(0, 50),
+  },
   all: {
     name: 'all',
     title: 'Firehose',
@@ -329,9 +364,16 @@ export async function buildRss(feed: FeedConfig) {
       description: i.summary,
       content: i.contentHtml,
       categories: i.tags,
-      customData: i.image
-        ? `<media:content url="${escapeXml(i.image)}" medium="image" />`
-        : undefined,
+      // A <guid> here replaces the default one (which is the link)
+      customData:
+        [
+          i.id !== i.url
+            ? `<guid isPermaLink="false">${escapeXml(i.id)}</guid>`
+            : '',
+          i.image
+            ? `<media:content url="${escapeXml(i.image)}" medium="image" />`
+            : '',
+        ].join('') || undefined,
     })),
   });
 }

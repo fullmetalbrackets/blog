@@ -1,0 +1,244 @@
+---
+import { Image } from 'astro:assets';
+import { render, type CollectionEntry } from 'astro:content';
+import { SITE_URL } from '@consts';
+
+interface Props {
+  note: CollectionEntry<'notes'>;
+  latest?: boolean;
+  isPermalink?: boolean;
+}
+
+const { note, latest = false, isPermalink = false } = Astro.props;
+const { Content } = await render(note);
+
+const date = note.data.pubDate;
+const dateLabel = date.toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+const url = `${SITE_URL}/notes/${note.id}`;
+---
+
+<div class="note-wrap" id={latest ? 'latest-note' : undefined}>
+  {note.data.image && (
+    <Image src={note.data.image} alt={note.data.alt ?? ''} class="note-image" priority={latest} />
+  )}
+  <div class="note-body e-content">
+    <Content />
+  </div>
+</div>
+<div class="note-meta">
+  {isPermalink ? (
+    <span class="date-wrapper">
+      <a class="u-url" href={url} hidden>Permalink</a>
+      <button class="post-date" type="button" data-url={`/notes/${note.id}`} aria-label={`Copy link for note from ${dateLabel}`}>
+        <time class="dt-published" datetime={date.toISOString()}>{dateLabel}</time>
+      </button>
+      <span class="copied-msg" aria-live="polite">copied!</span>
+    </span>
+  ) : (
+    <a class="u-url dt-published" href={url} aria-label={`Permalink for note from ${dateLabel}`}>
+      <time datetime={date.toISOString()}>{dateLabel}</time>
+    </a>
+  )}
+  <a
+    class="note-share"
+    href={`https://shareopenly.org/share/?url=${encodeURIComponent(url)}`}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Share this note, opens in new tab"
+  >
+    share
+  </a>
+</div>
+
+<style>
+  .note-item {
+    padding: 1em 0;
+  }
+
+  .note-wrap {
+    background: var(--blockquote);
+    border-radius: 0.5em;
+    overflow: hidden;
+  }
+
+  .note-meta a[target='_blank']::after {
+    content: '';
+    display: inline-block;
+    width: 0.75em;
+    height: 0.75em;
+    margin-top: 0.1em;
+    margin-left: 0.1em;
+    background-color: currentColor;
+    mask-image: url('/assets/external.svg');
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: contain;
+    vertical-align: middle;
+  }
+
+  .note-image {
+    width: auto;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+
+  .note-body {
+    font-size: 0.875em;
+    line-height: 1.65;
+    color: var(--text);
+    padding: 1em 1.5em;
+    background: var(--blockquote);
+    border-radius: 0 0 0.5em 0.5em;
+  }
+
+  .note-wrap:not(:has(lite-youtube)):not(:has(.note-image)) .note-body {
+    border-radius: 0.5em;
+  }
+
+  .note-body :global(p) {
+    margin: 0 0 0.5em;
+  }
+
+  .note-body :global(p:last-child) {
+    margin-bottom: 0;
+  }
+
+  .note-body :global(img) {
+    margin: 0 auto 0.5em auto;
+    width: 100%;
+    height: auto;
+  }
+
+  .note-body > :has(.lyt-playbtn) {
+    border-radius: 0;
+  }
+
+  .note-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0.25em 0.5em;
+  }
+
+  .note-meta a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25em;
+    font-family: var(--sub-font);
+    font-weight: 800;
+    font-size: 0.75em;
+    text-decoration: none;
+  }
+
+  .note-meta .u-url {
+    color: var(--primary);
+  }
+
+  .note-meta .note-share {
+    color: var(--link);
+  }
+
+  .note-meta a:hover {
+    color: var(--hover);
+  }
+
+  .note-meta time {
+    color: inherit;
+  }
+
+  .note-meta a[target='_blank']::after {
+    content: '';
+    display: inline-block;
+    width: 0.75em;
+    height: 0.75em;
+    margin-top: 0.1em;
+    margin-left: 0.2em;
+    background-color: currentColor;
+    mask-image: url('/assets/external.svg');
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: contain;
+    vertical-align: middle;
+  }
+
+  lite-youtube {
+    max-width: 100%;
+  }
+
+  @keyframes spin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .note-meta a:hover::after {
+    animation: spin 0.25s ease-in-out forwards;
+  }
+
+  /* keeps MDX YouTube embeds edge to edge, as before */
+  .note-body :global(.yt) {
+    display: block;
+    margin: -1em -1.5em 1em;
+  }
+
+  /* copy-link date button (permalink page) */
+  button.post-date {
+    all: unset;
+    cursor: pointer;
+    font-family: var(--sub-font);
+    font-weight: 800;
+    font-size: 0.75em;
+    color: var(--primary);
+  }
+  button.post-date::after {
+    content: '\29C9';
+    margin-left: 4px;
+    color: var(--link);
+  }
+  button.post-date:hover,
+  button.post-date:focus,
+  button.post-date:hover::after,
+  button.post-date:focus::after {
+    color: var(--hover);
+  }
+  button.post-date:focus-visible {
+    outline: 2px solid var(--hover);
+    outline-offset: 2px;
+  }
+  .copied-msg {
+    margin-left: 0.5em;
+    font-family: var(--sub-font);
+    font-size: 0.75em;
+    color: var(--primary);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+  .copied-msg.visible {
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .copied-msg {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('button.post-date');
+  btn?.addEventListener('click', async () => {
+    await navigator.clipboard.writeText(new URL(btn.dataset.url!, window.location.origin).href);
+    btn.blur();
+    const msg = btn.closest('.date-wrapper')?.querySelector('.copied-msg');
+    msg?.classList.add('visible');
+    setTimeout(() => msg?.classList.remove('visible'), 2000);
+  });
+</script>

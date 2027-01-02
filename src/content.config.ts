@@ -1,6 +1,5 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
-import { feedLoader } from '@ascorbic/feed-loader';
 import { z } from 'astro/zod';
 
 const blog = defineCollection({
@@ -89,7 +88,13 @@ const now = defineCollection({
 });
 
 const notes = defineCollection({
-  loader: feedLoader({ url: 'https://ariel.lol/rss.xml' }),
+	loader: glob({ base: './src/content/notes', pattern: '**/*.{md,mdx}' }),
+	schema: ({ image }) =>
+		z.object({
+			pubDate: z.coerce.date(),
+			image: image().optional(),
+			alt: z.string().optional(),
+		}),
 });
 
 const postroll = defineCollection({

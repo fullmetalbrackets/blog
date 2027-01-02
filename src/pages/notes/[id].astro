@@ -1,0 +1,237 @@
+---
+export const prerender = true;
+
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import BreadcrumbSchema from '@components/BreadcrumbSchema.astro';
+import LeftArrow from '@icons/arrow-left.svg';
+import Note from '@layouts/Note.astro';
+import { SITE_URL } from '@consts';
+import { getSortedNotes } from '@utils/collections';
+
+export const getStaticPaths = (async () =>
+  (await getSortedNotes()).map((note, i, notes) => ({
+    params: { id: note.id },
+    props: {
+      note,
+      olderNote: notes[i + 1] ?? null,
+      newerNote: notes[i - 1] ?? null,
+    },
+  }))) satisfies GetStaticPaths;
+
+const { note, olderNote, newerNote } = Astro.props;
+const formatDate = (date: Date) =>
+  date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+const title = `Note from ${formatDate(note.data.pubDate)}`;
+
+// Plain-text description: drop MDX imports, HTML tags and Markdown link syntax
+const text = (note.body ?? '')
+  .replace(/^import .*$/gm, '')
+  .replace(/<[^>]*>/g, '')
+  .replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1')
+  .replace(/\s+/g, ' ')
+  .trim();
+const description = text.slice(0, 155) || note.data.alt || title;
+---
+
+<BaseLayout title={title} description={description} ogImage={`${SITE_URL}/og/notes.png`}>
+  <BreadcrumbSchema
+    slot="head"
+    crumbs={[
+      { name: 'Home', url: `${SITE_URL}` },
+      { name: 'Notes', url: `${SITE_URL}/notes` },
+      { name: title, url: `${SITE_URL}/notes/${note.id}` },
+    ]}
+  />
+  <div class="entry-page">
+    <a href="/notes" class="back" rel="prefetch-intent">
+      <LeftArrow height={24} width={24} />
+      Back to Notes
+    </a>
+
+    <script>
+      document.querySelector('.back')?.addEventListener('click', (e) => {
+        if (
+          document.referrer &&
+          /^\/notes(\/\d+)?$/.test(new URL(document.referrer).pathname)
+        ) {
+          e.preventDefault();
+          history.back();
+        }
+      });
+    </script>
+
+    <article class="h-entry">
+      <Note note={note} isPermalink={true} />
+    </article>
+
+    <nav class="entry-nav" aria-label="Note navigation">
+      {newerNote ? (
+        <a href={`/notes/${newerNote.id}`} class="entry-nav-link next">
+          <span class="nav-label">
+              <svg
+                class="c_c c_d c_e c_f c_cd"
+                role="presentation"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="M14 7.5H3.439l4.29-4.387-.714-.699L1.55 8l5.465 5.586.714-.7L3.44 8.5h10.56v-1z" />
+              </svg>{' '}
+            Newer
+          </span>
+          <span class="nav-title">{formatDate(newerNote.data.pubDate)}</span>
+        </a>
+      ) : (
+        <span />
+      )}
+      <a href="/notes/random" class="entry-nav-link random">
+        <span class="nav-label">Random</span>
+      </a>
+      {olderNote && (
+        <a href={`/notes/${olderNote.id}`} class="entry-nav-link prev">
+          <span class="nav-label older">
+            Older{' '}
+              <svg
+                class="c_c c_d c_e c_f c_cd"
+                role="presentation"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="M14 7.5H3.439l4.29-4.387-.714-.699L1.55 8l5.465 5.586.714-.7L3.44 8.5h10.56v-1z" />
+              </svg>
+          </span>
+          <span class="nav-title">{formatDate(olderNote.data.pubDate)}</span>
+        </a>
+      )}
+    </nav>
+  </div>
+</BaseLayout>
+
+<style>
+  .entry-page {
+    padding: 2.35rem 0 3rem 0;
+  }
+
+  .back {
+    display: inline-flex;
+    place-items: center;
+    font-family: var(--sub-font);
+    font-weight: 700;
+    font-size: 0.875em;
+    text-decoration: none;
+    margin: 1em auto;
+    transition: none;
+  }
+
+  .back svg {
+    fill: var(--link);
+    margin-right: 0.25em;
+    transition: transform 0.1s ease-in-out;
+  }
+
+  .back:hover svg {
+    fill: var(--hover);
+    transition: transform 0.1s ease-in-out;
+    transform: translateX(-4px);
+  }
+
+  .entry-nav {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 2.5rem;
+    padding-top: 1rem;
+    border-top: 4px dotted var(--border);
+  }
+
+  .entry-nav-link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2em;
+    text-decoration: none;
+    max-width: 45%;
+  }
+
+  .entry-nav-link.prev {
+    text-align: right;
+    margin-left: auto;
+  }
+
+  .entry-nav > * {
+    flex: 1;
+  }
+
+  .entry-nav > .random {
+    flex: 0 0 auto;
+  }
+
+  .nav-label {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--sub-font);
+    font-weight: 700;
+    font-size: 0.55em;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--primary);
+  }
+
+  .older {
+    justify-content: end;
+  }
+
+  .entry-nav-link:hover .nav-label {
+    color: var(--hover);
+  }
+
+  .nav-title {
+    font-family: var(--sub-font);
+    font-weight: 900;
+    font-size: 0.65em;
+    color: var(--emphasis);
+    line-height: 1.2;
+  }
+
+  .entry-nav-link:hover .nav-title {
+    color: var(--link);
+  }
+
+  .nav-label svg {
+    width: 14px;
+    height: 14px;
+    fill: currentColor;
+    flex-shrink: 0;
+  }
+
+  .next .nav-label svg {
+    transition: transform 0.1s ease-in-out;
+    margin-right: 0.3em;
+  }
+
+  .prev .nav-label svg {
+    transition: transform 0.1s ease-in-out;
+    margin-left: 0.3em;
+    transform: rotate(180deg);
+  }
+
+  .next:hover .nav-label svg {
+    transform: translateX(-4px);
+  }
+
+  .prev:hover .nav-label svg {
+    transform: rotate(180deg) translateX(-4px);
+  }
+
+  @media (max-width: 667px) {
+    .entry-page {
+      padding-top: 0.3rem;
+      margin-right: 0.5em;
+      margin-left: 0.5em;
+    }
+  }
+</style>

@@ -18,28 +18,16 @@ const recentNotes = (await getSortedNotes()).slice(0, limit);
   <ul class="container" id="latest-note">
     {
       recentNotes.map((note) => {
-        const ytMatch = note.data.content?.match(
-          /youtube\.com\/watch\?v=([a-zA-Z0-9_-]+)/
-        );
-        const ytId = ytMatch?.[1] ?? null;
+        const ytId = note.body?.match(/<YouTube[^>]*\sid=['"]([\w-]+)['"]/)?.[1] ?? null;
+        const image = note.data.image;
 
-        const imageUrl = note.data.image?.url ?? null;
-        const altMatch = note.data.content?.match(
-          /<img[^>]*alt="([^"]*)"[^>]*>/
-        );
-        const imageAlt = altMatch?.[1] ?? '';
-
-        const cleanContent = cleanNoteContent(note.data.content);
-
-        const hasOnlyMedia = !cleanContent && (ytId || imageUrl);
+        const cleanContent = cleanNoteContent(note.body);
 
         return (
           <li class="h-entry">
             <a
               class="u-uid u-url note-link"
-              href={note.data.url}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={`/notes/${note.id}`}
               data-umami-event="recent-notes"
             >
               {ytId && (
@@ -47,21 +35,20 @@ const recentNotes = (await getSortedNotes()).slice(0, limit);
                   <YouTube id={ytId} />
                 </div>
               )}
-              {!ytId && imageUrl && (
+              {!ytId && image && (
                 <Image
-                  src={imageUrl}
-                  alt={imageAlt}
+                  src={image}
+                  alt={note.data.alt ?? ''}
                   class="note-image"
-                  inferSize={true}
                   loading="lazy"
                 />
               )}
               {cleanContent && (
-                <p class="note-content e-content" set:html={cleanContent} />
+                <div class="note-content e-content" set:html={cleanContent} />
               )}
               <FormattedDate
                 class="dt-published"
-                date={new Date(note.data.published)}
+                date={note.data.pubDate}
                 monthFormat="short"
               />
             </a>

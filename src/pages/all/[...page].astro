@@ -9,6 +9,7 @@ import BackToTop from '@components/BackToTop.astro';
 import CollectionPageSchema from '@components/CollectionPageSchema.astro';
 import BreadcrumbSchema from '@components/BreadcrumbSchema.astro';
 import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import { SITE_URL, SITE_TITLE } from '@consts';
 import { pages as sitePages, type Page } from '@data/pages';
 import { hashKey } from '@utils/cacheKey';
@@ -154,8 +155,8 @@ const pageUrl =
                     <>
                       <div class="note-wrap">
                         {entry.image && (
-                          <img
-                            src={entry.image as string}
+                          <Image
+                            src={entry.image as ImageMetadata}
                             alt={entry.imageAlt ?? ''}
                             class="note-image"
                           />
@@ -373,20 +374,6 @@ const pageUrl =
   }
   a.note-hint {
     visibility: hidden;
-  }
-  .note-hint::after {
-    content: '';
-    display: inline-block;
-    width: 0.65em;
-    height: 0.65em;
-    margin-left: 0.2em;
-    margin-bottom: 0;
-    background-color: currentColor;
-    mask-image: url('/assets/external.svg');
-    mask-repeat: no-repeat;
-    mask-position: center;
-    mask-size: contain;
-    vertical-align: middle;
   }
   .entry--lifestream {
     border-radius: 0 0.5em 0.5em 0;
