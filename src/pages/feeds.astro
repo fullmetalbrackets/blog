@@ -47,12 +47,12 @@ const groups = [
   },
   {
     name: 'Notes',
-    desc: 'Short microblog posts. This feed is external, hosted on <a href="https://ariel.lol" target="_blank" rel="noopener noreferrer">ariel.lol</a> and not on this site.',
-    feeds: [
-      { format: 'RSS', url: 'https://ariel.lol/rss.xml' },
-      { format: 'Atom', url: 'https://ariel.lol/atom.xml' },
-      { format: 'JSON', url: 'https://ariel.lol/feed.json' },
-    ],
+    desc: 'Short-form, microblog-style posts about random thingsydf.',
+    feeds: trio(
+      '/feeds/notes/rss.xml',
+      '/feeds/notes/atom.xml',
+      '/feeds/notes/feed.json'
+    ),
   },
   {
     name: 'Firehose',
@@ -269,9 +269,7 @@ const groups = [
                       <path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1" />
                     </svg>
                   )}
-                  <a href={'path' in feed ? feed.path : feed.url} target="_blank" class="title-link">
-                    {feed.format}
-                  </a>
+                  <a href={feed.path} target="_blank" class="title-link"></a>
                   <button
                     class="feed-copy"
                     data-url={feed.url}

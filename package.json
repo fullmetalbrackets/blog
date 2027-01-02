@@ -26,10 +26,10 @@
     "blogroll": "node scripts/blogroll.mjs",
     "now": "node scripts/now.mjs",
     "mdx": "node scripts/mdx.mjs",
+    "note": "node scripts/note.mjs",
     "convert": "node scripts/convert.mjs"
   },
   "dependencies": {
-    "@ascorbic/feed-loader": "^2.0.1",
     "@astrojs/check": "^0.9.12",
     "@astrojs/cloudflare": "15.0.0",
     "@astrojs/image-napi": "^0.1.0",

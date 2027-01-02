@@ -193,12 +193,12 @@ const totalCodeWords = posts.reduce((sum, p) => {
 // Notes
 const totalNotes = notes.length;
 const validNotes = notes.filter(
-  (n) => n.data.published && new Date(n.data.published).getFullYear() > 2000
+  (n) => n.data.pubDate.getFullYear() > 2000
 );
 const notesByDateAsc = [...validNotes].sort(
   (a, b) =>
-    new Date(a.data.published!).valueOf() -
-    new Date(b.data.published!).valueOf()
+    a.data.pubDate.valueOf() -
+    b.data.pubDate.valueOf()
 );
 const firstNote = notesByDateAsc[0] ?? null;
 const lastNote = notesByDateAsc[notesByDateAsc.length - 1] ?? null;
@@ -393,7 +393,7 @@ const breakdown = [
 
 const allDated = [
   ...posts.map((p) => ({ date: p.data.pubDate, type: 'blog' })),
-  ...validNotes.map((n) => ({ date: new Date(n.data.published!), type: 'notes' })),
+  ...validNotes.map((n) => ({ date: n.data.pubDate, type: 'notes' })),
   ...links.map((l) => ({ date: l.data.pubDate, type: 'links' })),
   ...lifestream.map((e) => ({ date: e.data.updatedDate ?? e.data.pubDate, type: 'lifestream' })),
   ...postroll.map((p) => ({ date: p.data.pubDate, type: 'postroll' })),
@@ -1144,7 +1144,7 @@ const hmIntensity = (key: string) => {
         firstNote && (
           <div class="stat-card">
             <span class="stat-value">
-              {fmtDate(new Date(firstNote.data.published!))}
+              {fmtDate(firstNote.data.pubDate)}
             </span>
             <span class="stat-label">First note</span>
           </div>
@@ -1154,7 +1154,7 @@ const hmIntensity = (key: string) => {
         lastNote && (
           <div class="stat-card">
             <span class="stat-value">
-              {fmtDate(new Date(lastNote.data.published!))}
+              {fmtDate(lastNote.data.pubDate)}
             </span>
             <span class="stat-label">Most recent note</span>
           </div>

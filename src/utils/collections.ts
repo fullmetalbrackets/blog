@@ -106,19 +106,25 @@ export async function getBlogroll() {
 // Get all notes by date descending
 export async function getSortedNotes() {
   return (await getCollection('notes')).sort(
-    (a, b) =>
-      new Date(b.data.published ?? 0).valueOf() -
-      new Date(a.data.published ?? 0).valueOf()
+    (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
   );
 }
 
 // Get sanitized notes
-export function cleanNoteContent(content: string | undefined): string {
-  return content
-    ?.replace(/<a[^>]*youtube\.com\/watch[^>]*>.*?<\/a>/g, '')
-    ?.replace(/<img[^>]*>/g, '')
-    ?.replace(/<a[^>]*>(.*?)<\/a>/g, '$1')
-    .trim() ?? '';
+export function cleanNoteContent(body: string | undefined): string {
+  return (body ?? '')
+    .replace(/^import .*$/gm, '')
+    .replace(/<span class=['"]yt['"]>[\s\S]*?<\/span>/g, '')
+    .replace(/<YouTube[^>]*\/>|<img[^>]*>|!\[[^\]]*\]\([^)]*\)/g, '')
+    .replace(/<a[^>]*>([\s\S]*?)<\/a>/g, '$1')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/(?<![\w*])[*_]([^*_\n]+)[*_](?![\w*])/g, '<em>$1</em>')
+    .split(/\n\s*\n/)
+    .map((p) => p.trim())
+    .filter(Boolean)
+    .map((p) => `<p>${p}</p>`)
+    .join('');
 }
 
 export type Post = Awaited<ReturnType<typeof getPostsWithReadingTime>>[number];
